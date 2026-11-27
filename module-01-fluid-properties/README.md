@@ -18,10 +18,13 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Properties of Fluids | [Open PDF](../.gitbook/assets/module-01-slides.pdf) |
-| Student workbook — Module 1 | [Open PDF](../.gitbook/assets/module-01-workbook.pdf) |
+{% file src="../.gitbook/assets/module-01-slides.pdf" %}
+Lecture slides — Properties of Fluids
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-01-workbook.pdf" %}
+Student workbook — Module 1
+{% endfile %}
 
 ## Key equations
 

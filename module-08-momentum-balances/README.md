@@ -15,10 +15,13 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Momentum Balances | [Open PDF](../.gitbook/assets/module-08-slides.pdf) |
-| Student workbook — Momentum Balances | [Open PDF](../.gitbook/assets/module-08-workbook.pdf) |
+{% file src="../.gitbook/assets/module-08-slides.pdf" %}
+Lecture slides — Momentum Balances
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-08-workbook.pdf" %}
+Student workbook — Momentum Balances
+{% endfile %}
 
 ## Key equations
 

@@ -17,10 +17,13 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Piping Systems, Minor Losses and Pumps | [Open PDF](../.gitbook/assets/module-07-slides.pdf) |
-| Student workbook — Minor Losses and Pumps | [Open PDF](../.gitbook/assets/module-07-workbook.pdf) |
+{% file src="../.gitbook/assets/module-07-slides.pdf" %}
+Lecture slides — Piping Systems, Minor Losses and Pumps
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-07-workbook.pdf" %}
+Student workbook — Minor Losses and Pumps
+{% endfile %}
 
 ## Key equations
 

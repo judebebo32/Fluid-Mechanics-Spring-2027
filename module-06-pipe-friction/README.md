@@ -15,10 +15,13 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Pipe Friction and Pressure Drop | [Open PDF](../.gitbook/assets/module-06-slides.pdf) |
-| Student worksheet — Pipe Friction | [Open PDF](../.gitbook/assets/module-06-workbook.pdf) |
+{% file src="../.gitbook/assets/module-06-slides.pdf" %}
+Lecture slides — Pipe Friction and Pressure Drop
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-06-workbook.pdf" %}
+Student worksheet — Pipe Friction
+{% endfile %}
 
 ## Key equations
 

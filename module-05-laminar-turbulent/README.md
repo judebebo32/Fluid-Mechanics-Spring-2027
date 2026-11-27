@@ -17,10 +17,13 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Laminar and Turbulent Flows | [Open PDF](../.gitbook/assets/module-05-slides.pdf) |
-| Student workbook — Flow Regimes | [Open PDF](../.gitbook/assets/module-05-workbook.pdf) |
+{% file src="../.gitbook/assets/module-05-slides.pdf" %}
+Lecture slides — Laminar and Turbulent Flows
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-05-workbook.pdf" %}
+Student workbook — Flow Regimes
+{% endfile %}
 
 ## Key equations
 

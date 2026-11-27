@@ -201,11 +201,10 @@ for m in MODULES:
     lines.append("## Learning outcomes\n\nBy the end of this module you should be able to:\n")
     lines += [f"{i}. {o}" for i, o in enumerate(m["outcomes"], 1)]
     lines.append("\n## Course materials\n")
-    lines.append("| Material | Link |\n|---|---|")
     for name, fid in m["materials"]:
-        lines.append(f"| {name} | [Open PDF](../{PDF(fid)}) |")
+        lines.append(f'{{% file src="../{PDF(fid)}" %}}\n{name}\n{{% endfile %}}\n')
     if m.get("no_workbook"):
-        lines.append("| Student workbook | *Not issued for this module — see \"Practice\" below.* |")
+        lines.append("*No student workbook is issued for this module — see \"Practice\" below.*")
     lines.append("\n## Key equations\n")
     lines += [f"- {e}" for e in m["eqs"]]
     lines.append("\n## Big ideas\n")

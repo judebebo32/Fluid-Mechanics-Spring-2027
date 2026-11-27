@@ -15,10 +15,11 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Applications of Momentum Balances | [Open PDF](../.gitbook/assets/module-09-slides.pdf) |
-| Student workbook | *Not issued for this module — see "Practice" below.* |
+{% file src="../.gitbook/assets/module-09-slides.pdf" %}
+Lecture slides — Applications of Momentum Balances
+{% endfile %}
+
+*No student workbook is issued for this module — see "Practice" below.*
 
 ## Key equations
 

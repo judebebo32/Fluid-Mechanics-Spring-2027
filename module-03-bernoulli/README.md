@@ -18,10 +18,13 @@ By the end of this module you should be able to:
 
 ## Course materials
 
-| Material | Link |
-|---|---|
-| Lecture slides — Bernoulli's Equation | [Open PDF](../.gitbook/assets/module-03-slides.pdf) |
-| Student workbook — Bernoulli's Equation | [Open PDF](../.gitbook/assets/module-03-workbook.pdf) |
+{% file src="../.gitbook/assets/module-03-slides.pdf" %}
+Lecture slides — Bernoulli's Equation
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-03-workbook.pdf" %}
+Student workbook — Bernoulli's Equation
+{% endfile %}
 
 ## Key equations
 
