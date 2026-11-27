@@ -1,13 +1,10 @@
-# GitBook Site Git Sync configuration
-# Schema: https://api.gitbook.com/gitbook-docs.yaml
 $schema: https://api.gitbook.com/gitbook-docs.yaml
-version: 1
 site:
   title: "ENGR 233: Chemical Engineering Fluid Mechanics"
   structure:
     - type: space
       key: space-engr233-course-book
-      title: "ENGR 233 Course Book"
+      title: ENGR 233 Course Book
       path: course
       default: true
       content:
