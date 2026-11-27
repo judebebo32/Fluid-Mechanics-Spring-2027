@@ -17,8 +17,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Pipe Friction and Pressure Drop | [Open PDF](../files/module-06-slides.pdf) |
-| Student worksheet — Pipe Friction | [Open PDF](../files/module-06-workbook.pdf) |
+| Lecture slides — Pipe Friction and Pressure Drop | [Open PDF](../.gitbook/assets/module-06-slides.pdf) |
+| Student worksheet — Pipe Friction | [Open PDF](../.gitbook/assets/module-06-workbook.pdf) |
 
 ## Key equations
 

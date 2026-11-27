@@ -31,4 +31,4 @@
 | 9 | [Applications of Momentum Balances](../module-09-momentum-applications/README.md) | de Nevers Ch. 7, §7.3 |
 | 10 | [Dimensional Analysis and Special Fluid Flows](../module-10-self-learning/README.md) *(self-learning)* | Ch. 9; intro Ch. 8 & 13 |
 
-The full syllabus, including policies and support resources, is available as a [PDF](../files/syllabus.pdf).
+The full syllabus, including policies and support resources, is available as a [PDF](../.gitbook/assets/syllabus.pdf).

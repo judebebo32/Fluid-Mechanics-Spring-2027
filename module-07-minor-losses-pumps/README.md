@@ -19,8 +19,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Piping Systems, Minor Losses and Pumps | [Open PDF](../files/module-07-slides.pdf) |
-| Student workbook — Minor Losses and Pumps | [Open PDF](../files/module-07-workbook.pdf) |
+| Lecture slides — Piping Systems, Minor Losses and Pumps | [Open PDF](../.gitbook/assets/module-07-slides.pdf) |
+| Student workbook — Minor Losses and Pumps | [Open PDF](../.gitbook/assets/module-07-workbook.pdf) |
 
 ## Key equations
 

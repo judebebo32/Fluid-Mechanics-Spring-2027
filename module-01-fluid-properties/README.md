@@ -20,8 +20,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Properties of Fluids | [Open PDF](../files/module-01-slides.pdf) |
-| Student workbook — Module 1 | [Open PDF](../files/module-01-workbook.pdf) |
+| Lecture slides — Properties of Fluids | [Open PDF](../.gitbook/assets/module-01-slides.pdf) |
+| Student workbook — Module 1 | [Open PDF](../.gitbook/assets/module-01-workbook.pdf) |
 
 ## Key equations
 

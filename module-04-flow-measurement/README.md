@@ -18,8 +18,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Bernoulli Applications | [Open PDF](../files/module-04-slides.pdf) |
-| Student workbook — Bernoulli Applications | [Open PDF](../files/module-04-workbook.pdf) |
+| Lecture slides — Bernoulli Applications | [Open PDF](../.gitbook/assets/module-04-slides.pdf) |
+| Student workbook — Bernoulli Applications | [Open PDF](../.gitbook/assets/module-04-workbook.pdf) |
 
 ## Key equations
 

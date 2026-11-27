@@ -20,8 +20,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Bernoulli's Equation | [Open PDF](../files/module-03-slides.pdf) |
-| Student workbook — Bernoulli's Equation | [Open PDF](../files/module-03-workbook.pdf) |
+| Lecture slides — Bernoulli's Equation | [Open PDF](../.gitbook/assets/module-03-slides.pdf) |
+| Student workbook — Bernoulli's Equation | [Open PDF](../.gitbook/assets/module-03-workbook.pdf) |
 
 ## Key equations
 

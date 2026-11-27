@@ -4,7 +4,7 @@ import os, sys, textwrap
 OUT = sys.argv[1]
 D = lambda i: f"https://drive.google.com/file/d/{i}/view"
 FOLDER = "https://drive.google.com/drive/folders/1oxyzwISdohslRk09XztR0PjCfiCFQMVF"
-SYLLABUS = "files/syllabus.pdf"
+SYLLABUS = ".gitbook/assets/syllabus.pdf"
 PDFMAP = {"1RHA-4ykHyJatlGDq3j_44s8Dg85OEGun":"module-01-slides","1UznYBq4x4CQOahY3Kqva-ane96FQwJK-":"module-01-workbook",
  "1j2wwy7ksyLTRRWtpFqC9IAtJpzTiHzOP":"module-02a-slides","17cjWPfXefabuMJM2olKaTXq__WjWb_np":"module-02b-slides","1-GyQ47xrneuj_9QP-1XaDS5h6P_nKz_T":"module-02-workbook",
  "1kopLDhuSAx3hS4gwNyLVupcRX3e6sQjI":"module-03-slides","17f8aRLtaWwMpbZS9YVI5Hdjey74hhuHn":"module-03-workbook",
@@ -14,7 +14,7 @@ PDFMAP = {"1RHA-4ykHyJatlGDq3j_44s8Dg85OEGun":"module-01-slides","1UznYBq4x4CQOa
  "1nRgd6U-Lxw6mEGYvDt8b9qp36v5P00C1":"module-07-slides","1SlIGq93XMDJkJFcvfMHfSJ21YhTImmLh":"module-07-workbook",
  "1kgJ3fa7zT6SrVrTMRdyQ6nrwSBIP3dAt":"module-08-slides","10T5nbtnyAIQdGHcrQFCQjn5AEmYwqpfh":"module-08-workbook",
  "1p4rOMVfoUJxkgc0166L5u-OJ8VdhP67h":"module-09-slides"}
-PDF = lambda fid: f"files/{PDFMAP[fid]}.pdf"
+PDF = lambda fid: f".gitbook/assets/{PDFMAP[fid]}.pdf"
 SELF = {1:"A. Excel for engineering data analysis",2:"B. Unsteady-state mass balances",3:"C. Siphons and tank draining",
         5:"D. Shell balances and the entrance region",7:"E. Hydraulic diameter and economic pipe size"}
 

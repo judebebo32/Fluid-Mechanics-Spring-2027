@@ -17,8 +17,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Momentum Balances | [Open PDF](../files/module-08-slides.pdf) |
-| Student workbook — Momentum Balances | [Open PDF](../files/module-08-workbook.pdf) |
+| Lecture slides — Momentum Balances | [Open PDF](../.gitbook/assets/module-08-slides.pdf) |
+| Student workbook — Momentum Balances | [Open PDF](../.gitbook/assets/module-08-workbook.pdf) |
 
 ## Key equations
 

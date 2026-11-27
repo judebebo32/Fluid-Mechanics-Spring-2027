@@ -20,9 +20,9 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides 2a — Fluid Statics | [Open PDF](../files/module-02a-slides.pdf) |
-| Lecture slides 2b — Mass Balance | [Open PDF](../files/module-02b-slides.pdf) |
-| Student workbook — Fluid Statics | [Open PDF](../files/module-02-workbook.pdf) |
+| Lecture slides 2a — Fluid Statics | [Open PDF](../.gitbook/assets/module-02a-slides.pdf) |
+| Lecture slides 2b — Mass Balance | [Open PDF](../.gitbook/assets/module-02b-slides.pdf) |
+| Student workbook — Fluid Statics | [Open PDF](../.gitbook/assets/module-02-workbook.pdf) |
 
 ## Key equations
 

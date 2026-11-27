@@ -19,8 +19,8 @@ By the end of this module you should be able to:
 
 | Material | Link |
 |---|---|
-| Lecture slides — Laminar and Turbulent Flows | [Open PDF](../files/module-05-slides.pdf) |
-| Student workbook — Flow Regimes | [Open PDF](../files/module-05-workbook.pdf) |
+| Lecture slides — Laminar and Turbulent Flows | [Open PDF](../.gitbook/assets/module-05-slides.pdf) |
+| Student workbook — Flow Regimes | [Open PDF](../.gitbook/assets/module-05-workbook.pdf) |
 
 ## Key equations
 
