@@ -334,7 +334,7 @@ def mat_cell(m):
     if m.get("no_workbook"): out.append("*No workbook*")
     return "<br>".join(out)
 rows = "\n".join(f"| {m['n']} | [{m['title']}]({m['slug']}/README.md)<br><small>{m['reading']}</small> | " + "<br>".join("• " + o for o in m["outcomes"]) + f" | {mat_cell(m)} |" for m in MODULES)
-PROFILE = "https://www.bucknell.edu/fac-staff/jude-okolie"   # replace with personal website when available
+PROFILE = "https://www.judeokolie.com"
 w("README.md", f"""
 ---
 cover: .gitbook/assets/cover.png
@@ -450,7 +450,7 @@ Grades are not curved. The full scale is in [Grading and Policies](course-inform
 
 ## About the instructor
 
-**[Jude Okolie]({PROFILE})** is an Assistant Professor of Chemical Engineering at Bucknell University. His research focuses on sustainable energy and process systems, including biofuels, hydrogen and waste-to-value processes, and the use of artificial intelligence in chemical engineering. Students have the chance to join his research lab. Find out more on his **[profile page]({PROFILE})**.
+**[Jude Okolie]({PROFILE})** is an Assistant Professor of Chemical Engineering at Bucknell University. His research focuses on sustainable energy and process systems, including biofuels, hydrogen and waste-to-value processes, and the use of artificial intelligence in chemical engineering. Students have the chance to join his research lab. Find out more on his **[personal website]({PROFILE})**.
 """)
 
 

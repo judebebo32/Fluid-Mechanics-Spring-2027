@@ -7,7 +7,7 @@ coverY: 0
 
 **Spring 2027 · Bucknell University · Department of Chemical Engineering**
 
-**Instructor: [Prof. Jude Okolie](https://www.bucknell.edu/fac-staff/jude-okolie), Assistant Professor of Chemical Engineering**
+**Instructor: [Prof. Jude Okolie](https://www.judeokolie.com), Assistant Professor of Chemical Engineering**
 
 Every chemical plant is, at heart, a network of fluids on the move. Crude oil is pumped through refineries. Cooling water circulates through heat exchangers. Reactants are fed into reactors, slurries are pushed through pipelines, and cell cultures are stirred in bioreactors. Choosing the right pump, sizing a pipe or predicting the force on a bend means understanding how fluids behave. That understanding is what this course gives you.
 
@@ -120,4 +120,4 @@ Grades are not curved. The full scale is in [Grading and Policies](course-inform
 
 ## About the instructor
 
-**[Jude Okolie](https://www.bucknell.edu/fac-staff/jude-okolie)** is an Assistant Professor of Chemical Engineering at Bucknell University. His research focuses on sustainable energy and process systems, including biofuels, hydrogen and waste-to-value processes, and the use of artificial intelligence in chemical engineering. Students have the chance to join his research lab. Find out more on his **[profile page](https://www.bucknell.edu/fac-staff/jude-okolie)**.
+**[Jude Okolie](https://www.judeokolie.com)** is an Assistant Professor of Chemical Engineering at Bucknell University. His research focuses on sustainable energy and process systems, including biofuels, hydrogen and waste-to-value processes, and the use of artificial intelligence in chemical engineering. Students have the chance to join his research lab. Find out more on his **[personal website](https://www.judeokolie.com)**.
