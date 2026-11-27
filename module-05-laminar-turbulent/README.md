@@ -1,0 +1,49 @@
+# Module 5: Laminar and Turbulent Flow
+
+> **Textbook:** de Nevers Ch. 6, §6.1–6.4
+>
+> **Syllabus topics:** Reynolds number; Reynolds experiment; laminar, transitional and turbulent flow; shear stress and viscosity; entrance region and fully developed flow; laminar velocity profiles; introduction to shell balances for pipe flow.
+>
+> 📘 **Self-learning required:** part of this module is not in the slides. See [Supplementary Topics — D. Shell balances and the entrance region](../self-learning/supplementary-topics.md).
+
+## Learning outcomes
+
+By the end of this module you should be able to:
+
+1. Distinguish laminar, transitional and turbulent pipe flow.
+2. Explain instantaneous versus time-averaged velocity.
+3. Calculate Re and use it to classify internal flow.
+4. Sketch and interpret laminar and turbulent velocity profiles.
+
+## Course materials
+
+| Material | Link |
+|---|---|
+| Lecture slides — Laminar and Turbulent Flows | [Open PDF](../files/module-05-slides.pdf) |
+| Student workbook — Flow Regimes | [Open PDF](../files/module-05-workbook.pdf) |
+
+## Key equations
+
+- Re = ρVD/μ = VD/ν
+- Darcy–Weisbach: Δp = f_D (L/D)(ρV²/2)
+- Laminar: f_D = 64/Re  (equivalently f_F = 16/Re)
+- Colebrook: 1/√f_D = −2 log₁₀[ ε/(3.7D) + 2.51/(Re √f_D) ]
+- Laminar profile: u(r) = 2V[1 − (r/R)²],  u_max = 2V
+
+## Big ideas
+
+- Low Re: viscosity damps disturbances. High Re: inertia sustains them.
+- The transition range is not a sharp boundary — inlet disturbances and roughness matter.
+- Roughness matters in turbulent flow but not in fully developed laminar flow.
+
+## How to work through this module
+
+1. Read the textbook sections listed above.
+2. Go through the lecture slides.
+3. Attempt every workbook question **before** checking resources, showing units and reasoning.
+4. Submit the completed workbook at the end of the week (part of the 10 % participation and workbook grade).
+
+
+---
+
+← [Module 4](../module-04-flow-measurement/README.md) &nbsp;|&nbsp; [Module 6](../module-06-pipe-friction/README.md) →

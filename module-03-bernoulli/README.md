@@ -1,0 +1,56 @@
+# Module 3: Bernoulli Equation and Mechanical Energy Balance
+
+> **Textbook:** de Nevers Ch. 5, §5.1–5.7, §5.10
+>
+> **Syllabus topics:** Development of the Bernoulli equation; pressure, velocity and elevation terms; assumptions and limitations; Torricelli equation; unsteady flow; applications to tanks and siphons; tank drainage.
+>
+> 📘 **Self-learning required:** part of this module is not in the slides. See [Supplementary Topics — C. Siphons and tank draining](../self-learning/supplementary-topics.md).
+
+## Learning outcomes
+
+By the end of this module you should be able to:
+
+1. Classify a flow regime with the Reynolds number.
+2. Use continuity to relate area and velocity.
+3. Apply Bernoulli's equation between two points and state its assumptions.
+4. Extend the energy balance with friction loss and pump work.
+5. Determine pump head and pump power.
+
+## Course materials
+
+| Material | Link |
+|---|---|
+| Lecture slides — Bernoulli's Equation | [Open PDF](../files/module-03-slides.pdf) |
+| Student workbook — Bernoulli's Equation | [Open PDF](../files/module-03-workbook.pdf) |
+
+## Key equations
+
+- Continuity (incompressible): V₁A₁ = V₂A₂
+- Bernoulli: p₁/ρ + V₁²/2 + gz₁ = p₂/ρ + V₂²/2 + gz₂
+- Head form: p/(ρg) + V²/(2g) + z = constant
+- Torricelli: V = √(2gh)
+- Extended (head form): p₁/ρg + V₁²/2g + z₁ + h_p = p₂/ρg + V₂²/2g + z₂ + h_L
+- Hydraulic power: P = ρ g Q h_p ;  shaft power = P / η
+
+## Big ideas
+
+- Bernoulli assumes steady, incompressible, frictionless flow along a streamline with no shaft work.
+- Where velocity goes up (smaller area, same elevation), pressure goes down.
+- A pump must supply the elevation rise plus all friction losses — more than Δz alone.
+
+## Quick self-check
+
+- Water drains from an open tank through an orifice 5 m below the surface. Ideal exit speed? (9.9 m/s)
+- Why is the input power to a 75 % efficient pump larger than ρgQh_p?
+
+## How to work through this module
+
+1. Read the textbook sections listed above.
+2. Go through the lecture slides.
+3. Attempt every workbook question **before** checking resources, showing units and reasoning.
+4. Submit the completed workbook at the end of the week (part of the 10 % participation and workbook grade).
+
+
+---
+
+← [Module 2](../module-02-statics-mass-balance/README.md) &nbsp;|&nbsp; [Module 4](../module-04-flow-measurement/README.md) →
