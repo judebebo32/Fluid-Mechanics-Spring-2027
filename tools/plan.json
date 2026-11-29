@@ -1,0 +1,135 @@
+[
+ {
+  "src": "module-01-slides.pdf",
+  "out": "module-01-slides.pdf",
+  "title": "Introduction to Fluid Mechanics and Fluid Properties",
+  "kind": "Lecture slides",
+  "module": "Module 1 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-01-workbook.pdf",
+  "out": "module-01-workbook.pdf",
+  "title": "Introduction to Fluid Mechanics and Fluid Properties",
+  "kind": "Student workbook",
+  "module": "Module 1 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-02a-slides.pdf",
+  "out": "module-02a-slides.pdf",
+  "title": "Fluid Statics",
+  "kind": "Lecture slides",
+  "module": "Module 2 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-02b-slides.pdf",
+  "out": "module-02b-slides.pdf",
+  "title": "Mass Balances",
+  "kind": "Lecture slides",
+  "module": "Module 2 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-02-workbook.pdf",
+  "out": "module-02-workbook.pdf",
+  "title": "Fluid Statics and Mass Balances",
+  "kind": "Student workbook",
+  "module": "Module 2 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-03-slides.pdf",
+  "out": "module-03-slides.pdf",
+  "title": "Bernoulli Equation and Mechanical Energy Balance",
+  "kind": "Lecture slides",
+  "module": "Module 3 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-03-workbook.pdf",
+  "out": "module-03-workbook.pdf",
+  "title": "Bernoulli Equation and Mechanical Energy Balance",
+  "kind": "Student workbook",
+  "module": "Module 3 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-04-slides.pdf",
+  "out": "module-04-slides.pdf",
+  "title": "Bernoulli Applications and Flow Measurement",
+  "kind": "Lecture slides",
+  "module": "Module 4 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-04-workbook.pdf",
+  "out": "module-04-workbook.pdf",
+  "title": "Bernoulli Applications and Flow Measurement",
+  "kind": "Student workbook",
+  "module": "Module 4 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-05-slides.pdf",
+  "out": "module-05-slides.pdf",
+  "title": "Laminar and Turbulent Flow",
+  "kind": "Lecture slides",
+  "module": "Module 5 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-05-workbook.pdf",
+  "out": "module-05-workbook.pdf",
+  "title": "Laminar and Turbulent Flow",
+  "kind": "Student workbook",
+  "module": "Module 5 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-06-slides.pdf",
+  "out": "module-06-slides.pdf",
+  "title": "Pipe Friction and Pressure Drop",
+  "kind": "Lecture slides",
+  "module": "Module 6 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-06-workbook.pdf",
+  "out": "module-06-workbook.pdf",
+  "title": "Pipe Friction and Pressure Drop",
+  "kind": "Student workbook",
+  "module": "Module 6 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-07-slides.pdf",
+  "out": "module-07-slides.pdf",
+  "title": "Piping Systems, Minor Losses and Pumps",
+  "kind": "Lecture slides",
+  "module": "Module 7 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-07-workbook.pdf",
+  "out": "module-07-workbook.pdf",
+  "title": "Piping Systems, Minor Losses and Pumps",
+  "kind": "Student workbook",
+  "module": "Module 7 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-08-slides.pdf",
+  "out": "module-08-slides.pdf",
+  "title": "Momentum Balances",
+  "kind": "Lecture slides",
+  "module": "Module 8 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-08-workbook.pdf",
+  "out": "module-08-workbook.pdf",
+  "title": "Momentum Balances",
+  "kind": "Student workbook",
+  "module": "Module 8 \u00b7 ENGR 233"
+ },
+ {
+  "src": "module-09-slides.pdf",
+  "out": "module-09-slides.pdf",
+  "title": "Applications of Momentum Balances",
+  "kind": "Lecture slides",
+  "module": "Module 9 \u00b7 ENGR 233"
+ },
+ {
+  "src": "syllabus.pdf",
+  "out": "syllabus.pdf",
+  "title": "Course syllabus",
+  "kind": "Syllabus",
+  "module": "Spring 2027"
+ }
+]
