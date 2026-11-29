@@ -358,10 +358,10 @@ ENGR 233 takes you from fluids at rest to fluids in motion. You will build the t
 | **Credit** | 1 unit: 3 hours of lecture and 2 hours of lab per week |
 | **Prerequisites** | ENGR 100 and ENGR 215 · Corequisite: CHEG 210 |
 | **Textbook** | Noel de Nevers, *Fluid Mechanics for Chemical Engineers*, 3rd ed., McGraw-Hill, 2005 |
-| **This book covers** | The **lecture** component: 10 modules with slides, workbooks, key equations and self-learning guides |
-| **Lab** | Run separately, with its own materials. See the note below |
+| **This book covers** | The **lecture** component (10 modules with slides, workbooks, key equations and self-learning guides) and the **laboratory** component (5 structured labs) |
+| **Lab** | Five structured experiments with manuals, workbooks, Excel templates and videos. See [Laboratory](laboratory/README.md) |
 
-> 🧪 **About the lab component.** ENGR 233 has a weekly experimental laboratory worth 20 % of your grade. The lab is managed **separately from this course book and its repository**. Lab manuals, schedules, safety requirements and report guidelines are distributed through the lab's own channels. This site covers the lecture material only.
+> 🧪 **About the lab component.** ENGR 233 has a weekly experimental laboratory worth 20 % of your grade. The five labs, with their demonstrations, manuals, workbooks, Excel templates and videos, are in the **[Laboratory](laboratory/README.md)** part of this book. Start with the Lab 1 self-learning guide.
 
 ## The big picture: three conservation laws
 
@@ -384,7 +384,7 @@ By the end of the course you should be able to:
 3. **Reason with dimensionless numbers** such as Re, the friction factor and the loss coefficients, and know when a correlation applies.
 4. **Communicate technical work clearly**, with labelled diagrams, stated assumptions, units in every step and a sanity check on the result.
 
-Designing and running experiments (the course's experimental outcome) is developed in the separate lab component.
+Designing and running experiments (the course's experimental outcome) is developed in the [Laboratory](laboratory/README.md) component.
 
 ## How each module works
 
@@ -421,7 +421,7 @@ Designing and running experiments (the course's experimental outcome) is develop
 |---|---|---|
 | Participation and workbooks | 10 % | Weekly workbooks submitted at the end of each module |
 | Assignments | 20 % | Problem sets |
-| Laboratory | 20 % | Assessed in the separate lab component |
+| Laboratory | 20 % | Lab workbooks and team reports. See [Laboratory](laboratory/README.md) |
 | Exams | 50 % | Cover lecture modules, including self-learning topics |
 
 Grades are not curved. The full scale is in [Grading and Policies](course-information/grading-and-policies.md).
@@ -439,9 +439,22 @@ Grades are not curved. The full scale is in [Grading and Policies](course-inform
 {rows}
 | 10 | [Dimensional Analysis and Special Fluid Flows](module-10-self-learning/README.md)<br><small>de Nevers Ch. 9; intro Ch. 8 & 13</small> | • Check any equation for dimensional homogeneity.<br>• Use the Buckingham π method to find dimensionless groups.<br>• Interpret Re, Fr, We, Ma and Eu as force ratios.<br>• Use similitude to scale model results to a prototype.<br>• Describe when compressible or non-Newtonian behaviour changes the methods. | [Self-learning guide](module-10-self-learning/README.md) |
 
+## Laboratory
+
+| Lab | Experiment | Demonstrations |
+|---|---|---|
+| 1 | [Introduction to Fluid Mechanics Experiments](laboratory/lab-01-introduction.md): procedures, measurements, Excel analysis, fluid properties | Fluid statics and pressure measurement |
+| 2 | [Tank Drainage and Siphon](laboratory/lab-02-tank-drainage-siphon.md) | Bernoulli and flow measurement (Venturi, orifice) |
+| 3 | [Flow Regimes and Reynolds Number](laboratory/lab-03-reynolds.md) | Osborne Reynolds dye visualisation |
+| 4 | [Pressure Drop in Pipes and Minor Losses](laboratory/lab-04-pipe-friction.md) | Piping-system and minor-loss exercise |
+| 5 | [Impact of a Jet and Fluid Forces](laboratory/lab-05-impact-of-jet.md) | Momentum demonstrations |
+
+See the [Laboratory overview](laboratory/README.md) for manuals, workbooks, Excel templates and videos.
+
 ## Start here
 
 - [Syllabus summary](course-information/syllabus.md)
+- [Laboratory overview and Lab 1 self-learning guide](laboratory/README.md)
 - [Grading and policies](course-information/grading-and-policies.md)
 - [Course conventions: read before Module 3](course-information/conventions.md)
 - [Formula sheet](resources/formula-sheet.md)
@@ -603,6 +616,12 @@ summ = ["# Summary\n", "* [Welcome](README.md)\n", "## Course Information\n",
         "* [Course Conventions](course-information/conventions.md)\n", "## Modules\n"]
 summ += [f"* [Module {m['n']}: {m['title']}]({m['slug']}/README.md)" for m in MODULES]
 summ += ["* [Module 10: Dimensional Analysis (Self-Learning)](module-10-self-learning/README.md)\n",
+         "## Laboratory\n", "* [Laboratory Overview](laboratory/README.md)",
+         "* [Lab 1: Introduction to Fluid Mechanics Experiments](laboratory/lab-01-introduction.md)",
+         "* [Lab 2: Tank Drainage and Siphon](laboratory/lab-02-tank-drainage-siphon.md)",
+         "* [Lab 3: Flow Regimes and Reynolds Number](laboratory/lab-03-reynolds.md)",
+         "* [Lab 4: Pressure Drop in Pipes and Minor Losses](laboratory/lab-04-pipe-friction.md)",
+         "* [Lab 5: Impact of a Jet and Fluid Forces](laboratory/lab-05-impact-of-jet.md)\n",
          "## Self-Learning\n", "* [Supplementary Topics (not in slides)](self-learning/supplementary-topics.md)\n",
          "## Resources\n", "* [Formula Sheet](resources/formula-sheet.md)"]
 w("SUMMARY.md", "\n".join(summ) + "\n")

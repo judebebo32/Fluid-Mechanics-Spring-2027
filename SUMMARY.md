@@ -21,6 +21,15 @@
 * [Module 9: Applications of Momentum Balances](module-09-momentum-applications/README.md)
 * [Module 10: Dimensional Analysis (Self-Learning)](module-10-self-learning/README.md)
 
+## Laboratory
+
+* [Laboratory Overview](laboratory/README.md)
+* [Lab 1: Introduction to Fluid Mechanics Experiments](laboratory/lab-01-introduction.md)
+* [Lab 2: Tank Drainage and Siphon](laboratory/lab-02-tank-drainage-siphon.md)
+* [Lab 3: Flow Regimes and Reynolds Number](laboratory/lab-03-reynolds.md)
+* [Lab 4: Pressure Drop in Pipes and Minor Losses](laboratory/lab-04-pipe-friction.md)
+* [Lab 5: Impact of a Jet and Fluid Forces](laboratory/lab-05-impact-of-jet.md)
+
 ## Self-Learning
 
 * [Supplementary Topics (not in slides)](self-learning/supplementary-topics.md)
@@ -28,4 +37,3 @@
 ## Resources
 
 * [Formula Sheet](resources/formula-sheet.md)
-

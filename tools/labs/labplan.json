@@ -1,0 +1,86 @@
+[
+ {
+  "src": "lab-01-guide.pdf",
+  "out": "lab-01-guide.pdf",
+  "title": "Introduction to Fluid Mechanics Experiments",
+  "kind": "Self-learning guide",
+  "module": "Lab 1 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-01-manual.pdf",
+  "out": "lab-01-manual.pdf",
+  "title": "Fluid Properties",
+  "kind": "Lab manual",
+  "module": "Lab 1 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-01-workbook.pdf",
+  "out": "lab-01-workbook.pdf",
+  "title": "Introduction to Fluid Mechanics Experiments and Fluid Properties",
+  "kind": "Lab workbook",
+  "module": "Lab 1 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-02-manual.pdf",
+  "out": "lab-02-manual.pdf",
+  "title": "Tank Drainage and Siphon Experiments",
+  "kind": "Lab manual",
+  "module": "Lab 2 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-02-bernoulli-demo.pdf",
+  "out": "lab-02-bernoulli-demo.pdf",
+  "title": "Bernoulli Equation and Flow Measurement",
+  "kind": "Demonstration manual",
+  "module": "Lab 2 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-02-workbook.pdf",
+  "out": "lab-02-workbook.pdf",
+  "title": "Tank Drainage and Siphon Experiments",
+  "kind": "Lab workbook",
+  "module": "Lab 2 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-03-manual.pdf",
+  "out": "lab-03-manual.pdf",
+  "title": "Flow Regimes and Reynolds Number",
+  "kind": "Lab manual",
+  "module": "Lab 3 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-03-workbook.pdf",
+  "out": "lab-03-workbook.pdf",
+  "title": "Flow Regimes and Reynolds Number",
+  "kind": "Lab workbook",
+  "module": "Lab 3 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-04-manual.pdf",
+  "out": "lab-04-manual.pdf",
+  "title": "Pressure Drop in Pipes and Minor Losses",
+  "kind": "Lab manual",
+  "module": "Lab 4 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-04-workbook.pdf",
+  "out": "lab-04-workbook.pdf",
+  "title": "Pressure Drop in Pipes and Minor Losses",
+  "kind": "Lab workbook",
+  "module": "Lab 4 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-05-manual.pdf",
+  "out": "lab-05-manual.pdf",
+  "title": "Impact of a Jet and Fluid Forces",
+  "kind": "Lab manual",
+  "module": "Lab 5 \u00b7 ENGR 233"
+ },
+ {
+  "src": "lab-05-workbook.pdf",
+  "out": "lab-05-workbook.pdf",
+  "title": "Impact of a Jet and Fluid Forces",
+  "kind": "Lab workbook",
+  "module": "Lab 5 \u00b7 ENGR 233"
+ }
+]
