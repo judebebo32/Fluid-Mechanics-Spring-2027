@@ -36,4 +36,4 @@ AI may be used in a limited way: to generate ideas and find sources for lab repo
 
 ## Accessibility and wellbeing
 
-Students who may need accommodations should contact the Office of Accessibility Resources (OAR) at 570-577-1188 or OAR@bucknell.edu ([bucknell.edu/Accessibility](https://www.bucknell.edu/Accessibility)). For mental-health support contact your Associate Academic Dean or the Dean of Students (570-577-1601); the Counseling & Student Development Center is available 24/7 at 570-577-1604. See the [full syllabus](../.gitbook/assets/syllabus.pdf) for more resources.
+Students who may need accommodations should contact the Office of Accessibility Resources (OAR) at 570-577-1188 or OAR@bucknell.edu ([bucknell.edu/Accessibility](https://www.bucknell.edu/Accessibility)). For mental-health support contact your Associate Academic Dean or the Dean of Students (570-577-1601); the Counseling & Student Development Center is available 24/7 at 570-577-1604. See the [full syllabus](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/syllabus.pdf) for more resources.

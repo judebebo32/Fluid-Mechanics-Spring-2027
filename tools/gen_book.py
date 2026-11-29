@@ -15,6 +15,7 @@ PDFMAP = {"1RHA-4ykHyJatlGDq3j_44s8Dg85OEGun":"module-01-slides","1UznYBq4x4CQOa
  "1kgJ3fa7zT6SrVrTMRdyQ6nrwSBIP3dAt":"module-08-slides","10T5nbtnyAIQdGHcrQFCQjn5AEmYwqpfh":"module-08-workbook",
  "1p4rOMVfoUJxkgc0166L5u-OJ8VdhP67h":"module-09-slides"}
 PDF = lambda fid: f".gitbook/assets/{PDFMAP[fid]}.pdf"
+RAW = "https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/"
 SELF = {1:"A. Excel for engineering data analysis",2:"B. Unsteady-state mass balances",3:"C. Siphons and tank draining",
         5:"D. Shell balances and the entrance region",7:"E. Hydraulic diameter and economic pipe size"}
 
@@ -329,7 +330,7 @@ def mat_cell(m):
     out=[]
     for name, fid in m["materials"]:
         label = "Workbook" if "workbook" in name.lower() or "worksheet" in name.lower() else ("Slides " + name.split()[2] if name.startswith("Lecture slides 2") else "Slides")
-        out.append(f"[{label}]({PDF(fid)})")
+        out.append(f"[{label}]({RAW}{PDF(fid)})")
     if m.get("no_workbook"): out.append("*No workbook*")
     return "<br>".join(out)
 rows = "\n".join(f"| {m['n']} | [{m['title']}]({m['slug']}/README.md)<br><small>{m['reading']}</small> | " + "<br>".join("• " + o for o in m["outcomes"]) + f" | {mat_cell(m)} |" for m in MODULES)
@@ -445,7 +446,7 @@ Grades are not curved. The full scale is in [Grading and Policies](course-inform
 - [Course conventions: read before Module 3](course-information/conventions.md)
 - [Formula sheet](resources/formula-sheet.md)
 - [Self-learning: supplementary topics not in the slides](self-learning/supplementary-topics.md)
-- [Full syllabus (PDF)]({SYLLABUS})
+- [Full syllabus (PDF)]({RAW}{SYLLABUS})
 
 ## About the instructor
 
@@ -479,7 +480,7 @@ w("course-information/syllabus.md", f"""
 """ + "\n".join(f"| {m['n']} | [{m['title']}](../{m['slug']}/README.md) | {m['reading']} |" for m in MODULES) + f"""
 | 10 | [Dimensional Analysis and Special Fluid Flows](../module-10-self-learning/README.md) *(self-learning)* | Ch. 9; intro Ch. 8 & 13 |
 
-The full syllabus, including policies and support resources, is available as a [PDF](../{SYLLABUS}).
+The full syllabus, including policies and support resources, is available as a [PDF]({RAW}{SYLLABUS}).
 """)
 
 w("course-information/grading-and-policies.md", f"""
@@ -521,7 +522,7 @@ AI may be used in a limited way: to generate ideas and find sources for lab repo
 
 ## Accessibility and wellbeing
 
-Students who may need accommodations should contact the Office of Accessibility Resources (OAR) at 570-577-1188 or OAR@bucknell.edu ([bucknell.edu/Accessibility](https://www.bucknell.edu/Accessibility)). For mental-health support contact your Associate Academic Dean or the Dean of Students (570-577-1601); the Counseling & Student Development Center is available 24/7 at 570-577-1604. See the [full syllabus](../{SYLLABUS}) for more resources.
+Students who may need accommodations should contact the Office of Accessibility Resources (OAR) at 570-577-1188 or OAR@bucknell.edu ([bucknell.edu/Accessibility](https://www.bucknell.edu/Accessibility)). For mental-health support contact your Associate Academic Dean or the Dean of Students (570-577-1601); the Counseling & Student Development Center is available 24/7 at 570-577-1604. See the [full syllabus]({RAW}{SYLLABUS}) for more resources.
 """)
 
 w("course-information/conventions.md", """
