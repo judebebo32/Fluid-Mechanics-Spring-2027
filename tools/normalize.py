@@ -6,7 +6,7 @@ NAVY = (0.11, 0.20, 0.36)
 ACCENT = (0.85, 0.45, 0.13)
 GREY = (0.40, 0.40, 0.40)
 COURSE = "ENGR 233 · Chemical Engineering Fluid Mechanics"
-FOOT = "Prof. Jude Okolie · Bucknell University · Spring 2027"
+FOOT = "Prof. Jude Okolie · Bucknell University"
 TOP, BOT, SIDE = 46, 40, 30
 
 
@@ -14,7 +14,7 @@ def cover(doc, title, kind, module):
     p = doc.new_page(width=W, height=H)
     p.draw_rect(fitz.Rect(0, 0, W, 300), color=None, fill=NAVY)
     p.draw_rect(fitz.Rect(0, 300, W, 306), color=None, fill=ACCENT)
-    p.insert_textbox(fitz.Rect(54, 70, W - 54, 100), "ENGR 233 · SPRING 2027",
+    p.insert_textbox(fitz.Rect(54, 70, W - 54, 100), "ENGR 233 · COURSE BOOK",
                      fontsize=12, fontname="hebo", color=ACCENT)
     p.insert_textbox(fitz.Rect(54, 100, W - 54, 200),
                      "Chemical Engineering\nFluid Mechanics",

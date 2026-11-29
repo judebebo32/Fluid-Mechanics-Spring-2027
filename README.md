@@ -5,7 +5,7 @@ coverY: 0
 
 # ENGR 233: Chemical Engineering Fluid Mechanics
 
-**Spring 2027 · Bucknell University · Department of Chemical Engineering**
+**Bucknell University · Department of Chemical Engineering**
 
 **Instructor: [Prof. Jude Okolie](https://www.judeokolie.com), Assistant Professor of Chemical Engineering**
 

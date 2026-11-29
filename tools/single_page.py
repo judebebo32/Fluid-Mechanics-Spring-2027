@@ -103,7 +103,7 @@ li{{margin:3px 0}}
 </style></head><body>
 <div class="top"><button id="tg" aria-label="Open menu">☰</button><b>ENGR 233 Fluid Mechanics</b></div>
 <div class="wrap">
-<aside id="sb"><div class="brand">ENGR 233<small>Chemical Engineering Fluid Mechanics · Spring 2027</small></div>
+<aside id="sb"><div class="brand">ENGR 233<small>Chemical Engineering Fluid Mechanics</small></div>
 <input id="q" type="search" placeholder="Search the book…" aria-label="Search">
 {''.join(side)}
 </aside>

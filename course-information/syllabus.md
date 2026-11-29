@@ -3,7 +3,6 @@
 | | |
 |---|---|
 | **Course** | ENGR 233: Chemical Engineering Fluid Mechanics |
-| **Term** | Spring 2027 |
 | **Instructor** | Jude Okolie, Assistant Professor of Chemical Engineering |
 | **Credit** | 1 unit (3 hours lecture, 2 hours lab per week) |
 | **Prerequisites** | ENGR 100 and ENGR 215. Corequisite: CHEG 210 |

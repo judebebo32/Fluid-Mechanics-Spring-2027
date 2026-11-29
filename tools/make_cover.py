@@ -74,7 +74,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 </g>
 <g font-family="Inter, Helvetica, Arial, sans-serif">
   <rect x="80" y="96" width="64" height="6" rx="3" fill="{ORANGE}"/>
-  <text x="80" y="160" font-size="30" font-weight="600" fill="{ORANGE}" letter-spacing="3">ENGR 233 · SPRING 2027</text>
+  <text x="80" y="160" font-size="30" font-weight="600" fill="{ORANGE}" letter-spacing="3">ENGR 233</text>
   <text x="80" y="232" font-size="64" font-weight="800" fill="#ffffff">Chemical Engineering</text>
   <text x="80" y="306" font-size="64" font-weight="800" fill="#ffffff">Fluid Mechanics</text>
   <text x="80" y="380" font-size="22" fill="#ffffff" fill-opacity="0.75">Bucknell University · Department of Chemical Engineering · Prof. Jude Okolie</text>
