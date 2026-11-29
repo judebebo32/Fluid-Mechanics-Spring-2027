@@ -42,9 +42,9 @@ Excel template: flow rate, velocity, Re and regime plot
 Osborne Reynolds apparatus – Part A
 {% endembed %}
 
-{% embed url="https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-videos/lab-03-reynolds-partB.mp4" %}
-Osborne Reynolds demonstration – Part B (edited)
-{% endembed %}
+{% file src="../.gitbook/assets/lab-videos/lab-03-reynolds-partB.mp4" %}
+Osborne Reynolds demonstration – Part B (edited) – select Open to play
+{% endfile %}
 
 ### Additional videos
 

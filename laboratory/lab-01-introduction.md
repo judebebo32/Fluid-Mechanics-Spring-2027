@@ -44,9 +44,9 @@ Excel template: practice data, your data, uncertainty calculator
 
 ### Course videos (watch these first)
 
-{% embed url="https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-videos/lab-01-intro.mp4" %}
-Lab 1 introduction (edited)
-{% endembed %}
+{% file src="../.gitbook/assets/lab-videos/lab-01-intro.mp4" %}
+Lab 1 introduction (edited) – select Open to play
+{% endfile %}
 
 {% embed url="https://drive.google.com/file/d/1K67-JlDICoc4Gq5tCi6syNIb47UVac4-/view" %}
 Lab 1 walkthrough – Part 2

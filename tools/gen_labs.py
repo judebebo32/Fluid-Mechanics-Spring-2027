@@ -137,7 +137,7 @@ def lab_page(L, prev, nxt):
         o.append("### Course videos (watch these first)\n")
         for kind, ref, cap in L["own"]:
             if kind == "video":
-                o.append(embed(RAW + A + ref, cap))
+                o.append(card(ref, cap + " – select Open to play"))
             else:
                 o.append(embed(DRIVE.format(ref), cap))
         o.append("### Additional videos\n")
