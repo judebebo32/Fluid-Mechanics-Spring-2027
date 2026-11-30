@@ -109,6 +109,10 @@ Grades are not curved. The full scale is in [Grading and Policies](course-inform
 | 9 | [Applications of Momentum Balances](module-09-momentum-applications/README.md)<br><small>de Nevers Ch. 7, §7.3</small> | • Size supports for jet impact on plates and anchor loads at elbows.<br>• Estimate rocket and jet thrust including the exit-pressure term.<br>• Combine momentum, continuity and energy balances for a sudden expansion.<br>• Analyse eductors and mixing junctions with an axial momentum balance. | [Slides](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/module-09-slides.pdf)<br>*No workbook* |
 | 10 | [Dimensional Analysis and Special Fluid Flows](module-10-self-learning/README.md)<br><small>de Nevers Ch. 9; intro Ch. 8 & 13</small> | • Check any equation for dimensional homogeneity.<br>• Use the Buckingham π method to find dimensionless groups.<br>• Interpret Re, Fr, We, Ma and Eu as force ratios.<br>• Use similitude to scale model results to a prototype.<br>• Describe when compressible or non-Newtonian behaviour changes the methods. | [Self-learning guide](module-10-self-learning/README.md) |
 
+## Interactive practice
+
+Every module has an [interactive practice page](https://judebebo32.github.io/fluid-mechanics-spring-2027/) with one exercise per learning outcome. The exercises are randomised and auto-checked, and include worked solutions and a mastery tracker.
+
 ## Laboratory
 
 | Lab | Experiment | Demonstrations |

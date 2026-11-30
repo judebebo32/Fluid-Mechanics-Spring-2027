@@ -19,6 +19,29 @@ RAW = "https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/
 SELF = {1:"A. Excel for engineering data analysis",2:"B. Unsteady-state mass balances",3:"C. Siphons and tank draining",
         5:"D. Shell balances and the entrance region",7:"E. Hydraulic diameter and economic pipe size"}
 
+
+# --- interactive practice links (GitHub Pages site in docs/) ---
+PRACTICE_BASE = 'https://judebebo32.github.io/fluid-mechanics-spring-2027'
+PRACTICE_SHORT = {
+ 1:['Fluid or solid? sort','Liquids vs gases sort','Mystery-liquid lab','Virtual rheometer','Property picker'],
+ 2:['Build the derivation','Diver & atmosphere','Pressure ladder','Manometer walk','Tank fill/drain'],
+ 3:['Regime sorter','Nozzles & tees','Siphon designer','Flow detective','Rooftop pump sizing'],
+ 4:['Venturi simulator','Pitot-tube drone','Rotameter logic','Diffuser vs sudden expansion','Orifice calibration'],
+ 5:['Reynolds dye experiment','Hot-wire signal','Plant-stream audit','Velocity-profile viewer'],
+ 6:['Wall-shear balance','Live Moody chart','Loss audit','Parallel & series pipes'],
+ 7:['Major vs minor sort','Reducer line losses','Fountain design','Pump/system-curve sim + NPSH'],
+ 8:['Jet force-plate sim','Control-volume builder','Bend balance by direction','Reducer & splitter anchors'],
+ 9:['Plate & elbow supports','Rocket altitude sim','Sudden-expansion puzzle','Eductor designer'],
+ 10:['Equation inspector','π-group puzzle','Force-ratio matching','Model-test lab','Method triage'],
+}
+def practice_block(n):
+    rows = '\n'.join(f'| {n}.{k} | [{s}]({PRACTICE_BASE}/module.html?m={n}#lo-{n}-{k}) |' for k, s in enumerate(PRACTICE_SHORT[n], 1))
+    return (f"## 🎮 Interactive practice\n\nTest yourself on every learning outcome with randomised, auto-checked exercises "
+            f"(simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.\n\n"
+            f"{{% embed url=\"{PRACTICE_BASE}/module.html?m={n}\" %}}\nOpen the Module {n} practice page\n{{% endembed %}}\n\n"
+            f"| Outcome | Exercise |\n|---|---|\n{rows}\n\n"
+            f"> Your progress is saved in your own browser only. Nothing is sent or graded.\n\n")
+
 def w(path, text):
     p = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -213,6 +236,7 @@ for m in MODULES:
     if m.get("check"):
         lines.append("\n## Quick self-check\n")
         lines += [f"- {c}" for c in m["check"]]
+    lines.append("\n" + practice_block(m["n"]).rstrip("\n"))
     lines.append("\n## How to work through this module\n")
     if m.get("no_workbook"):
         lines.append(textwrap.dedent("""\
@@ -256,7 +280,7 @@ w("module-10-self-learning/README.md", f"""
 4. Use similitude to scale results from a model to a full-size prototype.
 5. Describe, qualitatively, when compressibility and non-Newtonian behaviour change the methods used in Modules 3–9.
 
-## Suggested study plan (about 12 hours)
+{practice_block(10)}## Suggested study plan (about 12 hours)
 
 | Step | Activity | Time |
 |---|---|---|

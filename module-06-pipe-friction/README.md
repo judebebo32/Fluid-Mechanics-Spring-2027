@@ -37,6 +37,23 @@ Student worksheet — Pipe Friction
 - Laminar pressure loss is linear in Q; turbulent loss scales roughly with Q².
 - In a short system, fitting losses can exceed straight-pipe friction.
 
+## 🎮 Interactive practice
+
+Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+
+{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=6" %}
+Open the Module 6 practice page
+{% endembed %}
+
+| Outcome | Exercise |
+|---|---|
+| 6.1 | [Wall-shear balance](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=6#lo-6-1) |
+| 6.2 | [Live Moody chart](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=6#lo-6-2) |
+| 6.3 | [Loss audit](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=6#lo-6-3) |
+| 6.4 | [Parallel & series pipes](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=6#lo-6-4) |
+
+> Your progress is saved in your own browser only. Nothing is sent or graded.
+
 ## How to work through this module
 
 1. Read the textbook sections listed above.

@@ -14,6 +14,24 @@
 4. Use similitude to scale results from a model to a full-size prototype.
 5. Describe, qualitatively, when compressibility and non-Newtonian behaviour change the methods used in Modules 3–9.
 
+## 🎮 Interactive practice
+
+Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+
+{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=10" %}
+Open the Module 10 practice page
+{% endembed %}
+
+| Outcome | Exercise |
+|---|---|
+| 10.1 | [Equation inspector](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=10#lo-10-1) |
+| 10.2 | [π-group puzzle](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=10#lo-10-2) |
+| 10.3 | [Force-ratio matching](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=10#lo-10-3) |
+| 10.4 | [Model-test lab](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=10#lo-10-4) |
+| 10.5 | [Method triage](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=10#lo-10-5) |
+
+> Your progress is saved in your own browser only. Nothing is sent or graded.
+
 ## Suggested study plan (about 12 hours)
 
 | Step | Activity | Time |

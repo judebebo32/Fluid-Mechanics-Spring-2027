@@ -37,6 +37,24 @@ Student workbook — Bernoulli Applications
 - A Pitot tube gives a point velocity; Venturi and orifice meters give the total flow rate.
 - Static pressure can rise through an expansion even though mechanical energy is lost.
 
+## 🎮 Interactive practice
+
+Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+
+{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=4" %}
+Open the Module 4 practice page
+{% endembed %}
+
+| Outcome | Exercise |
+|---|---|
+| 4.1 | [Venturi simulator](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=4#lo-4-1) |
+| 4.2 | [Pitot-tube drone](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=4#lo-4-2) |
+| 4.3 | [Rotameter logic](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=4#lo-4-3) |
+| 4.4 | [Diffuser vs sudden expansion](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=4#lo-4-4) |
+| 4.5 | [Orifice calibration](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=4#lo-4-5) |
+
+> Your progress is saved in your own browser only. Nothing is sent or graded.
+
 ## How to work through this module
 
 1. Read the textbook sections listed above.

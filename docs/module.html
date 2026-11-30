@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module practice · Fluid Mechanics</title><link rel="stylesheet" href="fm.css"></head>
+<body>
+<header class="top"><a href="index.html">💧 Fluid Mechanics · Interactive Practice</a>
+<span class="links"><a href="index.html">All modules</a><a id="booklink" href="#">Course book</a></span></header>
+<main class="wrap">
+<div class="tracker">
+  <h1 id="mtitle">Module</h1>
+  <p class="sub" id="mintro"></p>
+  <div class="bar"><i id="mbar"></i></div>
+  <div class="small" id="mcount"></div>
+  <div class="lochips" id="chips"></div>
+</div>
+<div id="exlist"></div>
+<div class="btns" style="justify-content:space-between"><a id="prev" href="#">← Previous module</a><a id="next" href="#">Next module →</a></div>
+</main>
+<footer>Progress is saved in this browser only. Nothing is sent anywhere. · <a href="index.html">Back to all modules</a></footer>
+<script src="config.js"></script><script src="fm.js"></script>
+<script>
+(function(){
+  var n = parseInt(new URLSearchParams(location.search).get('m') || '1', 10);
+  if (!(n >= 1 && n <= 10)) n = 1;
+  var s = document.createElement('script');
+  s.src = 'ex/m' + (n < 10 ? '0' + n : n) + '.js';
+  s.onload = function(){ FM.renderModulePage(n); };
+  document.body.appendChild(s);
+})();
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Practice · Fluid Mechanics</title><link rel="stylesheet" href="fm.css"></head>
+<body>
+<header class="top"><a href="index.html">💧 Fluid Mechanics · Interactive Practice</a>
+<span class="links"><a id="booklink" href="#">Course book</a></span></header>
+<main class="wrap">
+<h1>Interactive practice: one challenge for every learning outcome</h1>
+<p class="sub">Each module has one interactive exercise per learning outcome: simulations, randomised problems, sorting and diagram challenges. Get every part right to <b>master</b> an outcome. Use 🎲 <b>New version</b> for fresh numbers, and open the worked solution after you have tried.</p>
+<div class="card" style="margin-bottom:16px"><div class="bar"><i id="allbar"></i></div><div class="small" id="allcount" style="margin-top:6px"></div></div>
+<div class="grid" id="mods"></div>
+<p class="small" style="margin-top:20px">Progress is saved in this browser only (nothing is sent anywhere). <button class="ghost" type="button" id="reset">Reset my progress</button></p>
+</main>
+<footer>ENGR 233 · Chemical Engineering Fluid Mechanics · Bucknell University</footer>
+<script src="config.js"></script><script src="fm.js"></script>
+<script src="ex/m01.js"></script><script src="ex/m02.js"></script><script src="ex/m03.js"></script><script src="ex/m04.js"></script><script src="ex/m05.js"></script>
+<script src="ex/m06.js"></script><script src="ex/m07.js"></script><script src="ex/m08.js"></script><script src="ex/m09.js"></script><script src="ex/m10.js"></script>
+<script>
+(function(){
+  if (window.FM_BOOK) document.getElementById('booklink').href = window.FM_BOOK;
+  function draw(){
+    var d = FM.load(), host = document.getElementById('mods'); host.innerHTML = '';
+    var tot = 0, done = 0;
+    for (var n = 1; n <= 10; n++) {
+      var info = FM.modules[n]; if (!info) continue;
+      var exs = FM.exercises.filter(function(e){ return e.lo.split('.')[0] == n; });
+      var k = exs.filter(function(e){ return d[e.lo]; }).length; tot += exs.length; done += k;
+      var a = document.createElement('a'); a.className = 'card mcard'; a.href = 'module.html?m=' + n;
+      a.innerHTML = '<div class="num">Module ' + n + '</div><h3>' + info.title + '</h3>' +
+        '<div class="small" style="margin-bottom:8px">' + exs.map(function(e){ return '<span class="tag">' + e.kind + '</span>'; }).join('') + '</div>' +
+        '<div class="bar"><i style="width:' + (100 * k / exs.length) + '%"></i></div><div class="small">' + k + ' / ' + exs.length + ' outcomes mastered</div>';
+      host.appendChild(a);
+    }
+    document.getElementById('allbar').style.width = (tot ? 100 * done / tot : 0) + '%';
+    document.getElementById('allcount').textContent = done + ' of ' + tot + ' learning outcomes mastered across the course';
+  }
+  document.getElementById('reset').onclick = function(){ if (confirm('Reset all saved progress in this browser?')) { FM.reset(); draw(); } };
+  draw();
+})();
+</script>
+</body></html>

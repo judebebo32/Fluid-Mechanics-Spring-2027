@@ -40,6 +40,23 @@ Student workbook — Minor Losses and Pumps
 - With K_exit = 1 at a free surface, do not also add an outlet velocity head.
 - Closing a valve steepens the system curve: flow drops, pump head rises.
 
+## 🎮 Interactive practice
+
+Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+
+{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7" %}
+Open the Module 7 practice page
+{% endembed %}
+
+| Outcome | Exercise |
+|---|---|
+| 7.1 | [Major vs minor sort](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-1) |
+| 7.2 | [Reducer line losses](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-2) |
+| 7.3 | [Fountain design](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-3) |
+| 7.4 | [Pump/system-curve sim + NPSH](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-4) |
+
+> Your progress is saved in your own browser only. Nothing is sent or graded.
+
 ## How to work through this module
 
 1. Read the textbook sections listed above.
