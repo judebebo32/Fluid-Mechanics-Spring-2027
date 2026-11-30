@@ -65,6 +65,12 @@ table.data th{background:#eef3f8}
 .lane-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 select{padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);font-size:14px}
 .score{font-weight:700;color:var(--navy)}
+.v3{position:relative;height:360px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#ffffff,#dfe7f0)}
+.v3 canvas{border:0;border-radius:0;background:transparent}
+.v3 .cap{position:absolute;left:10px;top:8px;font:600 13px system-ui;color:#1b2430;pointer-events:none;text-shadow:0 1px 0 #fff;z-index:2}
+.v3 .cap .stuck{color:#1f9a55}
+.v3 .key{position:absolute;left:10px;bottom:8px;font:12px system-ui;color:#33414f;background:#ffffffcc;border-radius:8px;padding:4px 8px;pointer-events:none}
+.viewhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
 </style>
 </head>
@@ -89,7 +95,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
   <p class="lede">A thin layer of fluid sits between a fixed bottom plate and a top plate. You apply a <b>shear stress τ</b> (force per area) to the top plate. The fluid answers with a <b>shear rate du/dy</b>. Watch the orange dye line tilt and the tracer particles stream, and see how the ratio τ/(du/dy) (the viscosity) behaves.</p>
   <div class="grid">
     <div>
-      <canvas id="cell" height="300"></canvas>
+      <div class="viewhead"><div class="seg" id="v1seg"><button data-v="3d" class="on">🧊 3D view</button><button data-v="2d">2D diagram</button></div><span class="note">Drag to rotate · scroll or pinch to zoom</span></div>
+      <div id="cell3d" class="v3"><div class="cap" id="cap1"></div></div>
+      <canvas id="cell" height="300" style="display:none"></canvas>
       <div class="legend" style="margin-top:8px"><span style="--c:var(--orange)">dye line (starts vertical)</span><span style="--c:#2f6db5">velocity profile u(y)</span></div>
     </div>
     <div class="ctrls">
@@ -137,7 +145,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
   <h2>③ Pour race: same ramp, same tilt, different fluids</h2>
   <p class="lede">A 5 mm film of each fluid is released on a 0.5 m ramp. Gravity creates a wall shear stress τ<sub>w</sub> = ρ g h sin θ, and each fluid flows according to its own flow curve. Tilt the ramp, start the race, and try the <b>“Tap the bottle”</b> trick that gets ketchup moving.</p>
   <div class="lane-ctl" id="laneSel"></div>
-  <canvas id="race" height="330" style="margin-top:10px"></canvas>
+  <div class="viewhead" style="margin-top:10px"><div class="seg" id="v3seg"><button data-v="3d" class="on">🧊 3D ramp</button><button data-v="2d">2D lanes</button></div><span class="note">Drag to rotate · scroll or pinch to zoom</span></div>
+  <div id="race3d" class="v3" style="height:380px"><div class="cap" id="cap3"></div></div>
+  <canvas id="race" height="330" style="display:none"></canvas>
   <div class="grid" style="margin-top:12px">
     <div class="ctrls">
       <label class="sl"><div class="row"><span>Ramp tilt θ</span><span class="v" id="thV"></span></div><input type="range" id="th" min="2" max="90" value="20"></label>
@@ -407,8 +417,13 @@ function stepRace(dt) {
   RACE.forEach((k, i) => { if (race.x[i] >= 1) return; const v = filmV(FL[k], th, extra); race.x[i] = Math.min(1, race.x[i] + animSpeed(v) * dt * (extra ? 4 : 1));
     if (race.x[i] >= 1 && !race.done.includes(i)) race.done.push(i); });
 }
+function raceRead() {
+  const th = +$('th').value, rad = th * Math.PI / 180;
+  $('read3').innerHTML = RACE.map(k => { const f = FL[k], v = filmV(f, th), p = params(f, 20), tw = f.rho * 9.81 * Math.sin(rad) * hF, tR = realTime(v);
+    return `<b>${f.name}</b>: τ<sub>w</sub> = ${fmt(tw)} Pa · mean speed ${v > 0 ? fmt(v) + ' m/s' : '0'} · 0.5 m in <b>${isFinite(tR) ? (tR < 60 ? fmt(tR) + ' s' : tR < 3600 ? fmt(tR / 60) + ' min' : tR < 86400 ? fmt(tR / 3600) + ' h' : fmt(tR / 86400) + ' days') : 'never'}</b>${p.ty ? ` (τ<sub>y</sub> = ${p.ty} Pa)` : ''}`; }).join('<br>') + (race.tap > 0 ? '<br><b>👋 Tap! +150 Pa for a moment</b>' : '');
+}
 function drawRace() {
-  const cv = $('race'); if (!cv.clientWidth) return;
+  raceRead(); const cv = $('race'); if (!cv.clientWidth) return;
   const [c, w, h] = setup(cv), th = +$('th').value, rad = th * Math.PI / 180;
   if (false) { c.save(); c.translate(70, 70); c.strokeStyle = '#33414f'; c.lineWidth = 4; c.beginPath(); c.moveTo(-50, 40); c.lineTo(-50 + 100 * Math.cos(rad), 40 - 100 * Math.sin(rad) * 0.6); c.stroke();
   c.beginPath(); c.moveTo(-55, 40); c.lineTo(55, 40); c.strokeStyle = '#aab4c0'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#1b2430'; c.font = '600 12px system-ui'; c.fillText('θ = ' + th + '°', -48, 58); c.restore(); }
@@ -431,7 +446,6 @@ function drawRace() {
     const tR = realTime(v);
     rows.push(`<b>${f.name}</b>: τ<sub>w</sub> = ${fmt(tw)} Pa · mean speed ${v > 0 ? fmt(v) + ' m/s' : '0'} · 0.5 m in <b>${isFinite(tR) ? (tR < 60 ? fmt(tR) + ' s' : tR < 3600 ? fmt(tR / 60) + ' min' : tR < 86400 ? fmt(tR / 3600) + ' h' : fmt(tR / 86400) + ' days') : 'never'}</b>${p.ty ? ` (τ<sub>y</sub> = ${p.ty} Pa)` : ''}`);
   });
-  $('read3').innerHTML = rows.join('<br>') + (race.tap > 0 ? '<br><b>👋 Tap! +150 Pa for a moment</b>' : '');
 }
 
 /* ================= PANEL 4: MYSTERY ================= */
@@ -476,6 +490,17 @@ function drawMys(reveal) {
   c.fillStyle = '#E87722'; M.pts.forEach(([g, t]) => { c.beginPath(); c.arc(X(g), Y(t), 6, 0, 7); c.fill(); });
 }
 
+/* ================= 2D / 3D toggles ================= */
+window.VIEW = { p1: '3d', p3: '3d' };
+function viewSeg(segId, key, box3, cv2) {
+  $(segId).onclick = e => { const b = e.target.closest('button'); if (!b) return; VIEW[key] = b.dataset.v;
+    [...$(segId).children].forEach(x => x.classList.toggle('on', x === b));
+    $(box3).style.display = VIEW[key] === '3d' ? '' : 'none'; $(cv2).style.display = VIEW[key] === '3d' ? 'none' : '';
+    $(cv2)._w = 0; window.dispatchEvent(new Event('resize')); };
+}
+viewSeg('v1seg', 'p1', 'cell3d', 'cell'); viewSeg('v3seg', 'p3', 'race3d', 'race');
+window.LAB = { state1: () => state1(), race: () => race, RACE, FL, CAT, params, filmV, el: $ };
+
 /* ================= main loop ================= */
 let sweepPh = 0;
 function loop(now) {
@@ -490,5 +515,7 @@ function loop(now) {
 window.addEventListener('resize', () => { upd1(); draw2(); drawRace(); drawMys(); });
 newMystery(); upd1(); requestAnimationFrame(loop);
 </script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="viscosity-3d.js"></script>
 </body>
 </html>
