@@ -1,1 +1,1 @@
-window.FM_BOOK = "https://judeokolie.gitbook.io/fluid-mechanics-spring-2027/";
+window.FM_BOOK = "https://judeokolie.gitbook.io/engr-233-chemical-engineering-fluid-mechanics/";
