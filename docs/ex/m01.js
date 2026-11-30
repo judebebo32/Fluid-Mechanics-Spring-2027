@@ -1,4 +1,4 @@
-FM.module(1, { title: 'Introduction to Fluid Mechanics and Fluid Properties', intro: 'Five challenges, one per learning outcome: decide what counts as a fluid, think like a molecule, identify a mystery liquid, read a rheogram, and pick the properties an engineer really needs.' });
+FM.module(1, { title: 'Introduction to Fluid Mechanics and Fluid Properties', intro: 'Five challenges, one per learning outcome: decide what counts as a fluid, think like a molecule, identify a mystery liquid, read a rheogram, and pick the properties an engineer really needs. <br>🌀 Want to see viscosity in action first? Try the <a href="viscosity-explorer.html"><b>Viscosity Explorer</b></a>: push, heat and race Newtonian and non-Newtonian fluids.' });
 
 FM.add({ lo: '1.1', short: 'Fluid vs solid', kind: 'Sort it', title: 'Fluid or solid? Judge by the response to shear',
   goal: 'Explain what makes a material a fluid and distinguish fluids from solids.', random: false,

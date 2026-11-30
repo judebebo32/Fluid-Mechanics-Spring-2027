@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 Viscosity Explorer · Newtonian vs Non-Newtonian · ENGR 233</title>
+<style>
+:root{--navy:#003865;--orange:#E87722;--ink:#1b2430;--mut:#5b6775;--line:#dde3ea;--bg:#f6f8fb;--card:#fff;
+  --new:#2f6db5;--thin:#d0402b;--thick:#8a3fc4;--yield:#1f9a55;--gas:#6b7d8f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:22px 20px 18px}
+header .wrap{max-width:1180px;margin:auto}
+header h1{margin:0 0 4px;font-size:26px}
+header p{margin:0;opacity:.88;max-width:820px}
+header a{color:#ffd2ad}
+nav.tabs{max-width:1180px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;padding:0 20px}
+nav.tabs button{border:0;background:#fff;color:var(--navy);padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px #0002}
+nav.tabs button.on{background:var(--orange);color:#fff}
+main{max-width:1180px;margin:auto;padding:16px 20px 40px}
+section.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:8px}
+section.panel.on{display:block}
+h2{margin:0 0 4px;color:var(--navy);font-size:21px}
+.lede{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+canvas{width:100%;display:block;border-radius:10px;background:#fbfcfe;border:1px solid var(--line)}
+.ctrls{display:grid;gap:12px}
+label.sl{display:grid;gap:3px;font-weight:600;font-size:14px}
+label.sl .row{display:flex;justify-content:space-between}
+label.sl .v{color:var(--orange);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.fluids{display:flex;flex-wrap:wrap;gap:6px}
+.fluids button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.fluids button .sw{width:12px;height:12px;border-radius:50%}
+.fluids button.on{border-color:var(--navy);background:#eef4fb;font-weight:700}
+.read{background:#0f2238;color:#e6eef7;border-radius:10px;padding:10px 12px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.read b{color:#ffcf9f}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff}
+.note{font-size:13px;color:var(--mut)}
+.btn{border:0;background:var(--navy);color:#fff;padding:8px 13px;border-radius:9px;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.or{background:var(--orange)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--navy);padding:6px 11px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.card h4{margin:0 0 4px;font-size:15px}
+.card p{margin:0;font-size:13.5px;color:var(--mut)}
+.q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:6px}
+.opts button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px;cursor:pointer;text-align:left;font-size:14px}
+.opts button.ok{border-color:#1f9a55;background:#e9f7ef}
+.opts button.bad{border-color:#c0392b;background:#fdecea}
+.fb{margin-top:8px;font-weight:600}
+.fb.ok{color:#1f7a45}.fb.bad{color:#b3261e}
+input.num{width:130px;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;font-size:15px}
+table.data{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+table.data td,table.data th{border:1px solid var(--line);padding:4px 10px;text-align:right}
+table.data th{background:#eef3f8}
+.lane-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);font-size:14px}
+.score{font-weight:700;color:var(--navy)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🌀 Viscosity Explorer: Newtonian vs Non-Newtonian Fluids</h1>
+  <p>Push fluids, heat them, race them down a ramp, and read their flow curves live. An interactive demonstration for <b>Module 1: Fluid Properties</b> (not one of the course laboratory experiments) ·
+  <a id="bookLink" href="#">Course book</a> · <a href="module.html?m=1">Module 1 practice</a></p>
+</div></header>
+
+<nav class="tabs" id="tabs">
+  <button data-p="p1" class="on">① Shear cell</button>
+  <button data-p="p2">② Flow-curve explorer</button>
+  <button data-p="p3">③ Pour race</button>
+  <button data-p="p4">④ Mystery fluid challenge</button>
+</nav>
+
+<main>
+<!-- ============ PANEL 1: SHEAR CELL ============ -->
+<section class="panel on" id="p1">
+  <h2>① The shear cell: push the plate, watch the fluid respond</h2>
+  <p class="lede">A thin layer of fluid sits between a fixed bottom plate and a top plate. You apply a <b>shear stress τ</b> (force per area) to the top plate. The fluid answers with a <b>shear rate du/dy</b>. Watch the orange dye line tilt and the tracer particles stream, and see how the ratio τ/(du/dy) (the viscosity) behaves.</p>
+  <div class="grid">
+    <div>
+      <canvas id="cell" height="300"></canvas>
+      <div class="legend" style="margin-top:8px"><span style="--c:var(--orange)">dye line (starts vertical)</span><span style="--c:#2f6db5">velocity profile u(y)</span></div>
+    </div>
+    <div class="ctrls">
+      <div><b style="font-size:14px">Choose a fluid</b><div class="fluids" id="f1"></div></div>
+      <label class="sl"><div class="row"><span>Applied shear stress τ</span><span class="v" id="tauV"></span></div><input type="range" id="tau" min="0" max="1000" value="450"></label>
+      <label class="sl"><div class="row"><span>Temperature</span><span class="v" id="TV"></span></div><input type="range" id="T" min="0" max="80" value="20"></label>
+      <div class="btns"><button class="btn alt" id="dye">↺ Draw a new dye line</button><button class="btn or" id="sweep">▶ Auto-sweep the stress</button></div>
+      <div class="read" id="read1"></div>
+      <p class="note" id="tip1"></p>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div><canvas id="rheo1" height="270"></canvas></div>
+    <div><canvas id="visc1" height="270"></canvas></div>
+  </div>
+</section>
+
+<!-- ============ PANEL 2: FLOW-CURVE EXPLORER ============ -->
+<section class="panel" id="p2">
+  <h2>② Flow-curve explorer: the four families side by side</h2>
+  <p class="lede">Turn fluids on and off to compare. Use <b>“Compare shapes”</b> to scale each curve to its own maximum, so a straight line versus a curve stands out even though the fluids differ by a factor of a million in viscosity. Drag across the plot to read values.</p>
+  <div class="grid">
+    <div>
+      <canvas id="rheo2" height="380"></canvas>
+      <div class="btns" style="margin-top:8px">
+        <div class="seg" id="scaleSeg"><button data-s="shape" class="on">Compare shapes</button><button data-s="real">Real values (log)</button></div>
+        <div class="seg" id="plotSeg"><button data-k="tau" class="on">τ vs du/dy</button><button data-k="eta">viscosity vs du/dy</button></div>
+      </div>
+    </div>
+    <div class="ctrls">
+      <div><b style="font-size:14px">Fluids on the plot</b><div class="fluids" id="f2"></div></div>
+      <div class="read" id="read2">Move the cursor over the plot.</div>
+      <div class="cards">
+        <div class="card"><h4><span class="badge" style="background:var(--new)">Newtonian</span></h4><p>A straight line through the origin. The slope is μ, which stays constant at any shear rate (water, air, oils, glycerin).</p></div>
+        <div class="card"><h4><span class="badge" style="background:var(--thin)">Shear-thinning</span></h4><p>The curve bends down, so it gets <i>easier</i> to flow the faster you shear (ketchup, paint, blood).</p></div>
+        <div class="card"><h4><span class="badge" style="background:var(--yield)">Yield stress (Bingham)</span></h4><p>Nothing flows until τ &gt; τ<sub>y</sub>. The line starts on the τ-axis, not at the origin (toothpaste).</p></div>
+        <div class="card"><h4><span class="badge" style="background:var(--thick)">Shear-thickening</span></h4><p>The curve bends up, so it gets <i>harder</i> to flow the faster you shear (cornstarch slurry).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PANEL 3: POUR RACE ============ -->
+<section class="panel" id="p3">
+  <h2>③ Pour race: same ramp, same tilt, different fluids</h2>
+  <p class="lede">A 5 mm film of each fluid is released on a 0.5 m ramp. Gravity creates a wall shear stress τ<sub>w</sub> = ρ g h sin θ, and each fluid flows according to its own flow curve. Tilt the ramp, start the race, and try the <b>“Tap the bottle”</b> trick that gets ketchup moving.</p>
+  <div class="lane-ctl" id="laneSel"></div>
+  <canvas id="race" height="330" style="margin-top:10px"></canvas>
+  <div class="grid" style="margin-top:12px">
+    <div class="ctrls">
+      <label class="sl"><div class="row"><span>Ramp tilt θ</span><span class="v" id="thV"></span></div><input type="range" id="th" min="2" max="90" value="20"></label>
+      <div class="btns"><button class="btn or" id="go">▶ Start race</button><button class="btn alt" id="tap">👋 Tap the bottle (brief extra stress)</button><button class="btn alt" id="rst">↺ Reset</button></div>
+    </div>
+    <div class="read" id="read3"></div>
+  </div>
+  <p class="note">The animation runs on a compressed (logarithmic) clock so that the fast fluids and the slow ones both fit on screen; the readout gives the real times. Real water films this fast would be turbulent and wavy, so this race uses the laminar film result as an idealisation. Non-Newtonian parameters are typical textbook-style values for illustration.</p>
+</section>
+
+<!-- ============ PANEL 4: CHALLENGE ============ -->
+<section class="panel" id="p4">
+  <h2>④ Mystery fluid challenge</h2>
+  <p class="lede">A rheometer measured an unknown fluid at 20 °C. Plot the points in your head (or look at the scatter), decide what kind of fluid it is, and read its viscosity. Each new mystery is randomised.</p>
+  <div class="grid">
+    <div><canvas id="mys" height="320"></canvas></div>
+    <div>
+      <table class="data" id="mtab"></table>
+      <div class="q"><b>1. What kind of fluid is this?</b><div class="opts" id="mopts"></div><div class="fb" id="mfb1"></div></div>
+      <div class="q"><b>2. <span id="mq2"></span></b><div style="margin-top:6px;display:flex;gap:8px;align-items:center"><input class="num" id="mans" placeholder="number"> <span id="munit">Pa·s</span> <button class="btn" id="mchk">Check</button></div><div class="fb" id="mfb2"></div></div>
+      <div class="q"><b>3. Which real fluid could it be?</b><div class="opts" id="mopts3"></div><div class="fb" id="mfb3"></div></div>
+      <div class="btns" style="margin-top:14px"><button class="btn or" id="mnew">🎲 New mystery fluid</button><span class="score" id="mscore"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>ENGR 233 · Chemical Engineering Fluid Mechanics · Module 1 Viscosity Explorer. Model values are representative and for learning purposes.</footer>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+document.getElementById('bookLink').href = window.FM_BOOK || '#';
+
+/* ---------------- fluid models ----------------
+   Herschel–Bulkley: τ = τy + K γ̇^n  (Newtonian: τy=0,n=1; power law: τy=0; Bingham: n=1)
+   Temperature: Newtonian liquids via Arrhenius/Vogel fits; air via Sutherland; others mild illustrative factor. */
+const CAT = { N: ['Newtonian', 'var(--new)', '#2f6db5'], TH: ['Shear-thinning', 'var(--thin)', '#d0402b'], Y: ['Yield stress (Bingham)', 'var(--yield)', '#1f9a55'], TK: ['Shear-thickening', 'var(--thick)', '#8a3fc4'] };
+const TK = T => T + 273.15;
+const FL = {
+  water:     { name: 'Water', cat: 'N', rho: 998, col: '#5aa9e6', mu: T => 2.414e-5 * Math.pow(10, 247.8 / (TK(T) - 140)) },
+  oil:       { name: 'Mineral oil', cat: 'N', rho: 870, col: '#d9b23a', mu: T => 0.08 * Math.exp(4630 * (1 / TK(T) - 1 / 293.15)) },
+  glycerin:  { name: 'Glycerin', cat: 'N', rho: 1260, col: '#c98a1d', mu: T => 1.41 * Math.exp(7340 * (1 / TK(T) - 1 / 293.15)) },
+  air:       { name: 'Air (gas)', cat: 'N', rho: 1.2, col: '#9fb3c8', gas: true, mu: T => 1.716e-5 * Math.pow(TK(T) / 273.15, 1.5) * (273.15 + 110.4) / (TK(T) + 110.4) },
+  ketchup:   { name: 'Ketchup', cat: 'TH', rho: 1100, col: '#c8241b', ty: 0, K: 18, n: 0.27 },
+  paint:     { name: 'Latex paint', cat: 'TH', rho: 1300, col: '#3a8fb7', ty: 0, K: 4, n: 0.55 },
+  blood:     { name: 'Blood', cat: 'TH', rho: 1060, col: '#8b0a1a', ty: 0, K: 0.017, n: 0.708 },
+  toothpaste:{ name: 'Toothpaste', cat: 'Y', rho: 1300, col: '#4fb3d9', ty: 120, K: 8, n: 1 },
+  cornstarch:{ name: 'Cornstarch slurry', cat: 'TK', rho: 1600, col: '#e8e2d0', ty: 0, K: 0.9, n: 1.7 }
+};
+function params(f, T) {
+  if (f.mu) return { ty: 0, K: f.mu(T), n: 1 };
+  const k = Math.exp(-0.02 * (T - 20));
+  return { ty: f.ty, K: f.K * k, n: f.n };
+}
+const tauOf = (p, g) => g <= 0 ? 0 : p.ty + p.K * Math.pow(g, p.n);
+const gamOf = (p, t) => t <= p.ty ? 0 : Math.pow((t - p.ty) / p.K, 1 / p.n);
+const etaOf = (p, g) => tauOf(p, g) / g;
+const GMAX = 200;
+
+/* ---------------- formatting ---------------- */
+function fmt(x, n = 3) {
+  if (!isFinite(x)) return '∞'; if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toPrecision(n) + '×10' + sup(e); }
+  return (+x.toPrecision(n)).toString();
+}
+function sup(e) { const m = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }; return String(e).split('').map(c => m[c]).join(''); }
+
+/* ---------------- canvas helpers ---------------- */
+function setup(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute('height');
+  if (cv._w !== w) { cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px'; cv._w = w; }
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); return [c, w, h];
+}
+function axes(c, box, xl, yl, xt, yt) {
+  const { x0, y0, x1, y1 } = box;
+  c.strokeStyle = '#eef1f5'; c.lineWidth = 1; c.fillStyle = '#5b6775'; c.font = '11px system-ui';
+  xt.forEach(([v, s]) => { c.beginPath(); c.moveTo(v, y0); c.lineTo(v, y1); c.stroke(); c.textAlign = 'center'; c.fillText(s, v, y0 + 14); });
+  yt.forEach(([v, s]) => { c.beginPath(); c.moveTo(x0, v); c.lineTo(x1, v); c.stroke(); c.textAlign = 'right'; c.fillText(s, x0 - 5, v + 4); });
+  c.strokeStyle = '#33414f'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+  c.fillStyle = '#1b2430'; c.font = '600 12.5px system-ui'; c.textAlign = 'center'; c.fillText(xl, (x0 + x1) / 2, y0 + 30);
+  c.save(); c.translate(x0 - 44, (y0 + y1) / 2); c.rotate(-Math.PI / 2); c.fillText(yl, 0, 0); c.restore();
+}
+const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+function niceTicks(max, n = 5) { const step0 = max / n, p = 10 ** Math.floor(Math.log10(step0)), m = step0 / p, step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; const t = []; for (let v = 0; v <= max * 1.0001; v += step) t.push(+v.toPrecision(6)); return t; }
+
+/* ---------------- tabs ---------------- */
+document.getElementById('tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section.panel').forEach(s => s.classList.toggle('on', s.id === b.dataset.p));
+  draw2(); drawRace(); drawMys(); draw1static();
+};
+function fluidButtons(host, keys, multi, sel, onch) {
+  host.innerHTML = keys.map(k => `<button data-k="${k}"><span class="sw" style="background:${CAT[FL[k].cat][2]}"></span>${FL[k].name}</button>`).join('');
+  const sync = () => host.querySelectorAll('button').forEach(b => b.classList.toggle('on', multi ? sel.has(b.dataset.k) : sel.k === b.dataset.k));
+  host.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
+    if (multi) { sel.has(k) ? sel.delete(k) : sel.add(k); } else sel.k = k; sync(); onch(); };
+  sync();
+}
+
+/* ================= PANEL 1 ================= */
+const S1 = { k: 'water' };
+const $ = id => document.getElementById(id);
+const tauMax = f => tauOf(params(f, 20), GMAX);
+let dyeT = 0, plateX = 0, sweep = 0, parts = [];
+function tauNow() { const f = FL[S1.k]; return (+$('tau').value / 1000) * tauMax(f); }
+fluidButtons($('f1'), Object.keys(FL), false, S1, () => { $('tau').value = FL[S1.k].cat === 'Y' ? 300 : 450; resetDye(); upd1(); });
+function resetDye() { dyeT = 0; dyeShift = 0; }
+let dyeShift = 0;
+$('dye').onclick = resetDye;
+$('sweep').onclick = () => { sweep = sweep ? 0 : 1; $('sweep').textContent = sweep ? '⏸ Stop sweep' : '▶ Auto-sweep the stress'; };
+$('tau').oninput = upd1; $('T').oninput = upd1;
+function state1() {
+  const f = FL[S1.k], T = +$('T').value, p = params(f, T), t = tauNow(), g = gamOf(p, t);
+  return { f, T, p, t, g, eta: g > 0 ? t / g : Infinity };
+}
+function upd1() {
+  const s = state1(), c = CAT[s.f.cat];
+  $('tauV').textContent = fmt(s.t) + ' Pa'; $('TV').textContent = s.T + ' °C';
+  let tip = '';
+  if (s.f.cat === 'N') tip = s.f.gas ? 'Gas: heat it up and the viscosity <b>rises</b> (faster molecules carry more momentum between layers), so the plate slows.' : 'Liquid: heat it up and the viscosity <b>falls</b> (weaker intermolecular attraction), so the plate speeds up for the same push.';
+  if (s.f.cat === 'TH') tip = 'Push harder and the viscosity <b>drops</b>: the plate suddenly races ahead. This is why you shake ketchup and why paint spreads easily under a brush but does not drip.';
+  if (s.f.cat === 'Y') tip = s.t <= s.p.ty ? `<b>Stuck!</b> τ = ${fmt(s.t)} Pa is below the yield stress τ<sub>y</sub> = ${fmt(s.p.ty)} Pa. It behaves like a soft solid, which is why toothpaste sits on the brush.` : 'Above the yield stress it flows like a thick liquid. Squeezing the tube is just exceeding τ<sub>y</sub> at the wall.';
+  if (s.f.cat === 'TK') tip = 'Push harder and the viscosity <b>rises</b>: the plate barely speeds up. Hit cornstarch slurry fast and it feels solid; push it slowly and your hand sinks in.';
+  $('tip1').innerHTML = tip;
+  $('read1').innerHTML = `<span class="badge" style="background:${c[2]}">${c[0]}</span><br>
+    τ = <b>${fmt(s.t)} Pa</b><br>du/dy = <b>${fmt(s.g)} s⁻¹</b><br>
+    ${s.f.cat === 'N' ? 'viscosity μ' : 'apparent viscosity η = τ/(du/dy)'} = <b>${s.g > 0 ? fmt(s.eta) + ' Pa·s' : '∞ (no flow)'}</b>${s.f.cat === 'N' ? `<br>kinematic ν = μ/ρ = <b>${fmt(s.eta / s.f.rho)} m²/s</b>` : ''}`;
+  drawCurves1(s);
+}
+function drawCurves1(s) {
+  // τ vs du/dy (linear), all at current T
+  let [c, w, h] = setup($('rheo1'));
+  const box = { x0: 62, y0: h - 40, x1: w - 14, y1: 26 };
+  const gs = lin(0, GMAX, 160), tmax = Math.max(tauOf(s.p, GMAX), s.t) * 1.1;
+  const X = g => box.x0 + (box.x1 - box.x0) * g / GMAX, Y = t => box.y0 - (box.y0 - box.y1) * t / tmax;
+  axes(c, box, 'Shear rate du/dy (s⁻¹)', 'Shear stress τ (Pa)', niceTicks(GMAX).map(v => [X(v), v]), niceTicks(tmax).map(v => [Y(v), fmt(v, 2)]));
+  c.fillStyle = '#1b2430'; c.font = '600 13px system-ui'; c.textAlign = 'left'; c.fillText(`Flow curve: ${s.f.name} at ${s.T} °C`, box.x0, 16);
+  c.strokeStyle = CAT[s.f.cat][2]; c.lineWidth = 3; c.beginPath();
+  if (s.p.ty > 0) { c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(s.p.ty)); }
+  gs.forEach((g, i) => { const y = Y(g === 0 ? s.p.ty : tauOf(s.p, g)); i || s.p.ty ? c.lineTo(X(g), y) : c.moveTo(X(g), y); }); c.stroke();
+  if (s.p.ty > 0) { c.setLineDash([4, 4]); c.strokeStyle = '#1f9a55'; c.lineWidth = 1; c.beginPath(); c.moveTo(box.x0, Y(s.p.ty)); c.lineTo(box.x1, Y(s.p.ty)); c.stroke(); c.setLineDash([]); c.fillStyle = '#1f9a55'; c.fillText('τy: no flow below', box.x0 + 6, Y(s.p.ty) - 5); }
+  const gx = Math.min(s.g, GMAX);
+  c.fillStyle = '#E87722'; c.beginPath(); c.arc(X(gx), Y(s.t), 7, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
+  // η vs γ̇ (log–log)
+  [c, w, h] = setup($('visc1'));
+  const b2 = { x0: 62, y0: h - 40, x1: w - 14, y1: 26 };
+  const g2 = lin(-1, Math.log10(GMAX), 120).map(v => 10 ** v), etas = g2.map(g => etaOf(s.p, g));
+  let lo = Math.floor(Math.log10(Math.min(...etas))), hi = Math.ceil(Math.log10(Math.max(...etas))); if (hi - lo < 2) { lo -= 1; hi += 1; }
+  const LX = g => b2.x0 + (b2.x1 - b2.x0) * (Math.log10(g) + 1) / (Math.log10(GMAX) + 1), LY = e => b2.y0 - (b2.y0 - b2.y1) * (Math.log10(e) - lo) / (hi - lo);
+  const yt = []; for (let e = lo; e <= hi; e++) yt.push([LY(10 ** e), '10' + sup(e)]);
+  axes(c, b2, 'Shear rate du/dy (s⁻¹, log)', 'Viscosity (Pa·s, log)', [0.1, 1, 10, 100].map(v => [LX(v), v]), yt);
+  c.fillStyle = '#1b2430'; c.font = '600 13px system-ui'; c.textAlign = 'left';
+  c.fillText(s.f.cat === 'N' ? 'Viscosity: flat line, constant μ' : s.f.cat === 'TK' ? 'Viscosity rises with shear rate' : 'Viscosity falls with shear rate', b2.x0, 16);
+  c.strokeStyle = CAT[s.f.cat][2]; c.lineWidth = 3; c.beginPath(); g2.forEach((g, i) => { const y = Math.max(b2.y1, Math.min(b2.y0, LY(etas[i]))); i ? c.lineTo(LX(g), y) : c.moveTo(LX(g), y); }); c.stroke();
+  if (s.g > 0.1) { c.fillStyle = '#E87722'; c.beginPath(); c.arc(LX(Math.min(s.g, GMAX)), Math.max(b2.y1, Math.min(b2.y0, LY(s.eta))), 7, 0, 7); c.fill(); }
+}
+for (let i = 0; i < 70; i++) parts.push({ x: Math.random(), y: Math.random() });
+let last = performance.now();
+function draw1static() { if ($('p1').classList.contains('on')) upd1(); }
+function frame1(dt) {
+  const [c, w, h] = setup($('cell'));
+  const s = state1(), f = s.f;
+  const gx0 = 20, gx1 = w - 20, top = 60, bot = h - 46, H = bot - top;
+  // visual shear rate: compress large range so motion stays visible
+  const gv = s.g <= 0 ? 0 : Math.min(2.4, 0.35 * Math.log10(1 + s.g * 3) + 0.004 * s.g);
+  const U = gv * H; // px/s at top plate
+  plateX = (plateX + U * dt) % 80;
+  // fluid
+  const grd = c.createLinearGradient(0, top, 0, bot); grd.addColorStop(0, f.col + 'cc'); grd.addColorStop(1, f.col + '88');
+  c.fillStyle = f.gas ? '#eef3f8' : grd; c.fillRect(gx0, top, gx1 - gx0, H);
+  // plates
+  c.fillStyle = '#5a6675'; c.fillRect(gx0 - 10, bot, gx1 - gx0 + 20, 14);
+  for (let x = gx0 - 10; x < gx1 + 10; x += 14) { c.strokeStyle = '#3a4450'; c.beginPath(); c.moveTo(x, bot + 14); c.lineTo(x + 8, bot + 24); c.stroke(); }
+  c.fillStyle = '#003865'; c.fillRect(gx0 - 10, top - 16, gx1 - gx0 + 20, 16);
+  c.fillStyle = '#ffffff55'; for (let x = gx0 - 10 + plateX % 40; x < gx1 + 10; x += 40) c.fillRect(x, top - 16, 14, 16);
+  // force arrow
+  const fl = 30 + 90 * (+$('tau').value / 1000);
+  c.strokeStyle = '#E87722'; c.fillStyle = '#E87722'; c.lineWidth = 5; c.beginPath(); c.moveTo(gx0 + 10, top - 34); c.lineTo(gx0 + 10 + fl, top - 34); c.stroke();
+  c.beginPath(); c.moveTo(gx0 + 18 + fl, top - 34); c.lineTo(gx0 + 6 + fl, top - 41); c.lineTo(gx0 + 6 + fl, top - 27); c.fill();
+  c.font = '600 13px system-ui'; c.textAlign = 'left'; c.fillText('F = τA', gx0 + 26 + fl, top - 29);
+  c.fillStyle = '#1b2430'; c.textAlign = 'right'; c.fillText(s.g > 0 ? `top plate moving` : (s.t > 0 ? 'top plate STUCK' : 'no push'), gx1, top - 29);
+  // particles
+  c.fillStyle = f.gas ? '#7a8ea3' : '#ffffffcc';
+  parts.forEach(p => { p.x = (p.x + (U * (1 - p.y)) * dt / (gx1 - gx0) + 1) % 1; c.beginPath(); c.arc(gx0 + p.x * (gx1 - gx0), top + p.y * H, 2.2, 0, 7); c.fill(); });
+  // dye line
+  dyeShift += U * dt; if (dyeShift > (gx1 - gx0) * 0.75) dyeShift = 0;
+  const xd = gx0 + (gx1 - gx0) * 0.18;
+  c.strokeStyle = '#E87722'; c.lineWidth = 4; c.beginPath(); c.moveTo(xd, bot); c.lineTo(xd + dyeShift, top); c.stroke();
+  // velocity profile arrows
+  const xp = gx0 + (gx1 - gx0) * 0.72, scale = Math.min(110, 30 + 40 * gv);
+  c.strokeStyle = '#2f6db5'; c.fillStyle = '#2f6db5'; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(xp, bot); c.lineTo(xp, top); c.stroke();
+  if (s.g > 0) { c.beginPath(); c.moveTo(xp, bot); c.lineTo(xp + scale, top); c.stroke();
+    for (let i = 1; i <= 5; i++) { const yy = bot - H * i / 6, L = scale * i / 6; c.beginPath(); c.moveTo(xp, yy); c.lineTo(xp + L, yy); c.stroke(); c.beginPath(); c.moveTo(xp + L + 6, yy); c.lineTo(xp + L, yy - 4); c.lineTo(xp + L, yy + 4); c.fill(); } }
+  c.font = '12px system-ui'; c.textAlign = 'left'; c.fillText('u(y)', xp + 6, bot - 6);
+  c.fillStyle = '#1b2430'; c.font = '600 13px system-ui'; c.fillText(`${f.name}${f.gas ? ' (shown as a gas layer)' : ''}`, gx0, h - 10);
+  c.textAlign = 'right'; c.fillText('fixed plate', gx1, h - 10);
+}
+
+/* ================= PANEL 2 ================= */
+const S2 = new Set(['water', 'ketchup', 'toothpaste', 'cornstarch']);
+let scaleMode = 'shape', plotKind = 'tau', hoverG = null;
+fluidButtons($('f2'), Object.keys(FL), true, S2, draw2);
+$('scaleSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; scaleMode = b.dataset.s; [...$('scaleSeg').children].forEach(x => x.classList.toggle('on', x === b)); draw2(); };
+$('plotSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; plotKind = b.dataset.k; [...$('plotSeg').children].forEach(x => x.classList.toggle('on', x === b)); draw2(); };
+function draw2() {
+  const cv = $('rheo2'); if (!cv.clientWidth) return;
+  const [c, w, h] = setup(cv), box = { x0: 70, y0: h - 42, x1: w - 16, y1: 28 }, keys = [...S2];
+  const logX = scaleMode === 'real' || plotKind === 'eta';
+  const gs = logX ? lin(-1, Math.log10(GMAX), 160).map(v => 10 ** v) : lin(0, GMAX, 160);
+  const X = g => logX ? box.x0 + (box.x1 - box.x0) * (Math.log10(Math.max(g, 0.1)) + 1) / (Math.log10(GMAX) + 1) : box.x0 + (box.x1 - box.x0) * g / GMAX;
+  const val = (p, g) => plotKind === 'tau' ? tauOf(p, g) : etaOf(p, g);
+  let Y, yt, ylab;
+  if (scaleMode === 'shape' && plotKind === 'tau') {
+    Y = v => box.y0 - (box.y0 - box.y1) * v; yt = [0, .25, .5, .75, 1].map(v => [Y(v), v]); ylab = 'τ / τ(at 200 s⁻¹)  (each curve scaled)';
+  } else {
+    const all = keys.flatMap(k => gs.map(g => val(params(FL[k], 20), g))).filter(v => v > 0);
+    const lo = Math.floor(Math.log10(Math.min(...all, 1))), hi = Math.ceil(Math.log10(Math.max(...all, 1)));
+    Y = v => box.y0 - (box.y0 - box.y1) * (Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo);
+    yt = []; for (let e = lo; e <= hi; e++) yt.push([Y(10 ** e), '10' + sup(e)]); ylab = plotKind === 'tau' ? 'Shear stress τ (Pa, log)' : 'Viscosity (Pa·s, log)';
+  }
+  const xt = logX ? [0.1, 1, 10, 100].map(v => [X(v), v]) : niceTicks(GMAX).map(v => [X(v), v]);
+  axes(c, box, 'Shear rate du/dy (s⁻¹)' + (logX ? ', log' : ''), ylab, xt, yt);
+  const read = [];
+  keys.forEach(k => {
+    const f = FL[k], p = params(f, 20), ref = tauOf(p, GMAX);
+    const norm = v => scaleMode === 'shape' && plotKind === 'tau' ? v / ref : v;
+    c.strokeStyle = CAT[f.cat][2]; c.lineWidth = 2.6; c.setLineDash(f.gas ? [6, 4] : []); c.beginPath();
+    if (!logX && p.ty > 0) { c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(norm(p.ty))); }
+    gs.forEach((g, i) => { const y = Y(norm(g === 0 ? p.ty : val(p, g))); (i === 0 && !(p.ty > 0 && !logX)) ? c.moveTo(X(g), y) : c.lineTo(X(g), y); }); c.stroke(); c.setLineDash([]);
+    const li = keys.indexOf(k), lx = box.x0 + 12, ly = box.y1 + 8 + li * 17; c.fillStyle = '#ffffffd9'; c.fillRect(lx - 4, ly - 7, 150, 16);
+    c.strokeStyle = CAT[f.cat][2]; c.lineWidth = 3; c.setLineDash(f.gas ? [6, 4] : []); c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx + 20, ly); c.stroke(); c.setLineDash([]);
+    c.fillStyle = CAT[f.cat][2]; c.font = '600 12px system-ui'; c.textAlign = 'left'; c.fillText(f.name, lx + 26, ly + 4);
+    if (hoverG != null) { const v = val(p, hoverG); read.push(`<span style="color:${CAT[f.cat][2]}">■</span> ${f.name}: τ = <b>${fmt(tauOf(p, hoverG))} Pa</b>, viscosity = <b>${fmt(etaOf(p, hoverG))} Pa·s</b>`);
+      c.beginPath(); c.arc(X(hoverG), Y(norm(v)), 4.5, 0, 7); c.fill(); }
+  });
+  if (hoverG != null) { c.strokeStyle = '#E87722'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(hoverG), box.y0); c.lineTo(X(hoverG), box.y1); c.stroke(); c.setLineDash([]);
+    $('read2').innerHTML = `At du/dy = <b>${fmt(hoverG)} s⁻¹</b> (20 °C):<br>` + read.join('<br>'); }
+  cv._inv = px => { const t = (px - box.x0) / (box.x1 - box.x0); if (t < 0 || t > 1) return null; return logX ? 10 ** (t * (Math.log10(GMAX) + 1) - 1) : Math.max(0.1, t * GMAX); };
+}
+$('rheo2').addEventListener('pointermove', e => { const r = e.target.getBoundingClientRect(); hoverG = e.target._inv ? e.target._inv(e.clientX - r.left) : null; draw2(); });
+
+/* ================= PANEL 3: POUR RACE ================= */
+const RACE = ['water', 'glycerin', 'ketchup', 'toothpaste'], raceKeys = Object.keys(FL).filter(k => !FL[k].gas);
+$('laneSel').innerHTML = RACE.map((k, i) => `<label>Lane ${i + 1}: <select data-i="${i}">${raceKeys.map(o => `<option value="${o}" ${o === k ? 'selected' : ''}>${FL[o].name}</option>`).join('')}</select></label>`).join('');
+$('laneSel').onchange = e => { RACE[+e.target.dataset.i] = e.target.value; resetRace(); };
+const L = 0.5, hF = 0.005;
+let race = { on: false, t: 0, x: [0, 0, 0, 0], tap: 0, done: [] };
+function filmV(f, th, extra = 0) { // mean velocity of a falling film, integrating the flow curve across the film
+  const p = params(f, 20), G = f.rho * 9.81 * Math.sin(th * Math.PI / 180), N = 200; let u = 0, sum = 0;
+  for (let i = 0; i < N; i++) { const y = (i + 0.5) / N * hF, tau = G * (hF - y) + extra; u += gamOf(p, tau) * hF / N; sum += u; }
+  return Math.min(sum / N, 50);
+}
+function realTime(V) { return V > 0 ? L / V : Infinity; }
+function animSpeed(V) { // compressed clock: animated crossing time between ~1 s and ~40 s
+  if (V <= 0) return 0; const t = realTime(V), ta = Math.max(1, Math.min(40, 1.2 + 4.2 * Math.log10(1 + t / 0.05))); return 1 / ta; }
+function resetRace() { race = { on: false, t: 0, x: [0, 0, 0, 0], tap: 0, done: [] }; $('go').textContent = '▶ Start race'; drawRace(); }
+$('rst').onclick = resetRace;
+$('go').onclick = () => { if (race.x.every(x => x >= 1 || x === 0) && race.t > 0) resetRace(); race.on = !race.on; $('go').textContent = race.on ? '⏸ Pause' : '▶ Resume'; };
+$('tap').onclick = () => { race.tap = 0.6; if (!race.on) { race.on = true; $('go').textContent = '⏸ Pause'; } };
+$('th').oninput = () => { $('thV').textContent = $('th').value + '°'; drawRace(); };
+$('thV').textContent = $('th').value + '°';
+function stepRace(dt) {
+  if (!race.on) return; race.t += dt; const th = +$('th').value, extra = race.tap > 0 ? 150 : 0; race.tap = Math.max(0, race.tap - dt);
+  RACE.forEach((k, i) => { if (race.x[i] >= 1) return; const v = filmV(FL[k], th, extra); race.x[i] = Math.min(1, race.x[i] + animSpeed(v) * dt * (extra ? 4 : 1));
+    if (race.x[i] >= 1 && !race.done.includes(i)) race.done.push(i); });
+}
+function drawRace() {
+  const cv = $('race'); if (!cv.clientWidth) return;
+  const [c, w, h] = setup(cv), th = +$('th').value, rad = th * Math.PI / 180;
+  if (false) { c.save(); c.translate(70, 70); c.strokeStyle = '#33414f'; c.lineWidth = 4; c.beginPath(); c.moveTo(-50, 40); c.lineTo(-50 + 100 * Math.cos(rad), 40 - 100 * Math.sin(rad) * 0.6); c.stroke();
+  c.beginPath(); c.moveTo(-55, 40); c.lineTo(55, 40); c.strokeStyle = '#aab4c0'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#1b2430'; c.font = '600 12px system-ui'; c.fillText('θ = ' + th + '°', -48, 58); c.restore(); }
+  const x0 = 150, x1 = w - 30, laneH = (h - 30) / 4;
+  const rows = [];
+  RACE.forEach((k, i) => {
+    const f = FL[k], y = 15 + i * laneH, v = filmV(f, th), p = params(f, 20), tw = f.rho * 9.81 * Math.sin(rad) * hF;
+    c.fillStyle = '#eef2f6'; c.fillRect(x0, y + 10, x1 - x0, laneH - 22);
+    c.fillStyle = '#c4ccd6'; c.fillRect(x1 - 4, y + 6, 4, laneH - 14);
+    const fx = x0 + (x1 - x0) * race.x[i];
+    // fluid blob with a flowing front
+    c.fillStyle = f.col; c.beginPath(); c.moveTo(x0, y + 10); c.lineTo(Math.max(x0 + 26, fx), y + 10);
+    c.quadraticCurveTo(Math.max(x0 + 26, fx) + 18, y + laneH / 2 - 5, Math.max(x0 + 26, fx), y + laneH - 12); c.lineTo(x0, y + laneH - 12); c.fill();
+    c.strokeStyle = '#0002'; c.stroke();
+    c.fillStyle = '#1b2430'; c.font = '600 13px system-ui'; c.textAlign = 'right'; c.fillText(f.name, x0 - 10, y + laneH / 2);
+    c.font = '11.5px system-ui'; c.fillStyle = CAT[f.cat][2]; c.fillText(CAT[f.cat][0], x0 - 10, y + laneH / 2 + 15);
+    const place = race.done.indexOf(i); c.textAlign = 'left';
+    if (place >= 0) { c.fillStyle = '#E87722'; c.font = '700 15px system-ui'; c.fillText(['🥇', '🥈', '🥉', '4th'][place], x1 - 38, y + laneH / 2 + 5); }
+    if (v <= 0) { c.fillStyle = '#1f9a55'; c.font = '600 12.5px system-ui'; c.fillText('Not moving: τw < τy', x0 + 34, y + laneH / 2 + 4); }
+    const tR = realTime(v);
+    rows.push(`<b>${f.name}</b>: τ<sub>w</sub> = ${fmt(tw)} Pa · mean speed ${v > 0 ? fmt(v) + ' m/s' : '0'} · 0.5 m in <b>${isFinite(tR) ? (tR < 60 ? fmt(tR) + ' s' : tR < 3600 ? fmt(tR / 60) + ' min' : tR < 86400 ? fmt(tR / 3600) + ' h' : fmt(tR / 86400) + ' days') : 'never'}</b>${p.ty ? ` (τ<sub>y</sub> = ${p.ty} Pa)` : ''}`);
+  });
+  $('read3').innerHTML = rows.join('<br>') + (race.tap > 0 ? '<br><b>👋 Tap! +150 Pa for a moment</b>' : '');
+}
+
+/* ================= PANEL 4: MYSTERY ================= */
+const MKEY = { N: ['water', 'oil', 'glycerin'], TH: ['ketchup', 'paint', 'blood'], Y: ['toothpaste'], TK: ['cornstarch'] };
+let M = null, score = { right: 0, tried: 0 };
+function newMystery() {
+  const cat = ['N', 'TH', 'Y', 'TK'][Math.floor(Math.random() * 4)], key = MKEY[cat][Math.floor(Math.random() * MKEY[cat].length)];
+  const base = params(FL[key], 20), jit = 0.85 + Math.random() * 0.3, p = { ty: base.ty * jit, K: base.K * jit, n: base.n };
+  const gs = [5, 20, 50, 100, 150, 200], pts = gs.map(g => [g, tauOf(p, g) * (1 + (Math.random() - 0.5) * 0.03)]);
+  M = { cat, key, p, pts, answered: {} };
+  $('mtab').innerHTML = '<tr><th>du/dy (s⁻¹)</th>' + gs.map(g => `<td>${g}</td>`).join('') + '</tr><tr><th>τ (Pa)</th>' + pts.map(q => `<td>${fmt(q[1])}</td>`).join('') + '</tr>';
+  $('mopts').innerHTML = Object.keys(CAT).map(k => `<button data-c="${k}">${CAT[k][0]}</button>`).join('');
+  $('mq2').innerHTML = cat === 'N' ? 'Find the viscosity μ (slope of τ vs du/dy).' : 'Find the apparent viscosity η = τ/(du/dy) at du/dy = 200 s⁻¹.';
+  const choices = shuffle([key, ...shuffle(Object.keys(FL).filter(k => k !== key && !FL[k].gas)).slice(0, 3)]);
+  $('mopts3').innerHTML = choices.map(k => `<button data-k="${k}">${FL[k].name}</button>`).join('');
+  ['mfb1', 'mfb2', 'mfb3'].forEach(i => { $(i).textContent = ''; $(i).className = 'fb'; }); $('mans').value = '';
+  drawMys();
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function mark(id, ok, msg) { $(id).className = 'fb ' + (ok ? 'ok' : 'bad'); $(id).innerHTML = msg; }
+function tally(q, ok) { if (M.answered[q]) return; M.answered[q] = 1; score.tried++; if (ok) score.right++; $('mscore').textContent = `Score: ${score.right} / ${score.tried}`; }
+$('mopts').onclick = e => { const b = e.target.closest('button'); if (!b) return; const ok = b.dataset.c === M.cat;
+  b.classList.add(ok ? 'ok' : 'bad'); tally(1, ok);
+  const why = { N: 'τ/(du/dy) is the same at every point: a straight line through the origin.', TH: 'τ/(du/dy) falls as the shear rate rises: the curve bends down and passes through the origin.', Y: 'The line is straight but meets the τ-axis well above zero: there is a yield stress.', TK: 'τ/(du/dy) rises with shear rate: the curve bends upward.' }[M.cat];
+  mark('mfb1', ok, (ok ? 'Correct! ' : `Not quite: it is <b>${CAT[M.cat][0]}</b>. `) + why); drawMys(true); };
+$('mchk').onclick = () => {
+  const v = parseFloat(String($('mans').value).replace(/,/g, '').replace(/[x×]10\^?(-?\d+)/, 'e$1'));
+  const truth = M.cat === 'N' ? M.p.K : tauOf(M.p, 200) / 200, ok = Math.abs(v - truth) <= 0.06 * truth; tally(2, ok);
+  mark('mfb2', ok, ok ? `Correct: ${fmt(truth)} Pa·s.` : `Expected ≈ <b>${fmt(truth)} Pa·s</b>. ${M.cat === 'N' ? 'Take the slope Δτ/Δ(du/dy) between two points.' : 'Divide the measured τ at 200 s⁻¹ by 200 s⁻¹.'}`);
+};
+$('mopts3').onclick = e => { const b = e.target.closest('button'); if (!b) return; const ok = b.dataset.k === M.key; b.classList.add(ok ? 'ok' : 'bad'); tally(3, ok);
+  mark('mfb3', ok, ok ? `Yes, it behaves like ${FL[M.key].name.toLowerCase()}.` : `It was ${FL[M.key].name.toLowerCase()}. Compare the class and the size of the viscosity.`); };
+$('mnew').onclick = newMystery;
+function drawMys(reveal) {
+  const cv = $('mys'); if (!cv.clientWidth || !M) return;
+  const [c, w, h] = setup(cv), box = { x0: 66, y0: h - 42, x1: w - 16, y1: 24 }, tmax = Math.max(...M.pts.map(q => q[1])) * 1.12;
+  const X = g => box.x0 + (box.x1 - box.x0) * g / GMAX, Y = t => box.y0 - (box.y0 - box.y1) * t / tmax;
+  axes(c, box, 'Shear rate du/dy (s⁻¹)', 'Shear stress τ (Pa)', niceTicks(GMAX).map(v => [X(v), v]), niceTicks(tmax).map(v => [Y(v), fmt(v, 2)]));
+  if (M.answered[1]) { c.strokeStyle = CAT[M.cat][2] + '99'; c.lineWidth = 2; c.beginPath(); lin(0, GMAX, 100).forEach((g, i) => { const y = Y(g === 0 ? M.p.ty : tauOf(M.p, g)); i ? c.lineTo(X(g), y) : c.moveTo(X(g), y); }); c.stroke();
+    c.setLineDash([4, 4]); c.strokeStyle = '#9aa5b1'; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(GMAX), Y(M.pts[M.pts.length - 1][1])); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#5b6775'; c.font = '11.5px system-ui'; c.textAlign = 'left'; c.fillText('dashed: straight line from the origin, for reference', box.x0 + 8, box.y1 + 12); }
+  c.fillStyle = '#E87722'; M.pts.forEach(([g, t]) => { c.beginPath(); c.arc(X(g), Y(t), 6, 0, 7); c.fill(); });
+}
+
+/* ================= main loop ================= */
+let sweepPh = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if ($('p1').classList.contains('on')) {
+    if (sweep) { sweepPh += dt * 0.25; $('tau').value = Math.round(500 - 500 * Math.cos(sweepPh)); upd1(); }
+    frame1(dt);
+  }
+  if ($('p3').classList.contains('on')) { stepRace(dt); drawRace(); }
+  requestAnimationFrame(loop);
+}
+window.addEventListener('resize', () => { upd1(); draw2(); drawRace(); drawMys(); });
+newMystery(); upd1(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

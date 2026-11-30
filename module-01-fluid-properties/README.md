@@ -50,6 +50,14 @@ Student workbook — Module 1
 - Why must specific gravity be quoted with a reference temperature?
 - Sketch τ versus du/dy for water, ketchup, toothpaste and a cornstarch slurry.
 
+## 🌀 Viscosity Explorer (interactive demo)
+
+See how viscosity really behaves: push a plate across water, glycerin, ketchup, toothpaste or cornstarch slurry and watch the flow change live; heat liquids and gases to see viscosity fall or rise; compare Newtonian, shear-thinning, yield-stress and shear-thickening flow curves; race fluids down a ramp; then classify a mystery fluid from rheometer data.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/viscosity-explorer.html" %}
+Open the Viscosity Explorer
+{% endembed %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

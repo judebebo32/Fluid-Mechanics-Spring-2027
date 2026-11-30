@@ -34,6 +34,8 @@ PRACTICE_SHORT = {
  9:['Plate & elbow supports','Rocket altitude sim','Sudden-expansion puzzle','Eductor designer'],
  10:['Equation inspector','π-group puzzle','Force-ratio matching','Model-test lab','Method triage'],
 }
+VISC_EXPLORER = '## 🌀 Viscosity Explorer (interactive demo)\n\nSee how viscosity really behaves: push a plate across water, glycerin, ketchup, toothpaste or cornstarch slurry and watch the flow change live; heat liquids and gases to see viscosity fall or rise; compare Newtonian, shear-thinning, yield-stress and shear-thickening flow curves; race fluids down a ramp; then classify a mystery fluid from rheometer data.\n\n{% embed url="{PRACTICE_BASE}/viscosity-explorer.html" %}\nOpen the Viscosity Explorer\n{% endembed %}\n\n'
+
 def practice_block(n):
     rows = '\n'.join(f'| {n}.{k} | [{s}]({PRACTICE_BASE}/module.html?m={n}#lo-{n}-{k}) |' for k, s in enumerate(PRACTICE_SHORT[n], 1))
     return (f"## 🎮 Interactive practice\n\nTest yourself on every learning outcome with randomised, auto-checked exercises "
@@ -236,6 +238,8 @@ for m in MODULES:
     if m.get("check"):
         lines.append("\n## Quick self-check\n")
         lines += [f"- {c}" for c in m["check"]]
+    if m["n"] == 1:
+        lines.append("\n" + VISC_EXPLORER.replace("{PRACTICE_BASE}", PRACTICE_BASE).rstrip("\n"))
     lines.append("\n" + practice_block(m["n"]).rstrip("\n"))
     lines.append("\n## How to work through this module\n")
     if m.get("no_workbook"):
