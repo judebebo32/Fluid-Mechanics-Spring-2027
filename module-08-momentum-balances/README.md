@@ -40,16 +40,16 @@ Student workbook — Momentum Balances
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=8" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=8" %}
 Open the Module 8 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 8.1 | [Jet force-plate sim](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=8#lo-8-1) |
-| 8.2 | [Control-volume builder](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=8#lo-8-2) |
-| 8.3 | [Bend balance by direction](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=8#lo-8-3) |
-| 8.4 | [Reducer & splitter anchors](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=8#lo-8-4) |
+| 8.1 | [Jet force-plate sim](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=8#lo-8-1) |
+| 8.2 | [Control-volume builder](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=8#lo-8-2) |
+| 8.3 | [Bend balance by direction](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=8#lo-8-3) |
+| 8.4 | [Reducer & splitter anchors](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=8#lo-8-4) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

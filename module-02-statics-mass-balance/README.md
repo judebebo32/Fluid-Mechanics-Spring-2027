@@ -54,17 +54,17 @@ Student workbook — Fluid Statics
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=2" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2" %}
 Open the Module 2 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 2.1 | [Build the derivation](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=2#lo-2-1) |
-| 2.2 | [Diver & atmosphere](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=2#lo-2-2) |
-| 2.3 | [Pressure ladder](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=2#lo-2-3) |
-| 2.4 | [Manometer walk](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=2#lo-2-4) |
-| 2.5 | [Tank fill/drain](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=2#lo-2-5) |
+| 2.1 | [Build the derivation](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2#lo-2-1) |
+| 2.2 | [Diver & atmosphere](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2#lo-2-2) |
+| 2.3 | [Pressure ladder](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2#lo-2-3) |
+| 2.4 | [Manometer walk](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2#lo-2-4) |
+| 2.5 | [Tank fill/drain](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2#lo-2-5) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

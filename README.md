@@ -111,7 +111,7 @@ Grades are not curved. The full scale is in [Grading and Policies](course-inform
 
 ## Interactive practice
 
-Every module has an [interactive practice page](https://judebebo32.github.io/fluid-mechanics-spring-2027/) with one exercise per learning outcome. The exercises are randomised and auto-checked, and include worked solutions and a mastery tracker.
+Every module has an [interactive practice page](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/) with one exercise per learning outcome. The exercises are randomised and auto-checked, and include worked solutions and a mastery tracker.
 
 ## Laboratory
 

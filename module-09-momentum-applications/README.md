@@ -37,16 +37,16 @@ Lecture slides — Applications of Momentum Balances
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=9" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=9" %}
 Open the Module 9 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 9.1 | [Plate & elbow supports](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=9#lo-9-1) |
-| 9.2 | [Rocket altitude sim](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=9#lo-9-2) |
-| 9.3 | [Sudden-expansion puzzle](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=9#lo-9-3) |
-| 9.4 | [Eductor designer](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=9#lo-9-4) |
+| 9.1 | [Plate & elbow supports](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=9#lo-9-1) |
+| 9.2 | [Rocket altitude sim](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=9#lo-9-2) |
+| 9.3 | [Sudden-expansion puzzle](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=9#lo-9-3) |
+| 9.4 | [Eductor designer](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=9#lo-9-4) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

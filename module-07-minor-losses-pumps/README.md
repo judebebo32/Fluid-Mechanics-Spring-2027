@@ -44,16 +44,16 @@ Student workbook — Minor Losses and Pumps
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=7" %}
 Open the Module 7 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 7.1 | [Major vs minor sort](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-1) |
-| 7.2 | [Reducer line losses](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-2) |
-| 7.3 | [Fountain design](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-3) |
-| 7.4 | [Pump/system-curve sim + NPSH](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=7#lo-7-4) |
+| 7.1 | [Major vs minor sort](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=7#lo-7-1) |
+| 7.2 | [Reducer line losses](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=7#lo-7-2) |
+| 7.3 | [Fountain design](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=7#lo-7-3) |
+| 7.4 | [Pump/system-curve sim + NPSH](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=7#lo-7-4) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

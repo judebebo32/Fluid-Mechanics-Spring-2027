@@ -54,17 +54,17 @@ Student workbook — Module 1
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=1" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1" %}
 Open the Module 1 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 1.1 | [Fluid or solid? sort](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=1#lo-1-1) |
-| 1.2 | [Liquids vs gases sort](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=1#lo-1-2) |
-| 1.3 | [Mystery-liquid lab](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=1#lo-1-3) |
-| 1.4 | [Virtual rheometer](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=1#lo-1-4) |
-| 1.5 | [Property picker](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=1#lo-1-5) |
+| 1.1 | [Fluid or solid? sort](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1#lo-1-1) |
+| 1.2 | [Liquids vs gases sort](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1#lo-1-2) |
+| 1.3 | [Mystery-liquid lab](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1#lo-1-3) |
+| 1.4 | [Virtual rheometer](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1#lo-1-4) |
+| 1.5 | [Property picker](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1#lo-1-5) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

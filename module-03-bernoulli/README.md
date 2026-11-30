@@ -50,17 +50,17 @@ Student workbook — Bernoulli's Equation
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=3" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3" %}
 Open the Module 3 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 3.1 | [Regime sorter](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=3#lo-3-1) |
-| 3.2 | [Nozzles & tees](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=3#lo-3-2) |
-| 3.3 | [Siphon designer](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=3#lo-3-3) |
-| 3.4 | [Flow detective](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=3#lo-3-4) |
-| 3.5 | [Rooftop pump sizing](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=3#lo-3-5) |
+| 3.1 | [Regime sorter](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3#lo-3-1) |
+| 3.2 | [Nozzles & tees](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3#lo-3-2) |
+| 3.3 | [Siphon designer](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3#lo-3-3) |
+| 3.4 | [Flow detective](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3#lo-3-4) |
+| 3.5 | [Rooftop pump sizing](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3#lo-3-5) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

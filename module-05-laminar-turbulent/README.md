@@ -43,16 +43,16 @@ Student workbook — Flow Regimes
 
 Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
-{% embed url="https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=5" %}
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=5" %}
 Open the Module 5 practice page
 {% endembed %}
 
 | Outcome | Exercise |
 |---|---|
-| 5.1 | [Reynolds dye experiment](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=5#lo-5-1) |
-| 5.2 | [Hot-wire signal](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=5#lo-5-2) |
-| 5.3 | [Plant-stream audit](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=5#lo-5-3) |
-| 5.4 | [Velocity-profile viewer](https://judebebo32.github.io/fluid-mechanics-spring-2027/module.html?m=5#lo-5-4) |
+| 5.1 | [Reynolds dye experiment](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=5#lo-5-1) |
+| 5.2 | [Hot-wire signal](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=5#lo-5-2) |
+| 5.3 | [Plant-stream audit](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=5#lo-5-3) |
+| 5.4 | [Velocity-profile viewer](https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=5#lo-5-4) |
 
 > Your progress is saved in your own browser only. Nothing is sent or graded.
 

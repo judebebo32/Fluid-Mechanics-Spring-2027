@@ -21,7 +21,7 @@ SELF = {1:"A. Excel for engineering data analysis",2:"B. Unsteady-state mass bal
 
 
 # --- interactive practice links (GitHub Pages site in docs/) ---
-PRACTICE_BASE = 'https://judebebo32.github.io/fluid-mechanics-spring-2027'
+PRACTICE_BASE = 'https://judebebo32.github.io/Fluid-Mechanics-Spring-2027'
 PRACTICE_SHORT = {
  1:['Fluid or solid? sort','Liquids vs gases sort','Mystery-liquid lab','Virtual rheometer','Property picker'],
  2:['Build the derivation','Diver & atmosphere','Pressure ladder','Manometer walk','Tank fill/drain'],
