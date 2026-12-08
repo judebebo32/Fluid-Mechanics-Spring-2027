@@ -21,6 +21,14 @@
 - [ ] Try the practice sheet in the **Excel template** and reproduce the glycerol density (1265 kg/m³).
 - [ ] Watch the Lab 1 videos.
 
+## 🧪 Digital twin (practice before you go to the lab)
+
+Density, viscosity and pressure measurement with realistic instrument noise: hydrometer, pycnometer, falling-ball viscometer (including a mystery shear-thinning gel) and U-tube/inclined manometers. The twin is a simulation with realistic noise, not data from the real rig.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/labtwin-1.html" %}
+Open the Lab 1 digital twin
+{% endembed %}
+
 ## Lab materials
 
 {% file src="../.gitbook/assets/lab-01-guide.pdf" %}

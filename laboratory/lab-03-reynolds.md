@@ -19,6 +19,14 @@
 - [ ] Complete **Part A (pre-lab)** of the workbook.
 - [ ] Watch the two Reynolds videos.
 
+## 🧪 Digital twin (practice before you go to the lab)
+
+Inject dye into a pipe, change flow rate and inlet disturbance, time a collection to get Re, and compare what you see with the classic 2300/4000 limits. The twin is a simulation with realistic noise, not data from the real rig.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/labtwin-3.html" %}
+Open the Lab 3 digital twin
+{% endembed %}
+
 ## Lab materials
 
 {% file src="../.gitbook/assets/lab-03-manual.pdf" %}

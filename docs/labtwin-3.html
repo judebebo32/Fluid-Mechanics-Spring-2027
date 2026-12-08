@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 Digital Twin · Flow Regimes and Reynolds Number · ENGR 233</title>
+<link rel="stylesheet" href="labtwin.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Lab 3 digital twin: Osborne Reynolds dye experiment</h1>
+  <p>Open the valve, watch the dye, collect water to find Q, calculate Re, and compare what you see with what Re predicts. Then explore velocity profiles. Particle motion is a teaching model, not a CFD solution. <a id="booklink" href="#">Back to the Lab 3 page</a></p>
+</div>
+<nav class="tabs" id="nav">
+  <button data-p="pred">1. Predict</button><button data-p="exp">2. Dye experiment</button><button data-p="prof">3. Velocity profiles</button><button data-p="chk">4. Check yourself</button>
+</nav></header>
+<main>
+
+<section class="panel" id="pred">
+  <h2>Pre-lab: flow rates for the regime boundaries</h2>
+  <p class="lede">Test pipe: inside diameter D = 10 mm. Re = ρUD/μ = 4Q / (π D ν). At what volumetric flow rates do the commonly quoted limits Re = 2300 and Re = 4000 occur?</p>
+  <div class="grid">
+    <div class="ctrls"><div id="pT"></div>
+      <div class="btns"><label>Q for Re = 2300 (mL/s) <input type="number" id="a2300" step="0.1" style="width:100px"></label></div>
+      <div class="btns"><label>Q for Re = 4000 (mL/s) <input type="number" id="a4000" step="0.1" style="width:100px"></label></div>
+      <div class="btns"><button class="btn or" id="pchk">Check</button></div><div class="fb" id="pfb"></div></div>
+    <div class="read" id="pread"></div>
+  </div>
+</section>
+
+<section class="panel" id="exp">
+  <h2>Dye injection in a clear pipe</h2>
+  <p class="lede">Set the valve, wait for steady flow, and classify the dye filament: straight thread (laminar), wavering with bursts of mixing (transitional), or rapidly dispersed (turbulent). Then collect water for 10 s to find Q and Re. The <b>inlet condition</b> matters: a calm inlet delays transition, a disturbed one brings it forward.</p>
+  <div class="grid">
+    <div>
+      <canvas id="rcv"></canvas>
+      <div class="note">Bulk flow is left to right. The valve and dye needle are at the inlet (left). Pipe length is not to scale.</div>
+    </div>
+    <div class="ctrls">
+      <div id="sQ"></div><div id="sT"></div>
+      <div class="btns"><b>Inlet:</b> <div id="smode"></div></div>
+      <div class="btns"><button class="btn alt" id="collect">Collect water (10 s)</button></div>
+      <div class="read" id="rout">Set the valve and watch the dye.</div>
+      <div class="btns"><b>I see:</b> <div id="obs"></div></div>
+      <div class="btns"><button class="btn or" id="rec">Record this point</button><button class="btn alt" id="rclr">Clear</button><button class="btn alt" id="rcsv">Download CSV</button></div>
+    </div>
+  </div>
+  <div id="rtab"></div>
+  <div class="grid" style="margin-top:10px"><canvas id="rplot"></canvas><div class="box" id="rsum">Record at least 6 points spanning Re from about 500 to 7000.</div></div>
+</section>
+
+<section class="panel" id="prof">
+  <h2>Velocity profiles and wall shear</h2>
+  <p class="lede">Laminar: u(r)/U = 2[1 − (r/R)²]. Turbulent (1/7 power law): u(r)/U ≈ 1.22 (1 − r/R)<sup>1/7</sup>. For the same mean velocity U, the turbulent profile is much flatter and the wall shear is larger.</p>
+  <div class="grid">
+    <div><canvas id="pcv"></canvas></div>
+    <div class="ctrls"><div id="pQ"></div><div class="read" id="pout"></div>
+      <div class="box">Sketch check: at the pipe centre u<sub>max</sub> / U is <b>2.00</b> for laminar flow and about <b>1.22</b> for turbulent flow.</div></div>
+  </div>
+</section>
+
+<section class="panel" id="chk"><h2>Check yourself</h2><div id="quiz"></div></section>
+</main>
+<footer>Teaching model. Critical Reynolds numbers shown depend on the inlet disturbance level; they are typical, not universal.</footer>
+
+<script src="config.js"></script>
+<script src="labtwin.js"></script>
+<script>
+(function(){
+const $=LT.$;
+LT.tabs($("#nav")); LT.bookLink("laboratory/lab-03-reynolds");
+const D=0.010;
+const ReOf=(Q,T)=>4*(Q*1e-6)/(Math.PI*D*LT.nuW(T));          // Q in mL/s
+const onset={calm:2600,dist:2000}, full={calm:4300,dist:3400};
+const gam=(Re,mode)=>{const x=(Re-onset[mode])/(full[mode]-onset[mode]);return x<=0?0:x>=1?1:x*x*(3-2*x);};
+const cls=(Re)=>Re<2300?"laminar":Re<4000?"transitional":"turbulent";
+
+/* ---- PREDICT ---- */
+const pT=LT.slider("pT","Water temperature",5,40,1,20,v=>v+" °C",pu);
+function pu(){const T=pT.get(),nu=LT.nuW(T);$("#pread").innerHTML="At "+T+" °C: ρ = "+LT.rhoW(T).toFixed(1)+" kg/m³, μ = "+(LT.muW(T)*1e3).toFixed(3)+" mPa·s, ν = "+(nu*1e6).toFixed(3)+"×10⁻⁶ m²/s\nQ = Re π D ν / 4 (D = 10 mm)\nPress Check to compare with your answers.";}
+pu();
+$("#pchk").onclick=()=>{
+  const nu=LT.nuW(pT.get()), q=(Re)=>Re*Math.PI*D*nu/4*1e6, a=+$("#a2300").value, b=+$("#a4000").value;
+  const ok1=Math.abs(a-q(2300))/q(2300)<0.03, ok2=Math.abs(b-q(4000))/q(4000)<0.03;
+  $("#pfb").className="fb "+(ok1&&ok2?"ok":"bad");
+  $("#pfb").textContent=(ok1&&ok2)?"Both correct: "+q(2300).toFixed(1)+" and "+q(4000).toFixed(1)+" mL/s.":"Check your units. Q = Re·π·D·ν/4 in m³/s, then ×10⁶ for mL/s. (Answers: "+q(2300).toFixed(1)+" and "+q(4000).toFixed(1)+" mL/s.)";
+};
+
+/* ---- DYE SIMULATION ---- */
+const sQ=LT.slider("sQ","Valve opening: flow rate Q",3,60,0.5,10,v=>v.toFixed(1)+" mL/s",null);
+const sT=LT.slider("sT","Water temperature",5,40,1,20,v=>v+" °C",null);
+const smode=LT.seg($("#smode"),[["calm","Calm (settled tank)"],["dist","Disturbed (tank stirred)"]],"calm");
+const obs=LT.seg($("#obs"),[["laminar","Laminar"],["transitional","Transitional"],["turbulent","Turbulent"]],"laminar");
+const cv=$("#rcv"); let P=[],puffs=[],last=performance.now(),acc=0, rng=LT.rng(LT.seed+11);
+let Wc=600,Hc=170;
+function state(){const Q=sQ.get(),T=sT.get(),Re=ReOf(Q,T),mode=smode.get();return {Q,T,Re,mode,g:gam(Re,mode)};}
+function physStep(dt){
+  const s=state(), Un=0.07+s.Re/70000;
+  // spawn puffs in the transitional range
+  if(s.g>0&&s.g<1&&rng.u()<dt*(0.8+5*s.g)) puffs.push({x:0.02,l:0.10+0.12*s.g});
+  puffs.forEach(p=>p.x+=Un*0.95*dt); puffs=puffs.filter(p=>p.x<1.2);
+  for(let i=0;i<4;i++) P.push({x:0,r:(rng.u()-0.5)*0.05});
+  const inT=(x)=>s.g>=0.999?x>0.12:puffs.some(p=>Math.abs(x-p.x)<p.l/2)||(s.g>0&&s.g<1&&x>0.9&&rng.u()<0.0);
+  for(const q of P){
+    const t=inT(q.x), ar=Math.abs(q.r);
+    const u=t?Un/0.8167*Math.pow(Math.max(0.02,1-ar),1/7):2*Un*(1-q.r*q.r);
+    q.x+=u*dt;
+    if(t){ q.r+=rng.n()*0.95*Math.sqrt(dt); if(q.r>1)q.r=2-q.r; if(q.r<-1)q.r=-2-q.r; }
+    else if(s.Re>1200){ q.r+=rng.n()*0.01*Math.sqrt(dt)*(s.Re/2000); }   // slight wavering before transition
+    q.r=Math.max(-0.98,Math.min(0.98,q.r));
+  }
+  P=P.filter(q=>q.x<1);
+  if(P.length>5000) P=P.slice(P.length-5000);
+}
+function render(){
+  const f=LT.fit(cv,0.30); const c=f.c; Wc=f.W; Hc=f.H; c.clearRect(0,0,Wc,Hc);
+  const px0=40,px1=Wc-14,py=Hc/2,R=Hc*0.32;
+  // pipe
+  c.fillStyle="#e4f1fb"; c.fillRect(px0,py-R,px1-px0,2*R);
+  c.strokeStyle="#5b6775"; c.lineWidth=3; c.beginPath(); c.moveTo(px0,py-R); c.lineTo(px1,py-R); c.moveTo(px0,py+R); c.lineTo(px1,py+R); c.stroke();
+  // tank + needle
+  c.fillStyle="#bcd8ee"; c.fillRect(0,py-R-14,px0-6,2*R+28); c.strokeStyle="#5b6775"; c.lineWidth=2; c.strokeRect(0,py-R-14,px0-6,2*R+28);
+  c.strokeStyle="#c0392b"; c.lineWidth=2; c.beginPath(); c.moveTo(0,py); c.lineTo(px0+4,py); c.stroke();
+  // dye
+  c.fillStyle="rgba(200,30,40,0.38)";
+  for(const q of P){c.beginPath();c.arc(px0+q.x*(px1-px0),py+q.r*R,1.8,0,6.283);c.fill();}
+  const s=state();
+  c.fillStyle="#1b2430"; c.font="13px system-ui"; c.textAlign="left"; c.fillText("Re = "+s.Re.toFixed(0)+"   (Q = "+s.Q.toFixed(1)+" mL/s, "+s.T+" °C)",px0,16);
+}
+let running=true;
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  physStep(dt); render(); if(running) requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function warm(n){for(let i=0;i<n;i++) physStep(1/60);}
+[sQ.input,sT.input].forEach(i=>i.addEventListener("input",()=>{P=[];puffs=[];warm(400);}));
+$("#smode").addEventListener("click",()=>{P=[];puffs=[];warm(400);});
+warm(400);
+
+/* ---- measurement ---- */
+let lastMeas=null;
+$("#collect").onclick=()=>{
+  const s=state(), tTrue=10+LT.noise(0.12), tRead=LT.res(10+LT.noise(0.08),0.1);   // stopwatch vs true time
+  const V=LT.res(s.Q*tTrue+LT.noise(0.6),1);                                          // cylinder ±1 mL
+  const Qm=V/tRead, U=Qm*1e-6/(Math.PI*D*D/4), Re=ReOf(Qm,s.T);
+  lastMeas={Qm,U,Re,T:s.T,mode:s.mode};
+  $("#rout").innerHTML="Collected <b>"+V.toFixed(0)+" mL</b> in <b>"+tRead.toFixed(1)+" s</b>\nQ = <b>"+Qm.toFixed(2)+" mL/s</b>, U = <b>"+U.toFixed(3)+" m/s</b>\nν("+s.T+" °C) = "+(LT.nuW(s.T)*1e6).toFixed(3)+"×10⁻⁶ m²/s\nRe = U D / ν = <b>"+Re.toFixed(0)+"</b>  → by Re: <b>"+cls(Re)+"</b>";
+};
+const rt=LT.Table($("#rtab"),[{h:"T (°C)",f:v=>v},{h:"Inlet",f:v=>v},{h:"Q (mL/s)",f:v=>v.toFixed(2)},{h:"U (m/s)",f:v=>v.toFixed(3)},{h:"Re",f:v=>v.toFixed(0)},{h:"Re says",f:v=>v},{h:"You saw",f:v=>v},{h:"Agree?",f:v=>v}]);
+$("#rec").onclick=()=>{
+  if(!lastMeas) return $("#rout").innerHTML="Collect water first so Re can be calculated.";
+  const m=lastMeas, seen=obs.get(), says=cls(m.Re);
+  rt.add([m.T,m.mode==="calm"?"calm":"disturbed",m.Qm,m.U,m.Re,says,seen,seen===says?"yes":"no"]); lastMeas=null; sumR();
+};
+function sumR(){
+  const rows=rt.rows; if(!rows.length) return;
+  const code={laminar:1,transitional:2,turbulent:3};
+  LT.plot($("#rplot"),{xlabel:"Re (from your measured Q)",ylabel:"What you saw (1 laminar, 2 transitional, 3 turbulent)",xmin:0,xmax:8000,ymin:0.5,ymax:3.5,
+    bands:[{x0:0,x1:2300,color:"#e8f3fb",label:"laminar"},{x0:2300,x1:4000,color:"#fff3e4",label:"transition"},{x0:4000,x1:8000,color:"#fbe9e9",label:"turbulent"}],
+    series:[{kind:"pts",pts:rows.map(r=>[r[4],code[r[6]]]),color:"#003865",r:5}],h:260});
+  const dis=rows.filter(r=>r[7]==="no");
+  let m="<b>"+rows.length+" point(s)</b>; "+dis.length+" disagree with the Re class.";
+  if(dis.length){const r=dis[dis.length-1]; m+="\nExample: at Re = "+r[4].toFixed(0)+" ("+r[1]+" inlet) you saw <b>"+r[6]+"</b> but Re says "+r[5]+". The 2300 and 4000 limits are guides: transition shifts with inlet disturbances, roughness and how long the pipe is; and what you <i>see</i> depends on dye injection and lighting.";}
+  else if(rows.length>=3) m+=" Your observations match the standard limits so far. Try the other inlet condition and see where transition moves.";
+  $("#rsum").innerHTML=m.replace(/\n/g,"<br>");
+}
+$("#rclr").onclick=()=>{rt.clear();$("#rsum").textContent="Record at least 6 points spanning Re from about 500 to 7000.";};
+$("#rcsv").onclick=()=>rt.download("lab3-reynolds.csv");
+
+/* ---- profiles ---- */
+const pQ=LT.slider("pQ","Flow rate Q",3,60,0.5,12,v=>v.toFixed(1)+" mL/s",drawProf);
+function drawProf(){
+  const Q=pQ.get(),T=20,Re=ReOf(Q,T),U=Q*1e-6/(Math.PI*D*D/4),nu=LT.nuW(T),rho=LT.rhoW(T),mu=LT.muW(T);
+  const lam=[],tur=[]; for(let i=-100;i<=100;i++){const r=i/100; lam.push([2*(1-r*r),r]); tur.push([r===1||r===-1?0:1.2245*Math.pow(1-Math.abs(r),1/7),r]);}
+  const tw_l=8*mu*U/D, f=Re<2300?64/Re:LT.blasius(Re), tw_t=f*rho*U*U/8;
+  const reg=cls(Re);
+  LT.plot($("#pcv"),{xlabel:"u / U",ylabel:"r / R",xmin:0,xmax:2.2,ymin:-1.05,ymax:1.05,series:[{kind:"line",pts:lam,color:"#003865",label:"laminar (parabolic)"},{kind:"line",pts:tur,color:"#E87722",label:"turbulent (1/7 power law)"}],h:320,legendLeft:false});
+  $("#pout").innerHTML="At this Q: Re = <b>"+Re.toFixed(0)+"</b> → "+reg+" in practice\nU = "+U.toFixed(3)+" m/s\nWall shear if laminar: τ<sub>w</sub> = 8μU/D = <b>"+tw_l.toFixed(3)+" Pa</b>\nWall shear if turbulent: τ<sub>w</sub> = f ρU²/8 = <b>"+tw_t.toFixed(3)+" Pa</b>  (f = "+f.toFixed(4)+")\nTurbulent/laminar wall shear ≈ "+(tw_t/tw_l).toFixed(1)+"×";
+}
+window.addEventListener("lt-tab",()=>{drawProf();sumR();}); drawProf();
+
+LT.quiz($("#quiz"),[
+ {q:"Water (ν = 1.0×10⁻⁶ m²/s) flows at 0.20 m/s in a 10 mm pipe. Re = ?",o:["200","2000","20 000","0.002"],a:1,why:"Re = UD/ν = 0.20×0.010/1.0e-6 = 2000: laminar."},
+ {q:"You see a straight dye thread at Re = 3000 in a very calm apparatus. Is this wrong?",o:["Yes, laminar flow is impossible above 2300","No: transition depends on disturbances, so laminar flow can persist beyond 2300","Yes, the dye is too light","No, because Re is not important"],a:1,why:"2300 is a typical onset in disturbed flow; very calm inlets can stay laminar to much higher Re."},
+ {q:"Warming the water from 10 °C to 40 °C at the same Q will…",o:["lower Re","raise Re (ν decreases)","not change Re","make the flow laminar"],a:1,why:"ν falls with temperature, so Re = 4Q/(π D ν) rises."},
+ {q:"For the same mean velocity, the turbulent velocity profile is…",o:["parabolic","flatter, with a larger wall shear stress","the same as laminar","zero at the centre"],a:1,why:"Turbulent mixing flattens the profile, steepening the gradient at the wall."},
+ {q:"Which measurement most limits the accuracy of Re in the timed-collection method?",o:["the pipe length","reading the stopwatch and the volume of a short collection","the tank colour","the dye concentration"],a:1,why:"Short collections give large relative timing and volume errors; collect for longer."}
+]);
+window.__twin={ReOf,gam,cls,physStep,reset(){P=[];puffs=[];},spread(xmin){let s=0,n=0;P.forEach(q=>{if(q.x>(xmin||0.7)){s+=Math.abs(q.r);n++;}});return n?s/n:0;},setQ(q){sQ.set(q);P=[];puffs=[];},setT(t){sT.set(t);},setMode(m){smode.set(m);P=[];puffs=[];},state,stop(){running=false;},count(){return P.length;}};
+})();
+</script>
+</body>
+</html>

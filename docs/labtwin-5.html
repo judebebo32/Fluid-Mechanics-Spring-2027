@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 Digital Twin · Impact of a Jet · ENGR 233</title>
+<link rel="stylesheet" href="labtwin.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Lab 5 digital twin: impact of a jet</h1>
+  <p>A water jet hits a flat plate, a 120° cone or a hemispherical cup on a weighbridge. Balance the force with weights, find the efficiency of each deflector from your data, then explore related momentum devices. <a id="booklink" href="#">Back to the Lab 5 page</a></p>
+</div>
+<nav class="tabs" id="nav">
+  <button data-p="pred">1. Predict</button><button data-p="exp">2. Jet experiment</button><button data-p="mom">3. Momentum devices</button><button data-p="chk">4. Check yourself</button>
+</nav></header>
+<main>
+
+<section class="panel" id="pred">
+  <h2>Predict before you measure</h2>
+  <p class="lede">Nozzle d = 8.0 mm, plate s = 35 mm above the nozzle exit. Momentum balance on the deflected jet gives F = ṁ v₁ (1 − cos θ), with θ = 90° (flat plate), 120° (cone) or 180° (hemisphere); v₁² = v₀² − 2gs is the speed at the plate.</p>
+  <div class="grid"><div class="ctrls">
+    <div id="pQ"></div><div id="ptgt"></div>
+    <div class="btns"><label>Your predicted balancing mass (g) <input type="number" id="pans" step="1" style="width:90px"></label><button class="btn or" id="pchk">Check</button></div>
+    <div class="fb" id="pfb"></div></div>
+    <div><canvas id="pplot"></canvas></div></div>
+</section>
+
+<section class="panel" id="exp">
+  <h2>Measure force against momentum flux</h2>
+  <p class="lede">Choose a deflector, set the flow, add weights until the pan balances (the needle sits at the mark), record the mass, and time a 20 s collection for Q. Repeat at 6+ flows for each deflector.</p>
+  <div class="grid">
+    <div class="ctrls">
+      <div id="etgt"></div><div id="eQ"></div><div id="em"></div>
+      <canvas id="rig"></canvas>
+      <div class="btns"><button class="btn or" id="erec">Record balanced point</button><button class="btn alt" id="eclr">Clear</button><button class="btn alt" id="ecsv">Download CSV</button></div>
+      <div class="read" id="eout">Set the flow, add weights until balanced, then record.</div>
+    </div>
+    <div><canvas id="eplot"></canvas><div class="note" id="enote"></div>
+    <div class="btns"><button class="btn alt" id="efit">Fit slopes</button><button class="btn alt" id="ereveal">Reveal true efficiencies</button></div></div>
+  </div>
+  <div id="etab"></div>
+</section>
+
+<section class="panel" id="mom">
+  <h2>Related momentum devices</h2>
+  <div class="grid"><div class="ctrls">
+    <h3>Pelton wheel</h3>
+    <p class="note">A bucket moving at speed u away from the jet (speed v) receives relative velocity v − u. Power P = ρQ(v − u)(1 − cos θ)u.</p>
+    <div id="mu"></div><div id="mth"></div>
+    <div class="read" id="mout"></div>
+    <h3>Hose / nozzle reaction</h3>
+    <div id="mhQ"></div><div id="mhd"></div><div class="read" id="mhout"></div>
+  </div><div><canvas id="mplot"></canvas></div></div>
+</section>
+
+<section class="panel" id="chk"><h2>Check yourself</h2><div id="quiz"></div></section>
+</main>
+<footer>Illustrative twin. Efficiencies are hidden teaching values, not data for a specific rig.</footer>
+<script src="config.js"></script>
+<script src="labtwin.js"></script>
+<script>
+(function(){
+const $=LT.$, g=LT.g, rho=LT.rhoW(20), dN=0.008, An=Math.PI*dN*dN/4, s=0.035;
+LT.tabs($("#nav")); LT.bookLink("laboratory/lab-05-impact-of-jet");
+const TG={flat:{n:"Flat plate (90°)",c:1,eta:0.93,col:"#003865"},cone:{n:"Cone (120°)",c:1.5,eta:0.90,col:"#E87722"},hemi:{n:"Hemisphere (180°)",c:2,eta:0.86,col:"#1f7a45"}};
+const jet=Q=>{const v0=Q/An, v1=Math.sqrt(Math.max(0,v0*v0-2*g*s)); return {v0,v1,md:rho*Q};};
+const Fth=(Q,k,eta)=>{const j=jet(Q);return (eta===undefined?1:eta)*j.md*j.v1*TG[k].c;};
+const tgtOpts=[["flat","Flat"],["cone","Cone"],["hemi","Hemisphere"]];
+
+/* predict */
+const pQ=LT.slider("pQ","Flow rate Q",0.1,0.5,0.01,0.3,v=>v.toFixed(2)+" L/s",()=>pdraw());
+const ptgt=LT.seg($("#ptgt"),tgtOpts,"flat",()=>pdraw());
+function pdraw(){
+  const Q=pQ.get()/1000,k=ptgt.get(),F=Fth(Q,k,1),j=jet(Q);
+  const ser=Object.keys(TG).map(t=>{const pts=[];for(let q=0.1;q<=0.5;q+=0.02)pts.push([q,Fth(q/1000,t,1)/g*1000]);return {kind:"line",pts,color:TG[t].col,label:TG[t].n};});
+  ser.push({kind:"pts",pts:[[pQ.get(),F/g*1000]],color:"#c0392b",r:6});
+  LT.plot($("#pplot"),{xlabel:"Q (L/s)",ylabel:"Balancing mass, ideal (g)",series:ser,xmin:0.1,xmax:0.5,ymin:0,h:300,legendLeft:true});
+  window.__pideal=F/g*1000;
+}
+$("#pchk").onclick=()=>{const t=window.__pideal,a=+$("#pans").value,ok=Math.abs(a-t)/t<0.05;$("#pfb").className="fb "+(ok?"ok":"bad");const j=jet(pQ.get()/1000);$("#pfb").textContent=(ok?"Within 5 %. ":"Not quite. ")+"v₀ = "+j.v0.toFixed(2)+" m/s, v₁ = "+j.v1.toFixed(2)+" m/s, ṁ = "+(j.md*1000).toFixed(0)+" g/s → F = "+(t*g/1000).toFixed(3)+" N ≈ "+t.toFixed(0)+" g (ideal, 100 % efficient).";};
+pdraw();
+
+/* experiment */
+const etgt=LT.seg($("#etgt"),tgtOpts,"flat",()=>draw());
+const eQ=LT.slider("eQ","Flow valve",0.12,0.5,0.01,0.3,v=>v.toFixed(2)+" L/s (true, hidden from the bench)",()=>draw());
+const em=LT.slider("em","Weights on pan",0,500,5,0,v=>v+" g",()=>draw());
+const et=LT.Table($("#etab"),[{h:"Deflector",f:v=>v},{h:"Q (L/s)",f:v=>v.toFixed(3)},{h:"ṁ (kg/s)",f:v=>v.toFixed(4)},{h:"v₁ (m/s)",f:v=>v.toFixed(3)},{h:"Mass (g)",f:v=>v},{h:"F (N)",f:v=>v.toFixed(3)},{h:"ṁv₁ (N)",f:v=>v.toFixed(3)}]);
+function draw(){
+  const {c,W,H}=LT.fit($("#rig"),0.55),k=etgt.get(),Q=eQ.get()/1000,F=Fth(Q,k,TG[k].eta),imb=F-em.get()/1000*g;
+  c.clearRect(0,0,W,H);c.fillStyle="#555";c.font="12px sans-serif";
+  const cx=W*0.3,base=H-20;c.fillStyle="#9ab";c.fillRect(cx-14,base-20,28,20);
+  const jh=Math.min(90,40+Q*1e3*100);c.fillStyle="rgba(60,140,220,.7)";c.fillRect(cx-3,base-20-jh,6,jh);
+  const py=base-20-jh-8-Math.max(-14,Math.min(14,-imb*8));
+  c.fillStyle=TG[k].col;c.fillRect(cx-26,py,52,6);
+  const nx=W*0.72;c.strokeStyle="#333";c.lineWidth=2;c.beginPath();c.moveTo(nx,30);c.lineTo(nx,base);c.stroke();
+  const ny=30+(base-30)/2-Math.max(-1,Math.min(1,imb/0.5))*60;
+  c.fillStyle="#c0392b";c.beginPath();c.moveTo(nx-18,ny);c.lineTo(nx+8,ny-6);c.lineTo(nx+8,ny+6);c.fill();
+  c.fillStyle="#333";c.fillRect(nx+12,30+(base-30)/2-1,24,2);c.fillText("balanced mark",nx+40,30+(base-30)/2+4);
+  c.fillText(Math.abs(imb)<0.03?"balanced":(imb>0?"jet force too big: add weight":"too much weight"),10,16);
+  window.__imb=imb;
+}
+$("#erec").onclick=()=>{
+  const k=etgt.get(),Q=eQ.get()/1000,F=Fth(Q,k,TG[k].eta),imb=F-em.get()/1000*g;
+  if(Math.abs(imb)>0.03) return $("#eout").innerHTML="<b>Not balanced yet.</b> Adjust the weights until the needle is at the mark (within about 3 g).";
+  const tt=LT.res(20+LT.noise(0.1),0.1),V=LT.res(Q*tt*1e3*(1+LT.noise(0.004)),0.01),Qm=V/tt/1000,j=jet(Qm),m=em.get();
+  et.add([TG[k].n,Qm*1000,rho*Qm,j.v1,m,m/1000*g,rho*Qm*j.v1]);plot();
+  $("#eout").innerHTML=TG[k].n+": "+V.toFixed(2)+" L in "+tt.toFixed(1)+" s → Q = "+(Qm*1000).toFixed(3)+" L/s\nv₀ = "+j.v0.toFixed(2)+", v₁ = "+j.v1.toFixed(2)+" m/s\nF = mg = "+(m/1000*g).toFixed(3)+" N,  ṁv₁ = "+(rho*Qm*j.v1).toFixed(3)+" N";
+};
+let fits={};
+function plot(){
+  const ser=[];Object.keys(TG).forEach(k=>{const rows=et.rows.filter(r=>r[0]===TG[k].n);if(rows.length)ser.push({kind:"pts",pts:rows.map(r=>[r[6],r[5]]),color:TG[k].col,r:5,label:TG[k].n});
+    if(fits[k])ser.push({kind:"line",pts:[[0,0],[1.2,1.2*fits[k]]],color:TG[k].col});});
+  LT.plot($("#eplot"),{xlabel:"Momentum flux ṁ v₁ (N)",ylabel:"Measured force F = mg (N)",series:ser,xmin:0,xmax:1.2,ymin:0,ymax:2.6,h:320,legendLeft:true});
+}
+$("#efit").onclick=()=>{fits={};let t="";Object.keys(TG).forEach(k=>{const rows=et.rows.filter(r=>r[0]===TG[k].n);if(rows.length>=3){const sl=LT.fitOrigin(rows.map(r=>r[6]),rows.map(r=>r[5]));const m=(sl.slope!==undefined?sl.slope:sl);fits[k]=m;t+=TG[k].n+": slope "+m.toFixed(3)+" → efficiency = slope/(1−cosθ) = "+(m/TG[k].c).toFixed(3)+"\n";}});
+  $("#enote").style.whiteSpace="pre-line";$("#enote").textContent=t||"Record at least 3 points for a deflector first.";plot();};
+$("#ereveal").onclick=()=>{$("#enote").style.whiteSpace="pre-line";$("#enote").textContent=Object.keys(TG).map(k=>TG[k].n+": true efficiency "+TG[k].eta.toFixed(2)).join("\n");};
+$("#eclr").onclick=()=>{et.clear();fits={};plot();};$("#ecsv").onclick=()=>et.download("lab5-jet.csv");
+draw();plot();
+
+/* momentum devices */
+const mu=LT.slider("mu","Bucket speed u",0,12,0.1,3,v=>v.toFixed(1)+" m/s",()=>mdraw());
+const mth=LT.seg($("#mth"),[["120","120°"],["165","165°"],["180","180°"]],"165",()=>mdraw());
+const mhQ=LT.slider("mhQ","Hose flow Q",0.1,2,0.05,0.5,v=>v.toFixed(2)+" L/s",()=>mdraw());
+const mhd=LT.slider("mhd","Nozzle diameter",4,16,0.5,8,v=>v.toFixed(1)+" mm",()=>mdraw());
+function mdraw(){
+  const v=jet(0.3/1000).v0,cs=1-Math.cos(+mth.get()*Math.PI/180),md=rho*0.3/1000,pts=[];
+  for(let u=0;u<=v;u+=v/60)pts.push([u/v,md*(v-u)*cs*u]);
+  const u=mu.get(),P=md*Math.max(0,v-u)*cs*u,Pmax=md*v*v*cs/4;
+  LT.plot($("#mplot"),{xlabel:"u / v",ylabel:"Power (W)",series:[{kind:"line",pts,color:"#E87722"},{kind:"pts",pts:[[Math.min(1,u/v),P]],color:"#003865",r:6}],xmin:0,xmax:1,ymin:0,h:300});
+  $("#mout").textContent="Jet v = "+v.toFixed(2)+" m/s (Q = 0.30 L/s)\nu/v = "+(u/v).toFixed(2)+",  P = "+P.toFixed(2)+" W\nMaximum at u = v/2: "+Pmax.toFixed(2)+" W";
+  const Q=mhQ.get()/1000,A=Math.PI*Math.pow(mhd.get()/1000,2)/4,vn=Q/A;
+  $("#mhout").textContent="Exit speed v = "+vn.toFixed(2)+" m/s\nReaction force on the nozzle F = ρQv = "+(rho*Q*vn).toFixed(2)+" N\nHalving the diameter multiplies F by 4 at fixed Q.";
+}
+mdraw();
+window.addEventListener("lt-tab",()=>{pdraw();draw();plot();mdraw();});
+LT.quiz($("#quiz"),[
+ {q:"For the same ṁ and v₁, which deflector gives the largest force?",o:["flat plate","cone 120°","hemisphere 180°","all equal"],a:2,why:"F = ṁv₁(1−cosθ): factors 1, 1.5, 2."},
+ {q:"Why is v₁ smaller than the nozzle speed v₀?",o:["friction in the nozzle","the jet decelerates rising against gravity: v₁² = v₀² − 2gs","air drag only","the plate absorbs it"],a:1,why:"Bernoulli along the jet between nozzle and plate."},
+ {q:"The measured slope of F vs ṁv₁ for a hemisphere is 1.72. The efficiency is…",o:["1.72","0.86","3.44","0.5"],a:1,why:"efficiency = slope/(1−cosθ) = 1.72/2.0 = 0.86."},
+ {q:"Real efficiency is below 1 mainly because…",o:["the jet splashes and leaves with speed below v₁ and not fully reversed","gravity on the plate","the balance is wrong","water is compressible"],a:0,why:"Incomplete turning and friction on the surface reduce momentum change."},
+ {q:"A Pelton wheel produces maximum power when the bucket speed is…",o:["0","v/2","v","2v"],a:1,why:"P ∝ (v−u)u, maximised at u = v/2 (for 180° turning)."}
+]);
+window.__twin={jet,Fth,TG};
+})();
+</script>
+</body>
+</html>

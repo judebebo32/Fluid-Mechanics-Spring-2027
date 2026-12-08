@@ -19,6 +19,14 @@
 - [ ] Complete **Part A (pre-lab)**: you will need your predicted h_L to choose the manometer.
 - [ ] Review the Moody chart and the Fanning vs Darcy note in [Course Conventions](../course-information/conventions.md).
 
+## 🧪 Digital twin (practice before you go to the lab)
+
+Choose a manometer, measure pressure drop in smooth and rough pipes, build your own Moody chart, find K for fittings, then size a pump for a piping system. The twin is a simulation with realistic noise, not data from the real rig.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/labtwin-4.html" %}
+Open the Lab 4 digital twin
+{% endembed %}
+
 ## Lab materials
 
 {% file src="../.gitbook/assets/lab-04-manual.pdf" %}

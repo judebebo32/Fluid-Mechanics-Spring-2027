@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 Digital Twin · Fluid Properties and Pressure Measurement · ENGR 233</title>
+<link rel="stylesheet" href="labtwin.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Lab 1 digital twin: fluid properties and pressure measurement</h1>
+  <p>Practise the Lab 1 measurements before (or after) the bench session: density three ways, a falling-ball viscometer and U-tube / inclined manometers. Readings carry realistic noise and instrument resolution, so repeat and compare. <a id="booklink" href="#">Back to the Lab 1 page</a></p>
+</div>
+<nav class="tabs" id="nav">
+  <button data-p="dens">1. Density</button><button data-p="visc">2. Viscosity</button><button data-p="mano">3. Pressure</button><button data-p="chk">4. Check yourself</button>
+</nav></header>
+<main>
+
+<section class="panel" id="dens">
+  <h2>Density and specific gravity three ways</h2>
+  <p class="lede">Pick a fluid (the twin hides its true density), measure it with a hydrometer, a pycnometer and a graduated cylinder, and see which method you can trust. Temperature is 20 °C.</p>
+  <div class="btns"><b>Fluid:</b> <select id="dfluid"></select> <button class="btn alt" id="dnew">New unknown fluid</button></div>
+  <div class="grid" style="margin-top:12px">
+    <div>
+      <h3>A. Hydrometer</h3>
+      <div class="btns"><div id="hrange"></div><button class="btn" id="hread">Float hydrometer</button></div>
+      <div class="read" id="hout">Choose a range, then float the hydrometer.</div>
+      <h3>B. Pycnometer (V = 25.00 mL, nominal)</h3>
+      <div class="btns"><button class="btn" id="pempty">Weigh empty</button><button class="btn" id="pfull">Weigh filled</button><button class="btn alt" id="pcalc">Compute ρ</button></div>
+      <div class="read" id="pout">Weigh the dry pycnometer, then weigh it filled with the fluid.</div>
+    </div>
+    <div>
+      <h3>C. Graduated cylinder + balance (100 mL)</h3>
+      <div class="btns"><label>Volume (mL) <input type="number" id="cvol" value="20" min="10" max="100" step="10" style="width:80px"></label><button class="btn" id="cadd">Pour and weigh</button><button class="btn alt" id="cclr">Clear</button></div>
+      <div id="ctab"></div>
+      <div class="read" id="cout">Add at least 4 volumes (20 to 100 mL). The slope of mass vs volume is the density.</div>
+    </div>
+  </div>
+  <div class="box" id="dcmp">Run at least two methods to compare.</div>
+  <div class="btns" style="margin-top:10px"><button class="btn alt" id="dreveal">Reveal true value</button><span class="note">Tip: the best estimate is the one with the smallest scatter <i>and</i> no systematic offset. Which method has which?</span></div>
+</section>
+
+<section class="panel" id="visc">
+  <h2>Falling-ball viscometer</h2>
+  <p class="lede">Drop steel balls through a 40 mm tube and time the fall over 200 mm. Stokes: <span class="eq" style="display:inline">μ = (ρ_s − ρ) g d² / (18 u<sub>t</sub>)</span> is valid only if the sphere Reynolds number Re = ρ u<sub>t</sub> d / μ is below about 0.1. Is the fluid Newtonian? Try different ball sizes: for a Newtonian fluid μ should not change with d.</p>
+  <div class="grid">
+    <div>
+      <canvas id="vcv"></canvas>
+      <div class="legend"><span style="--c:#8a97a6">steel ball (ρ<sub>s</sub> = 7800 kg/m³)</span></div>
+    </div>
+    <div class="ctrls">
+      <div class="btns"><b>Fluid:</b> <select id="vfluid"></select></div>
+      <div id="vTsl"></div>
+      <div class="btns"><b>Ball d:</b> <div id="vball"></div></div>
+      <div class="btns"><button class="btn or" id="vdrop">Drop ball and time it</button><button class="btn alt" id="vclr">Clear table</button><button class="btn alt" id="vcsv">Download CSV</button></div>
+      <div class="read" id="vout">Pick a fluid and ball, then drop.</div>
+    </div>
+  </div>
+  <div id="vtab"></div>
+  <div class="grid" style="margin-top:10px"><canvas id="vplot"></canvas><div class="box" id="vsum">No data yet.</div></div>
+  <div class="btns" style="margin-top:10px"><button class="btn alt" id="vreveal">Reveal fluid properties</button><span class="note">Timing uses a hand stopwatch (reaction-time scatter ≈ ±0.12 s). Longer fall times mean smaller timing error.</span></div>
+  <div class="box" id="vrev" style="display:none"></div>
+</section>
+
+<section class="panel" id="mano">
+  <h2>Manometers and hydrostatic pressure</h2>
+  <p class="lede">A hidden gauge pressure is applied to an air line. Read the manometer, compute Δp = (ρ<sub>m</sub> − ρ<sub>air</sub>) g Δh, then enter your answer. Small pressures are hard to read on a plain U-tube; try the inclined tube.</p>
+  <div class="grid">
+    <div><canvas id="mcv"></canvas></div>
+    <div class="ctrls">
+      <div class="btns"><b>Gauge liquid:</b> <select id="mliq"><option value="998">Water (998)</option><option value="13546">Mercury (13 546)</option><option value="830">Light oil (830)</option></select></div>
+      <div class="btns"><b>Tube:</b> <div id="mtube"></div></div>
+      <div class="btns"><button class="btn" id="mnew">Apply a new pressure</button></div>
+      <div class="read" id="mread">Press “Apply a new pressure”.</div>
+      <div class="btns"><label>Your Δp (Pa) <input type="number" id="mans" style="width:120px"></label><button class="btn or" id="mchk">Check</button></div>
+      <div class="fb" id="mfb"></div>
+    </div>
+  </div>
+  <h3>Pressure at depth</h3>
+  <div class="grid">
+    <div class="ctrls"><div id="hdep"></div><div class="btns"><b>Liquid:</b> <select id="hliq"><option value="998">Water</option><option value="1265">Glycerol</option><option value="13546">Mercury</option></select></div></div>
+    <div class="read" id="hout2"></div>
+  </div>
+</section>
+
+<section class="panel" id="chk">
+  <h2>Check yourself</h2>
+  <div id="quiz"></div>
+</section>
+</main>
+<footer>Illustrative twin of the Lab 1 measurements. Fluid properties are textbook values at 20 °C; noise levels are typical of bench instruments, not of any specific unit.</footer>
+
+<script src="config.js"></script>
+<script src="labtwin.js"></script>
+<script>
+(function(){
+const $=LT.$, g=LT.g;
+LT.tabs($("#nav")); LT.bookLink("laboratory/lab-01-introduction");
+
+/* ===================== 1. DENSITY ===================== */
+const FL={water:{n:"Water",rho:998.2},oil:{n:"Vegetable oil",rho:915},eth:{n:"Ethanol",rho:789},gly:{n:"Glycerol",rho:1261},syr:{n:"Salt brine (20 %)",rho:1148}};
+const dsel=$("#dfluid"); Object.keys(FL).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=FL[k].n;dsel.appendChild(o);}); dsel.value="gly";
+const D={rho:()=>FL[dsel.value].rho,pyEmpty:null,pyFull:null,Vp:25.00+LT.noise(0.01),mEmpty:22.315,hyd:[],py:[],cyl:[]};
+function trueRho(){return D.rho();}
+const hr=LT.seg($("#hrange"),[["light","SG 0.70–1.00"],["heavy","SG 1.00–1.40"]],"heavy");
+$("#hread").onclick=()=>{
+  const sg=trueRho()/998.2, r=hr.get();
+  if(r==="light"&&sg>1.0) return $("#hout").innerHTML="<b>Hydrometer sinks to the bottom.</b> The fluid is denser than 1.00: use the heavy-range instrument.";
+  if(r==="heavy"&&sg<1.0) return $("#hout").innerHTML="<b>Hydrometer floats on its side / above the scale.</b> The fluid is lighter than 1.00: use the light-range instrument.";
+  const reading=LT.res(sg+LT.noise(0.0015),0.001); D.hyd.push(reading*998.2);
+  $("#hout").innerHTML="Reading: SG = <b>"+reading.toFixed(3)+"</b>  →  ρ = SG × 998.2 = <b>"+(reading*998.2).toFixed(1)+" kg/m³</b>  (n = "+D.hyd.length+")";
+  cmp();
+};
+$("#pempty").onclick=()=>{D.pyEmpty=LT.res(D.mEmpty+LT.noise(0.002),0.001);$("#pout").innerHTML="Empty: <b>"+D.pyEmpty.toFixed(3)+" g</b>"+(D.pyFull?"<br>Filled: <b>"+D.pyFull.toFixed(3)+" g</b>":"");};
+$("#pfull").onclick=()=>{D.pyFull=LT.res(D.mEmpty+trueRho()*D.Vp*1e-3+LT.noise(0.003),0.001);$("#pout").innerHTML=(D.pyEmpty?"Empty: <b>"+D.pyEmpty.toFixed(3)+" g</b><br>":"")+"Filled: <b>"+D.pyFull.toFixed(3)+" g</b>";};
+$("#pcalc").onclick=()=>{
+  if(D.pyEmpty==null||D.pyFull==null) return $("#pout").innerHTML="Weigh <b>both</b> the empty and the filled pycnometer first.";
+  const rho=(D.pyFull-D.pyEmpty)/25.00*1000; D.py.push(rho);
+  $("#pout").innerHTML="ρ = (m<sub>full</sub> − m<sub>empty</sub>) / V = <b>"+rho.toFixed(1)+" kg/m³</b>  (n = "+D.py.length+")<br>SG = <b>"+(rho/998.2).toFixed(4)+"</b>";
+  D.pyEmpty=D.pyFull=null; cmp();
+};
+const ct=LT.Table($("#ctab"),[{h:"V (mL)",f:v=>v.toFixed(1)},{h:"m (g)",f:v=>v.toFixed(2)}]);
+$("#cadd").onclick=()=>{
+  const V=Math.max(10,Math.min(100,+$("#cvol").value||20));
+  const Vread=LT.res(V+LT.noise(0.5),1);          // meniscus reading ±1 mL
+  const Vact=V;                                    // true poured volume = nominal target volume
+  const m=LT.res(trueRho()*Vact*1e-3+LT.noise(0.15),0.01);   // balance after tare
+  ct.add([Vread,m]);
+  if(ct.rows.length>=3){const f=LT.linfit(ct.rows.map(r=>r[0]),ct.rows.map(r=>r[1])); D.cylFit=f; $("#cout").innerHTML="Slope = <b>"+f.m.toFixed(4)+" g/mL</b> → ρ = <b>"+(f.m*1000).toFixed(1)+" kg/m³</b><br>Intercept = "+f.b.toFixed(2)+" g (ideally 0: tare error)   R² = "+f.r2.toFixed(4);} else $("#cout").textContent="Keep going: at least 4 volumes.";
+  cmp();
+};
+$("#cclr").onclick=()=>{ct.clear();D.cylFit=null;$("#cout").textContent="Cleared.";cmp();};
+function cmp(){
+  const rows=[]; const add=(n,a,note)=>{if(a.length){const m=LT.mean(a),s=LT.sd(a);rows.push("<tr><td>"+n+"</td><td>"+m.toFixed(1)+"</td><td>"+(a.length>1?"± "+s.toFixed(1):"(one value)")+"</td><td>"+(m/998.2).toFixed(4)+"</td></tr>");}};
+  add("Hydrometer",D.hyd); add("Pycnometer",D.py); if(D.cylFit){rows.push("<tr><td>Cylinder (slope)</td><td>"+(D.cylFit.m*1000).toFixed(1)+"</td><td>R² "+D.cylFit.r2.toFixed(4)+"</td><td>"+(D.cylFit.m*1000/998.2).toFixed(4)+"</td></tr>");}
+  $("#dcmp").innerHTML=rows.length?'<table class="dt"><thead><tr><th>Method</th><th>ρ (kg/m³)</th><th>Scatter</th><th>SG</th></tr></thead><tbody>'+rows.join("")+"</tbody></table>":"Run at least two methods to compare.";
+}
+function resetD(){D.hyd=[];D.py=[];D.pyEmpty=D.pyFull=null;D.cylFit=null;ct.clear();D.Vp=25.00+LT.noise(0.01);["#hout","#pout","#cout"].forEach(s=>$(s).textContent="");cmp();}
+dsel.onchange=resetD;
+$("#dnew").onclick=()=>{const k=Object.keys(FL);dsel.value=k[Math.floor(LT.R.u()*k.length)];resetD();$("#hout").textContent="New unknown fluid loaded (name hidden in the list is still shown; ignore it and measure!).";};
+$("#dreveal").onclick=()=>{$("#dcmp").innerHTML+='<div class="note">True density: <b>'+trueRho().toFixed(1)+' kg/m³</b> (SG '+(trueRho()/998.2).toFixed(4)+'). The pycnometer sees only mass and a calibrated volume; the cylinder reads volume only to ±1 mL.</div>';};
+
+/* ===================== 2. VISCOSITY ===================== */
+const VF={
+  gly:{n:"Glycerol (Newtonian)",rho:1261,mu20:1.41,B:7150,newt:true},
+  oil:{n:"Vegetable oil (Newtonian)",rho:915,mu20:0.065,B:3600,newt:true},
+  gel:{n:"Mystery gel",rho:1010,K20:20,nn:0.4,B:5000,newt:false}
+};
+const vsel=$("#vfluid"); Object.keys(VF).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=VF[k].n;vsel.appendChild(o);}); vsel.value="gly";
+const rhoS=7800, Dtube=0.040, Hfall=0.200;
+const dball=LT.seg($("#vball"),[["2.0","2.0 mm"],["3.18","3.18 mm"],["4.76","4.76 mm"],["6.35","6.35 mm"]],"3.18",()=>drawTube(0));
+const Tsl=LT.slider("vTsl","Temperature",10,40,1,20,v=>v+" °C",()=>{});
+function muTrue(f,T){const a=Math.exp(f.B*(1/(T+273.15)-1/293.15));return f.newt?f.mu20*a:null;}
+function ballSpeed(f,d,T){            // terminal velocity (undisturbed), then wall effect
+  const a=Math.exp(f.B*(1/(T+273.15)-1/293.15)), dr=rhoS-f.rho, lam=d/Dtube;
+  let u;
+  if(f.newt){const mu=f.mu20*a;u=dr*g*d*d/(18*mu);}
+  else{const K=f.K20*a, n=f.nn; u=Math.pow(dr*g*d*d/(18*K)*Math.pow(2/d,1-n),1/n);}
+  const wall=1-2.104*lam+2.09*lam**3-0.95*lam**5;
+  return u*wall;
+}
+const vt=LT.Table($("#vtab"),[{h:"d (mm)",f:v=>v.toFixed(2)},{h:"T (°C)",f:v=>v},{h:"t (s)",f:v=>v.toFixed(2)},{h:"u (mm/s)",f:v=>v.toFixed(1)},{h:"μ apparent (Pa·s)",f:v=>LT.fmt(v,3)},{h:"Re sphere",f:v=>LT.fmt(v,3)},{h:"Stokes OK?",f:v=>v}]);
+const vout=$("#vout"), vcv=$("#vcv");
+let anim=null;
+function drawTube(y){ // y: 0..1 fall progress
+  const {c,W,H}=LT.fit(vcv,0.8); c.clearRect(0,0,W,H);
+  const tx=W/2-45,tw=90,ty=20,th=H-40;
+  c.fillStyle=vsel.value==="gel"?"#c9ddb4":vsel.value==="oil"?"#f0e19a":"#d9ecf8"; c.fillRect(tx,ty,tw,th);
+  c.strokeStyle="#5b6775";c.lineWidth=2;c.strokeRect(tx,ty,tw,th);
+  const m1=ty+th*0.15,m2=ty+th*0.85; c.strokeStyle="#E87722";c.lineWidth=1.5;c.setLineDash([5,4]);
+  [m1,m2].forEach(m=>{c.beginPath();c.moveTo(tx-30,m);c.lineTo(tx+tw+30,m);c.stroke();});c.setLineDash([]);
+  c.fillStyle="#E87722";c.font="12px system-ui";c.textAlign="left";c.fillText("start mark",tx+tw+34,m1+4);c.fillText("stop mark (200 mm below)",tx+tw+34,m2+4);
+  const d=+dball.get(); const r=Math.max(3,d*2.2);
+  const by=m1+(m2-m1)*Math.min(1,y); c.beginPath();c.arc(W/2,by,r,0,6.283);c.fillStyle="#8a97a6";c.fill();c.strokeStyle="#3d4753";c.stroke();
+}
+drawTube(0);
+function drop(){
+  if(anim) return;
+  const f=VF[vsel.value], T=Tsl.get(), d=+dball.get()/1000;
+  const u=ballSpeed(f,d,T), tTrue=Hfall/u, tMeas=Math.max(0.2,LT.res(tTrue+LT.noise(0.12),0.01));
+  const umeas=Hfall/tMeas, a=Math.exp(f.B*(1/(T+273.15)-1/293.15));
+  // apparent viscosity from Stokes (no wall correction applied by the twin; students decide)
+  const muApp=(rhoS-f.rho)*g*d*d/(18*umeas);
+  const Re=f.rho*umeas*d/muApp;
+  const dur=Math.min(2.2,Math.max(0.7,tTrue/10));
+  vout.innerHTML="Ball falling…"; const t0=performance.now();
+  anim=requestAnimationFrame(function step(now){const p=(now-t0)/1000/dur; drawTube(Math.min(1,p)); if(p<1) anim=requestAnimationFrame(step); else{anim=null;
+    vt.add([d*1000,T,tMeas,umeas*1000,muApp,Re,Re<0.1?"yes":"no (Re > 0.1)"]);
+    vout.innerHTML="Fall time <b>"+tMeas.toFixed(2)+" s</b> over 200 mm → u = <b>"+(umeas*1000).toFixed(1)+" mm/s</b><br>Stokes μ = <b>"+LT.fmt(muApp,3)+" Pa·s</b>, Re = <b>"+LT.fmt(Re,3)+"</b> "+(Re<0.1?"(Stokes valid)":"<b>(Re &gt; 0.1: Stokes not valid)</b>")+"<br>Wall effect: d/D = "+(d/Dtube).toFixed(3)+", Faxén factor ≈ "+(1-2.104*d/Dtube+2.09*(d/Dtube)**3-0.95*(d/Dtube)**5).toFixed(3);
+    summarise(); }});
+}
+function summarise(){
+  const rows=vt.rows; if(!rows.length){$("#vsum").textContent="No data yet.";return;}
+  const byd={}; rows.forEach(r=>{const k=r[0].toFixed(2)+"|"+r[1];(byd[k]=byd[k]||[]).push(r[4]);});
+  const pts=Object.keys(byd).map(k=>[+k.split("|")[0],LT.mean(byd[k])]);
+  const ds=[...new Set(pts.map(p=>p[0]))];
+  LT.plot($("#vplot"),{xlabel:"Ball diameter d (mm)",ylabel:"Apparent viscosity (Pa·s)",series:[{kind:"pts",pts:rows.map(r=>[r[0],r[4]]),color:"#E87722",r:4,label:"each drop"},{kind:"pts",pts:pts,color:"#003865",r:6,label:"mean at each d"}],ymin:0,h:260,legendLeft:true});
+  let msg="<b>"+rows.length+" drop(s)</b>. ";
+  if(ds.length>=2){const ms=pts.map(p=>p[1]);const spread=(Math.max(...ms)-Math.min(...ms))/LT.mean(ms);msg+=spread>0.25?"μ changes by "+(spread*100).toFixed(0)+" % between ball sizes: <b>this fluid is probably non-Newtonian</b> (shear-thinning if μ rises as d decreases).":"μ agrees within "+(spread*100).toFixed(0)+" % across ball sizes: consistent with a <b>Newtonian</b> fluid.";}
+  else msg+="Drop at least two different ball sizes to test whether μ depends on shear rate.";
+  const good=rows.filter(r=>r[5]<0.1); if(good.length) msg+="<br>Mean μ from Stokes-valid drops: <b>"+LT.fmt(LT.mean(good.map(r=>r[4])),3)+" Pa·s</b> at "+good[0][1]+" °C (n = "+good.length+").";
+  $("#vsum").innerHTML=msg;
+}
+$("#vdrop").onclick=drop;
+$("#vclr").onclick=()=>{vt.clear();$("#vsum").textContent="No data yet.";};
+$("#vcsv").onclick=()=>vt.download("lab1-falling-ball.csv");
+vsel.onchange=()=>{vt.clear();summarise();drawTube(0);$("#vrev").style.display="none";};
+$("#vreveal").onclick=()=>{
+  const f=VF[vsel.value],T=Tsl.get(),b=$("#vrev");b.style.display="block";
+  b.innerHTML=f.newt?"True μ at "+T+" °C = <b>"+LT.fmt(muTrue(f,T),3)+" Pa·s</b>; ρ = "+f.rho+" kg/m³. Viscosity of liquids falls strongly with temperature; always quote it with T.":"Power-law fluid: μ<sub>app</sub> = K γ̇<sup>n−1</sup> with n = "+f.nn+" (shear-thinning). Bigger balls shear the fluid faster, so they measure a lower apparent viscosity.";
+};
+
+/* ===================== 3. MANOMETER ===================== */
+const mt=LT.seg($("#mtube"),[["u","U-tube"],["inc","Inclined 15°"]],"u",()=>{M.read=null;mread();mdraw();});
+const M={p:null};
+function mdraw(){
+  const {c,W,H}=LT.fit($("#mcv"),0.75); c.clearRect(0,0,W,H);
+  const inc=mt.get()==="inc", rho=+$("#mliq").value, ang=15*Math.PI/180;
+  const col=rho>5000?"#9aa6b4":rho<900?"#e7c97a":"#8fc4ea";
+  const dh=M.p==null?0:Math.min(0.5,M.p/((rho-1.2)*g)), sc=H*0.6/0.5;      // px per metre
+  const top=36, base=H-26, x1=W*0.22, x2=W*0.5, lw=14, yN=base-9-sc*0.25;
+  c.lineWidth=2; c.strokeStyle="#5b6775"; c.fillStyle=col; c.font="12px system-ui"; c.textAlign="left";
+  const yL=yN+(inc?dh*Math.sin(ang)*0.1:dh/2)*sc, yR=yN-(dh/2)*sc;
+  // liquid in the bottom connector and left leg
+  c.fillRect(x1,yL,lw,base-8-yL); c.fillRect(x1,base-16,x2-x1+lw,8);
+  if(!inc){ c.fillRect(x2,yR,lw,base-8-yR); c.beginPath(); c.moveTo(x1,top); c.lineTo(x1,base); c.lineTo(x2+lw,base); c.lineTo(x2+lw,top); c.moveTo(x1+lw,top); c.lineTo(x1+lw,base-8); c.lineTo(x2,base-8); c.lineTo(x2,top); c.stroke();
+    c.setLineDash([4,3]); c.strokeStyle="#E87722"; [yL,yR].forEach(y=>{c.beginPath();c.moveTo(x1-24,y);c.lineTo(x2+lw+40,y);c.stroke();}); c.setLineDash([]);
+    c.strokeStyle="#003865"; c.beginPath(); c.moveTo(x2+lw+30,yR); c.lineTo(x2+lw+30,yL); c.stroke(); c.fillStyle="#003865"; c.fillText("Δh",x2+lw+36,(yL+yR)/2+4);
+  } else {
+    c.beginPath(); c.moveTo(x1,top); c.lineTo(x1,base); c.lineTo(x2+lw,base); c.moveTo(x1+lw,top); c.lineTo(x1+lw,base-8); c.lineTo(x2,base-8); c.stroke();
+    c.save(); c.translate(x2+4,base-8); c.rotate(-ang); const Lpx=Math.min(0.45,dh/Math.sin(ang))*sc, Ltube=0.45*sc;
+    c.fillStyle="#f3f6fa"; c.fillRect(0,-10,Ltube,10); c.fillStyle=col; c.fillRect(0,-10,Lpx,10); c.strokeStyle="#5b6775"; c.strokeRect(0,-10,Ltube,10);
+    for(let i=0;i<=9;i++){c.beginPath();c.moveTo(i*Ltube/9,-10);c.lineTo(i*Ltube/9,-15);c.stroke();}
+    c.restore();
+  }
+  c.fillStyle="#1b2430"; c.fillText(inc?"Inclined tube (15°): read the length L along the tube":"U-tube: read the level difference Δh",12,18);
+  c.fillText("to air line",x1-6,top-6);
+}
+function mread(){
+  if(M.p==null) return;
+  const rho=+$("#mliq").value, inc=mt.get()==="inc", dh=M.p/((rho-1.2)*g), a=15*Math.PI/180;
+  if(!inc){ const lim=0.5; if(dh>lim){ $("#mread").innerHTML="<b>Off scale:</b> the liquid is pushed out of the 500 mm tube. Use a denser gauge liquid (mercury) for this pressure."; mdraw(); M.read=null; return; }
+    const r=LT.res(dh*1000+LT.noise(0.7),1); M.read=r/1000; $("#mread").innerHTML="Level difference Δh = <b>"+r.toFixed(0)+" mm</b> (±1 mm)<br>Gauge liquid ρ<sub>m</sub> = "+rho+" kg/m³, air ρ = 1.2 kg/m³"; mdraw();}
+  else{ const Lr=dh/Math.sin(a); if(Lr>0.45){ $("#mread").innerHTML="<b>Off scale:</b> the inclined tube is only 450 mm long. Switch to a denser liquid."; mdraw(); M.read=null; return;}
+    const r=LT.res(Lr*1000+LT.noise(0.7),1); M.read=r/1000*Math.sin(a); $("#mread").innerHTML="Reading along the tube L = <b>"+r.toFixed(0)+" mm</b> (±1 mm)<br>Vertical rise Δh = L sin 15° = "+(r*Math.sin(a)).toFixed(1)+" mm<br>Gauge liquid ρ<sub>m</sub> = "+rho+" kg/m³"; mdraw();}
+}
+$("#mnew").onclick=()=>{
+  const rho=+$("#mliq").value; const hmax=rho>5000?0.38:0.35; // choose pressure so Δh uses 8..95 % of a decent range
+  M.p=(rho-1.2)*g*(0.02+LT.R.u()*hmax*0.9); $("#mfb").textContent=""; $("#mans").value=""; mread();
+};
+$("#mliq").onchange=()=>{M.p=null;$("#mread").textContent="Press “Apply a new pressure”.";mdraw();};
+$("#mchk").onclick=()=>{
+  if(M.p==null||M.read==null){$("#mfb").className="fb bad";return $("#mfb").textContent="Apply a pressure the tube can show first.";}
+  const ans=+$("#mans").value, err=(ans-M.p)/M.p*100;
+  const sig=(mt.get()==='inc'?Math.sin(15*Math.PI/180):1)*0.0008, tol=Math.max(4,250*sig/M.read); const ok=Math.abs(err)<=tol; $("#mfb").className="fb "+(ok?"ok":"bad");
+  $("#mfb").textContent=ok?"Within tolerance (±"+tol.toFixed(1)+" %). True Δp = "+M.p.toFixed(0)+" Pa (your error "+err.toFixed(1)+" %). The ±1 mm reading error is about "+(sig*1000/(M.read*1000)*100).toFixed(1)+" % of this reading.":"Off by "+err.toFixed(1)+" % (true Δp = "+M.p.toFixed(0)+" Pa). Check units (mm → m) and use ρ<sub>m</sub> − ρ<sub>air</sub>.";
+};
+mdraw();
+const hs=LT.slider("hdep","Depth below the free surface",0,10,0.1,3,v=>v.toFixed(1)+" m",()=>hp());
+function hp(){const r=+$("#hliq").value,h=hs.get();const p=r*g*h;$("#hout2").innerHTML="Gauge pressure p = ρ g h\n= "+r+" × 9.81 × "+h.toFixed(1)+"\n= <b>"+(p/1000).toFixed(2)+" kPa</b>  ("+(p/101325).toFixed(3)+" atm)\nAbsolute = "+((p+101325)/1000).toFixed(1)+" kPa";}
+$("#hliq").onchange=hp; hp();
+
+/* ===================== QUIZ ===================== */
+LT.quiz($("#quiz"),[
+ {q:"A pycnometer gives a better density than a graduated cylinder mainly because…",o:["it is made of glass","it holds a calibrated fixed volume, so the volume error is tiny","it measures mass more precisely","it does not need a balance"],a:1,why:"The volume of a pycnometer is known to ±0.03 mL out of 25 mL; a cylinder meniscus is read to ±1 mL."},
+ {q:"In a falling-ball test the measured viscosity gets larger when you use smaller balls. The fluid is most likely…",o:["Newtonian","shear-thinning","shear-thickening","at the wrong temperature"],a:1,why:"Smaller balls shear the fluid more slowly; a shear-thinning fluid is thicker at low shear rates."},
+ {q:"Why is Re = ρ u d / μ < 0.1 required for Stokes' law?",o:["so the ball does not touch the wall","inertia must be negligible compared to viscous forces","so the fluid is incompressible","so the ball reaches the bottom"],a:1,why:"Stokes drag assumes creeping flow, where inertial terms are negligible."},
+ {q:"A water U-tube reads Δh = 42 mm for an air line. What is Δp?",o:["≈ 41 Pa","≈ 412 Pa","≈ 4.12 kPa","≈ 42 kPa"],a:1,why:"Δp = (998 − 1.2)(9.81)(0.042) ≈ 411 Pa."},
+ {q:"Which change makes a small pressure easier to read on a manometer?",o:["a denser gauge liquid","tilting the tube (inclined manometer)","using a wider tube","lowering the temperature"],a:1,why:"Tilting spreads the same vertical rise over a longer reading L = Δh / sin α."},
+ {q:"You drop a ball and the fall time is only 1.2 s. What is the biggest problem?",o:["Stokes’ law no longer applies","the ±0.12 s reaction-time error is 10 % of the time","the wall effect disappears","the temperature rises"],a:1,why:"Use a smaller ball or a longer path so the timing error is a small fraction of the fall time."}
+]);
+window.__twin={ballSpeed,VF,FL,rhoS,Dtube,Hfall,trueRho};
+})();
+</script>
+</body>
+</html>

@@ -18,6 +18,14 @@
 - [ ] Read the lab manual.
 - [ ] Complete **Part A (pre-lab)**, including the predicted balancing masses.
 
+## 🧪 Digital twin (practice before you go to the lab)
+
+Balance the jet force on a flat plate, cone and hemisphere, find each efficiency from the slope, and explore Pelton-wheel and hose-reaction momentum devices. The twin is a simulation with realistic noise, not data from the real rig.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/labtwin-5.html" %}
+Open the Lab 5 digital twin
+{% endembed %}
+
 ## Lab materials
 
 {% file src="../.gitbook/assets/lab-05-manual.pdf" %}

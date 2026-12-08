@@ -19,6 +19,14 @@
 - [ ] Complete **Part A (pre-lab)**, including your prediction about tube length.
 - [ ] Review [Supplementary Topics: siphons and tank draining](../self-learning/supplementary-topics.md).
 
+## 🧪 Digital twin (practice before you go to the lab)
+
+Predict the drain time, run the tank drain and siphon, extract the discharge coefficient from a straight-line plot, then read a six-tap Venturi. The twin is a simulation with realistic noise, not data from the real rig.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/labtwin-2.html" %}
+Open the Lab 2 digital twin
+{% endembed %}
+
 ## Lab materials
 
 {% file src="../.gitbook/assets/lab-02-manual.pdf" %}

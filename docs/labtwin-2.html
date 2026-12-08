@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 Digital Twin · Tank Drainage, Siphon and Venturi · ENGR 233</title>
+<link rel="stylesheet" href="labtwin.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Lab 2 digital twin: tank drainage, siphon and Venturi</h1>
+  <p>Predict, then measure: drain a tank through an outlet tube and a siphon, extract the discharge coefficient from a straight-line plot, then read a six-tap Venturi. Level–time marks include stopwatch scatter. <a id="booklink" href="#">Back to the Lab 2 page</a></p>
+</div>
+<nav class="tabs" id="nav">
+  <button data-p="pred">1. Predict</button><button data-p="drain">2. Drain / siphon</button><button data-p="vent">3. Venturi</button><button data-p="chk">4. Check yourself</button>
+</nav></header>
+<main>
+
+<section class="panel" id="pred">
+  <h2>Predict before you measure</h2>
+  <p class="lede">Mechanical-energy balance with losses and an unsteady mass balance (Lab 2 manual):</p>
+  <span class="eq">v = C √[2g(h + z<sub>e</sub>)] , C = 1 / √(1 + K<sub>ent</sub> + f L/d) , A<sub>T</sub> dh/dt = − a v</span>
+  <span class="eq">t = (A<sub>T</sub> / (a C)) √(2/g) [ √(h₀ + z<sub>e</sub>) − √(h₁ + z<sub>e</sub>) ]  (C constant)</span>
+  <p>A longer vertical outlet tube adds driving head (z<sub>e</sub> = L) but also friction (f L/d). Which wins? Set the tank and tube, and see the twin’s predicted drain time for tube lengths from 0.02 m to 1.5 m.</p>
+  <div class="grid">
+    <div><canvas id="pplot"></canvas></div>
+    <div class="ctrls">
+      <div id="pDT"></div><div id="pd"></div><div id="ph0"></div><div id="ph1"></div>
+      <div class="read" id="pread"></div>
+      <div class="q"><b>Your prediction:</b> compared with L = 0.05 m, a tube of L = 0.80 m will drain the tank…
+        <div class="opts" id="popts"></div><div class="fb" id="pfb"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="drain">
+  <h2>Drain through an outlet tube or a siphon</h2>
+  <p class="lede">Choose a configuration and start the run. The level passes each 25 mm mark and the stopwatch time is recorded (±0.25 s). Do several configurations; the plot of √(h + z<sub>e</sub>) against t should be a straight line whose slope gives C.</p>
+  <div class="grid">
+    <div><canvas id="dcv"></canvas></div>
+    <div class="ctrls">
+      <div class="btns"><b>Mode:</b> <div id="dmode"></div></div>
+      <div class="btns"><b>Tube d:</b> <div id="dd"></div></div>
+      <div id="dL"></div><div id="dzc"></div><div id="dze"></div>
+      <div class="btns"><label>Animation speed <select id="dspeed"><option value="20">×20</option><option value="60" selected>×60</option><option value="400">×400</option></select></label></div>
+      <div class="btns"><button class="btn or" id="drun">Remove stopper / start run</button><button class="btn alt" id="dclr">Clear all runs</button><button class="btn alt" id="dcsv">Download CSV</button></div>
+      <div class="read" id="dread">Tank: D<sub>T</sub> = 0.30 m, h₀ = 0.40 m. Set a configuration and start.</div>
+    </div>
+  </div>
+  <h3>Runs</h3><div id="dtab"></div>
+  <div class="grid" style="margin-top:10px"><canvas id="dplot"></canvas><div class="box" id="dsum">No runs yet.</div></div>
+  <div class="btns" style="margin-top:10px"><button class="btn alt" id="dpred">Show model prediction on plot</button></div>
+</section>
+
+<section class="panel" id="vent">
+  <h2>Venturi duct with six pressure taps</h2>
+  <p class="lede">Set the flow, read the six piezometer heights, collect water to find the true flow rate, and compute the Venturi discharge coefficient C<sub>d</sub> = Q<sub>true</sub> / Q<sub>ideal</sub>, where Q<sub>ideal</sub> = A<sub>t</sub> √[2g Δh / (1 − (A<sub>t</sub>/A<sub>1</sub>)²)]. Geometry is illustrative.</p>
+  <div class="grid">
+    <div><canvas id="vcv"></canvas></div>
+    <div class="ctrls">
+      <div id="vQ"></div>
+      <div class="btns"><button class="btn or" id="vread">Read manometers and collect water</button><button class="btn alt" id="vclr">Clear</button><button class="btn alt" id="vcsv">Download CSV</button></div>
+      <div class="read" id="vout">Tap diameters (mm): A 26.0, B 23.2, C 18.4, D 16.0 (throat), E 20.6, F 24.4.</div>
+    </div>
+  </div>
+  <div id="vtab"></div>
+  <div class="grid" style="margin-top:10px"><canvas id="vplot"></canvas><div class="box" id="vsum">Take readings at 3 or more flow rates.</div></div>
+</section>
+
+<section class="panel" id="chk"><h2>Check yourself</h2><div id="quiz"></div></section>
+</main>
+<footer>Illustrative twin. Loss coefficients and dimensions are typical values, not measurements of a particular bench.</footer>
+
+<script src="config.js"></script>
+<script src="labtwin.js"></script>
+<script>
+(function(){
+const $=LT.$, g=LT.g;
+LT.tabs($("#nav")); LT.bookLink("laboratory/lab-02-tank-drainage-siphon");
+const T=20, rho=LT.rhoW(T), mu=LT.muW(T), nu=mu/rho, DT=0.30, AT=Math.PI*DT*DT/4, Kent=0.5, Kbend=0.3, hin=0.02, pAtm=101325, pVap=2339;
+
+/* ---- physics ---- */
+function velocity(H,d,L,Ksum){           // exit velocity from g*H = v²/2 (1+Ksum+fL/d)
+  let v=Math.sqrt(2*g*H/(1+Ksum));
+  for(let i=0;i<60;i++){const Re=Math.max(1,v*d/nu), f=LT.fDarcy(Re,0), vn=Math.sqrt(2*g*H/(1+Ksum+f*L/d)); if(Math.abs(vn-v)<1e-9){v=vn;break;} v=0.5*v+0.5*vn;}
+  return v;
+}
+function geom(cfg){
+  if(cfg.mode==="tube") return {L:cfg.L,ze:cfg.L,Ksum:Kent,Lup:0,h1:0.05};
+  const Lup=0.40+cfg.zc-hin, Ldn=0.40+cfg.zc+cfg.ze;
+  return {L:Lup+Ldn,ze:cfg.ze,Ksum:Kent+2*Kbend,Lup,h1:0.03};
+}
+function crestP(h,v,cfg,G){const d=cfg.d; const Re=v*d/nu, f=LT.fDarcy(Math.max(1,Re),0); const zc=cfg.zc+(0.40-h); return pAtm-rho*g*zc-rho*(v*v/2)*(1+Kent+Kbend+f*G.Lup/d);}
+function simulate(cfg){
+  const G=geom(cfg), d=cfg.d, a=Math.PI*d*d/4, dt=0.05, out=[], h0=0.40;
+  let h=h0,t=0,broke=null;
+  const rate=(hh)=>{const H=hh+G.ze; if(H<=0) return 0; const v=velocity(H,d,G.L,G.Ksum); if(cfg.mode==="siph"){const pc=crestP(hh,v,cfg,G); if(pc<=pVap){broke="crest pressure reached vapour pressure";return 0;}} return -a*v/AT;};
+  out.push([0,h]);
+  let guard=0;
+  while(h>G.h1 && guard++<2e6){
+    const k1=rate(h); if(k1===0){ if(!broke) broke="no driving head"; break; }
+    const k2=rate(h+0.5*dt*k1), k3=rate(h+0.5*dt*k2), k4=rate(h+dt*k3);
+    h+=dt*(k1+2*k2+2*k3+k4)/6; t+=dt; if(Math.round(t/dt)%4===0) out.push([t,h]);
+  }
+  out.push([t,h]);
+  const v0=velocity(h0+G.ze,d,G.L,G.Ksum), Re0=v0*d/nu;
+  const Cpred=(()=>{ // average C using mid-run velocity
+    const hm=0.5*(h0+G.h1), vm=velocity(hm+G.ze,d,G.L,G.Ksum); const f=LT.fDarcy(vm*d/nu,0); return 1/Math.sqrt(1+G.Ksum+f*G.L/d);})();
+  const pc0=cfg.mode==="siph"?crestP(h0,v0,cfg,G):null;
+  return {traj:out,G,a,tDrain:t,broke,Cpred,v0,Re0,pc0,h1:G.h1,pcEnd:cfg.mode==="siph"&&!broke?crestP(G.h1,velocity(G.h1+G.ze,d,G.L,G.Ksum),cfg,G):null};
+}
+function levelAt(sim,t){const tr=sim.traj; if(t>=tr[tr.length-1][0]) return tr[tr.length-1][1]; let lo=0,hi=tr.length-1; while(hi-lo>1){const m=(lo+hi)>>1; if(tr[m][0]<=t) lo=m; else hi=m;} const f=(t-tr[lo][0])/(tr[hi][0]-tr[lo][0]||1); return tr[lo][1]+(tr[hi][1]-tr[lo][1])*f;}
+function crossTime(sim,h){const tr=sim.traj; for(let i=1;i<tr.length;i++){ if(tr[i][1]<=h){const f=(tr[i-1][1]-h)/((tr[i-1][1]-tr[i][1])||1); return tr[i-1][0]+(tr[i][0]-tr[i-1][0])*f;} } return null;}
+
+/* ---- PREDICT tab ---- */
+const sDT=LT.slider("pDT","Outlet tube inside diameter d",3,10,1,6,v=>v+" mm",pp);
+const sd=null; // placeholder to keep ids simple
+$("#pd").remove?0:0;
+const pH0=LT.slider("ph0","Initial level h₀",0.2,0.5,0.05,0.4,v=>v.toFixed(2)+" m",pp);
+const pH1=LT.slider("ph1","Final level h₁",0.02,0.15,0.01,0.05,v=>v.toFixed(2)+" m",pp);
+function pdrain(d,L,h0,h1){const a=Math.PI*d*d/4, ze=L; let h=h0,t=0,dt=0.1; while(h>h1&&t<1e6){const v=velocity(h+ze,d,L,Kent); h-=a*v/AT*dt; t+=dt;} return t;}
+function pp(){
+  const d=sDT.get()/1000,h0=pH0.get(),h1=pH1.get(), Ls=[]; for(let L=0.02;L<=1.5001;L+=0.04) Ls.push(L);
+  const pts=Ls.map(L=>[L,pdrain(d,L,h0,h1)]);
+  let best=pts.reduce((m,p)=>p[1]<m[1]?p:m,pts[0]);
+  LT.plot($("#pplot"),{xlabel:"Outlet tube length L = z_e (m)",ylabel:"Time to drain h₀ → h₁ (s)",series:[{kind:"line",pts:pts,color:"#003865",label:"model (with friction)"},{kind:"dash",pts:Ls.map(L=>{const a=Math.PI*d*d/4;return [L,AT/a*Math.sqrt(2/g)*(Math.sqrt(h0+L)-Math.sqrt(h1+L))];}),color:"#E87722",label:"frictionless (C = 1)"}],ymin:0,legendLeft:false});
+  const t05=pdrain(d,0.05,h0,h1), t80=pdrain(d,0.8,h0,h1);
+  $("#pread").innerHTML="A<sub>T</sub> = "+(AT*1e4).toFixed(1)+" cm², K<sub>ent</sub> = 0.5\nL = 0.05 m:  <b>"+t05.toFixed(0)+" s</b>\nL = 0.80 m:  <b>"+t80.toFixed(0)+" s</b>\nFastest length in 0.02–1.5 m: <b>"+best[0].toFixed(2)+" m</b> ("+best[1].toFixed(0)+" s)";
+  window.__pred={t05,t80};
+}
+const popts=$("#popts"); [["faster","faster"],["slower","slower"],["same","about the same"]].forEach(([k,t])=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
+  const fast=window.__pred.t80<window.__pred.t05*0.97, slow=window.__pred.t80>window.__pred.t05*1.03, truth=fast?"faster":slow?"slower":"same";
+  LT.$$("button",popts).forEach(x=>x.classList.remove("ok","bad")); b.classList.add(k===truth?"ok":"bad");
+  $("#pfb").className="fb "+(k===truth?"ok":"bad"); $("#pfb").textContent=(k===truth?"Matches the model. ":"The model says it is "+truth+" for these settings. ")+"Extra length adds z_e (more driving head) but also f L/d; with a wide tube the head gain dominates, with a narrow one friction does.";
+};popts.appendChild(b);});
+pp();
+window.addEventListener("resize",pp);
+
+/* ---- DRAIN tab ---- */
+const dmode=LT.seg($("#dmode"),[["tube","Outlet tube"],["siph","Siphon"]],"tube",()=>{ui();});
+const dd=LT.seg($("#dd"),[["4","4 mm"],["6","6 mm"],["8","8 mm"]],"6");
+const sL=LT.slider("dL","Outlet tube length L (= z_e for a vertical tube)",0.05,0.8,0.05,0.2,v=>v.toFixed(2)+" m",null);
+const sZc=LT.slider("dzc","Siphon crest height z_c above the initial free surface",0.05,11,0.05,0.30,v=>v.toFixed(2)+" m"+(v>1.5?"  (thought experiment)":""),null);
+const sZe=LT.slider("dze","Siphon outlet elevation z_e below the tank base",0.05,0.5,0.05,0.2,v=>v.toFixed(2)+" m",null);
+function ui(){const s=dmode.get()==="siph"; $("#dL").style.display=s?"none":""; $("#dzc").style.display=s?"":"none"; $("#dze").style.display=s?"":"none";}
+ui();
+const dt=LT.Table($("#dtab"),[{h:"Run",f:v=>v},{h:"Configuration",f:v=>v},{h:"h (mm)",f:v=>v.toFixed(0)},{h:"t (s)",f:v=>v.toFixed(1)}]);
+const runs=[]; const COLS=["#003865","#E87722","#1f9a55","#8a3fc4","#d0402b","#2f6db5"];
+function cfgNow(){return {mode:dmode.get(),d:+dd.get()/1000,L:sL.get(),zc:sZc.get(),ze:sZe.get()};}
+function label(c){return c.mode==="tube"?"Tube d="+(c.d*1000)+" mm, L="+c.L.toFixed(2)+" m":"Siphon d="+(c.d*1000)+" mm, z_c="+c.zc.toFixed(2)+", z_e="+c.ze.toFixed(2);}
+const instant=new URLSearchParams(location.search).has("instant");
+let anim=null;
+function drawTank(sim,cfg,tsim){
+  const {c,W,H}=LT.fit($("#dcv"),0.8); c.clearRect(0,0,W,H);
+  const h=sim?levelAt(sim,tsim):0.40, sc=(H-80)/0.6, x0=W*0.18, tw=W*0.22, yb=H-40;
+  c.fillStyle="#8fc4ea"; c.fillRect(x0,yb-h*sc,tw,h*sc); c.strokeStyle="#3d4753"; c.lineWidth=3; c.beginPath(); c.moveTo(x0,yb-0.6*sc); c.lineTo(x0,yb); c.lineTo(x0+tw,yb); c.lineTo(x0+tw,yb-0.6*sc); c.stroke();
+  c.lineWidth=1; c.strokeStyle="#8b97a7"; c.font="11px system-ui"; c.fillStyle="#5b6775"; c.textAlign="right";
+  for(let m=0;m<=0.6001;m+=0.1){c.beginPath();c.moveTo(x0-6,yb-m*sc);c.lineTo(x0,yb-m*sc);c.stroke();c.fillText((m*1000).toFixed(0),x0-9,yb-m*sc+4);}
+  c.strokeStyle="#5b6775"; c.lineWidth=4; c.fillStyle="#1b2430"; c.textAlign="left";
+  if(cfg.mode==="tube"){ const ya=yb, L=cfg.L*sc; c.beginPath(); c.moveTo(x0+tw/2,ya); c.lineTo(x0+tw/2,ya+L*0.7+6); c.stroke(); c.fillText("outlet tube L = "+cfg.L.toFixed(2)+" m (exit "+cfg.L.toFixed(2)+" m below base)",x0+tw/2+10,yb+10); }
+  else { const zc=Math.min(cfg.zc,0.45), ytop=yb-(0.40+zc)*sc, xr=x0+tw+90; c.beginPath(); c.moveTo(x0+tw*0.35,yb-hin*sc); c.lineTo(x0+tw*0.35,ytop); c.lineTo(xr,ytop); c.lineTo(xr,yb+Math.min(cfg.ze,0.3)*sc*0.7); c.stroke(); c.fillText("crest z_c = "+cfg.zc.toFixed(2)+" m above initial surface"+(cfg.zc>0.45?" (drawn truncated)":""),x0+tw*0.35+6,ytop-6); c.fillText("outlet z_e = "+cfg.ze.toFixed(2)+" m below base",xr-100,yb+Math.min(cfg.ze,0.3)*sc*0.7+16); }
+  c.fillStyle="#003865"; c.font="bold 14px system-ui"; c.fillText("h = "+(h*1000).toFixed(0)+" mm",x0+tw+10,yb-h*sc+4);
+  if(sim) { c.fillStyle="#5b6775"; c.font="13px system-ui"; c.fillText("t = "+tsim.toFixed(0)+" s",x0+tw+10,24); }
+}
+drawTank(null,cfgNow(),0);
+function runDrain(){
+  if(anim) return;
+  const cfg=cfgNow(), sim=simulate(cfg), idx=runs.length+1;
+  if(sim.broke && sim.tDrain<1){ $("#dread").innerHTML="<b>No flow.</b> "+(cfg.mode==="siph"?"The siphon cannot start: the pressure at the crest would fall to the vapour pressure of water (≈ 2.3 kPa abs).":"No driving head."); return; }
+  const marks=[]; for(let h=0.40;h>=sim.h1-1e-9;h-=0.025) marks.push(+h.toFixed(3));
+  const stamps=marks.map(h=>h>=0.4-1e-9?0:crossTime(sim,h)).map(t=>t===null?null:Math.max(0,LT.res(t+(t===0?0:LT.noise(0.25)),0.1)));
+  const speed=instant?1e6:+$("#dspeed").value; const t0=performance.now(); let shown=0;
+  $("#dread").innerHTML="Run "+idx+" started…";
+  const finish=()=>{
+    const run={idx,cfg,sim,pts:[]}; marks.forEach((h,i)=>{ if(stamps[i]!==null){ run.pts.push([stamps[i],Math.sqrt(h+sim.G.ze)]); dt.add([idx,label(cfg),h*1000,stamps[i]]); } });
+    const fit=LT.linfit(run.pts.map(p=>p[0]),run.pts.map(p=>p[1])); run.fit=fit; const a=sim.a;
+    run.Cexp=fit?-fit.m*AT/(a*Math.sqrt(g/2)):NaN; runs.push(run); summarise();
+    let msg="Run "+idx+": drained to "+(sim.h1*1000).toFixed(0)+" mm in about <b>"+sim.tDrain.toFixed(0)+" s</b>.\nRe in the tube at the start: <b>"+sim.Re0.toFixed(0)+"</b> ("+(sim.Re0<2300?"laminar":sim.Re0<4000?"transitional":"turbulent")+")";
+    if(cfg.mode==="siph"){ msg+="\nCrest pressure at start: <b>"+(sim.pc0/1000).toFixed(1)+" kPa abs</b>"+(sim.pc0<60000?" (air would come out of solution and collect at the crest)":"")+" (vapour pressure 2.3 kPa)."; if(sim.broke) msg+="\n<b>Siphon broke:</b> "+sim.broke; }
+    $("#dread").innerHTML=msg; drawTank(sim,cfg,sim.tDrain); anim=null; };
+  if(instant){finish();return;}
+  anim=requestAnimationFrame(function step(now){const ts=(now-t0)/1000*speed; drawTank(sim,cfg,Math.min(ts,sim.tDrain)); if(ts<sim.tDrain){anim=requestAnimationFrame(step);} else finish();});
+}
+function summarise(){
+  if(!runs.length){$("#dsum").textContent="No runs yet.";return;}
+  const ser=[]; runs.forEach((r,i)=>{const col=COLS[i%COLS.length]; ser.push({kind:"pts",pts:r.pts,color:col,r:3.5,label:"Run "+r.idx}); if(r.fit){const xs=r.pts.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs); ser.push({kind:"line",pts:[[x0,r.fit.m*x0+r.fit.b],[x1,r.fit.m*x1+r.fit.b]],color:col,w:1.5});}
+    if(showModel){ const G=r.sim.G; ser.push({kind:"dash",pts:[[0,Math.sqrt(0.4+G.ze)],[r.sim.tDrain,Math.sqrt(r.sim.h1+G.ze)]],color:col,w:1}); } });
+  LT.plot($("#dplot"),{xlabel:"t (s)",ylabel:"√(h + z_e)  (√m)",series:ser,legendLeft:false});
+  let html='<table class="dt"><thead><tr><th>Run</th><th>C exp</th><th>C model</th><th>R²</th></tr></thead><tbody>';
+  runs.forEach(r=>{html+="<tr><td>"+r.idx+" "+label(r.cfg)+"</td><td>"+LT.fmt(r.Cexp,3)+"</td><td>"+LT.fmt(r.sim.Cpred,3)+"</td><td>"+(r.fit?r.fit.r2.toFixed(4):"–")+"</td></tr>";});
+  $("#dsum").innerHTML=html+"</tbody></table><div class='note'>C = −slope · A<sub>T</sub> / (a √(g/2)). If the line curves, f is changing with Re (laminar → turbulent) during the run.</div>";
+}
+let showModel=false;
+$("#dpred").onclick=()=>{showModel=!showModel; $("#dpred").textContent=showModel?"Hide model prediction":"Show model prediction on plot"; summarise();};
+$("#drun").onclick=runDrain;
+$("#dclr").onclick=()=>{runs.length=0;dt.clear();summarise();drawTank(null,cfgNow(),0);};
+$("#dcsv").onclick=()=>dt.download("lab2-drainage.csv");
+[dd.set,sL.input,sZc.input,sZe.input].forEach(()=>{});
+["input"].forEach(ev=>{[sL.input,sZc.input,sZe.input].forEach(i=>i.addEventListener(ev,()=>{if(!anim)drawTank(null,cfgNow(),0);}));});
+$("#dmode").addEventListener("click",()=>{if(!anim)drawTank(null,cfgNow(),0);});
+
+/* ---- VENTURI tab ---- */
+const Dt=[26.0,23.2,18.4,16.0,20.6,24.4].map(x=>x/1000), xt=[0,25,50,75,110,150], names="ABCDEF".split("");
+const Ai=Dt.map(d=>Math.PI*d*d/4);
+function ventHeads(Q){ // Q in m³/s; heads in m (piezometric, above a datum)
+  const v=Ai.map(A=>Q/A), hA=0.35+250*Q, out=[], Kc=0.02, Kd=0.30;
+  for(let i=0;i<6;i++){
+    if(i<=3) out.push(hA-(1+Kc*(i>0?1:0))*(v[i]**2-v[0]**2)/(2*g));
+    else out.push(out[3]+(v[3]**2-v[i]**2)/(2*g)-Kd*(v[3]-v[i])**2/(2*g));
+  }
+  return {v,h:out,ideal:v.map((vi)=>hA-(vi**2-v[0]**2)/(2*g))};
+}
+const sQ=LT.slider("vQ","Flow rate (set by the bench valve)",0.10,0.55,0.01,0.30,v=>v.toFixed(2)+" L/s",()=>draw());
+const vt=LT.Table($("#vtab"),[{h:"Q true (L/s)",f:v=>v.toFixed(3)},{h:"h A (mm)",f:v=>v},{h:"h B",f:v=>v},{h:"h C",f:v=>v},{h:"h D",f:v=>v},{h:"h E",f:v=>v},{h:"h F",f:v=>v},{h:"Δh A–D (mm)",f:v=>v},{h:"Q ideal (L/s)",f:v=>v.toFixed(3)},{h:"C<sub>d</sub>",f:v=>v.toFixed(3)}]);
+function draw(sample){
+  const Q=sQ.get()/1000, hs=ventHeads(Q);
+  const idealPts=xt.map((x,i)=>[x,hs.ideal[i]*1000]);
+  const ser=[{kind:"dash",pts:idealPts,color:"#E87722",label:"ideal Bernoulli (no loss)"}];
+  if(sample) ser.push({kind:"pts",pts:xt.map((x,i)=>[x,sample[i]]),color:"#003865",r:5,label:"your readings"});
+  LT.plot($("#vcv"),{xlabel:"Axial position (mm), taps A to F",ylabel:"Piezometer head (mm water)",series:ser,legendLeft:false,h:300});
+}
+$("#vread").onclick=()=>{
+  const Q=sQ.get()/1000, hs=ventHeads(Q);
+  const rd=hs.h.map(h=>Math.round(h*1000+LT.noise(1.2)));         // ±1 mm
+  const t=20, Qm=LT.res(Q*(1+LT.noise(0.004)),1e-6);             // 20 s collection, ±0.4 %
+  const dh=(rd[0]-rd[3])/1000, At=Ai[3], A1=Ai[0];
+  const Qid=At*Math.sqrt(2*g*Math.max(dh,0)/(1-(At/A1)**2)), Cd=Qm/Qid;
+  vt.add([Qm*1000,...rd,rd[0]-rd[3],Qid*1000,Cd]); draw(rd);
+  $("#vout").innerHTML="Heads (mm): "+names.map((n,i)=>n+" "+rd[i]).join("   ")+"\nΔh (A–D) = <b>"+(rd[0]-rd[3])+" mm</b>  →  Q ideal = <b>"+(Qid*1000).toFixed(3)+" L/s</b>\nQ true (collected "+t+" s) = <b>"+(Qm*1000).toFixed(3)+" L/s</b>  →  C<sub>d</sub> = <b>"+Cd.toFixed(3)+"</b>\nVelocity at throat = "+(Qm/At).toFixed(2)+" m/s, at A = "+(Qm/A1).toFixed(2)+" m/s.\nPressure recovery: h<sub>F</sub> − h<sub>D</sub> = "+(rd[5]-rd[3])+" mm; head lost = h<sub>A</sub> − h<sub>F</sub> = "+(rd[0]-rd[5])+" mm.";
+  sumV();
+};
+function sumV(){
+  const rows=vt.rows; if(!rows.length) return;
+  const Cd=rows.map(r=>r[9]);
+  LT.plot($("#vplot"),{xlabel:"Q true (L/s)",ylabel:"Discharge coefficient C_d",series:[{kind:"pts",pts:rows.map(r=>[r[0],r[9]]),color:"#003865",r:5}],ymin:0.9,ymax:1.05,xmin:0.05,xmax:0.6,h:250});
+  $("#vsum").innerHTML="<b>"+rows.length+" reading(s).</b> Mean C<sub>d</sub> = <b>"+LT.mean(Cd).toFixed(3)+"</b>"+(rows.length>1?" ± "+LT.sd(Cd).toFixed(3):"")+". C<sub>d</sub> is slightly below 1 because of friction in the converging section. At low flow the Δh is only a few mm, so the ±1 mm reading error makes C<sub>d</sub> scatter more: choose the throat Δh to be large.";
+}
+$("#vclr").onclick=()=>{vt.clear();$("#vsum").textContent="Take readings at 3 or more flow rates.";draw();};
+$("#vcsv").onclick=()=>vt.download("lab2-venturi.csv");
+window.addEventListener("lt-tab",()=>{draw();pp();summarise();});
+draw();
+
+/* ---- QUIZ ---- */
+LT.quiz($("#quiz"),[
+ {q:"For a tank draining through a vertical tube, the plot of √(h + z_e) versus t is a straight line because…",o:["h is constant","C is constant and A_T dh/dt ∝ −√(h + z_e)","the flow is always laminar","z_e is zero"],a:1,why:"With constant C the mass balance integrates to a linear √(h+z_e) versus t."},
+ {q:"A longer outlet tube always drains the tank faster.",o:["True: more head z_e","False: the extra friction f L/d can outweigh the extra head","True: friction is negligible","False: z_e does not change with L"],a:1,why:"Adding L raises the driving head, but also the loss term; for narrow tubes friction wins."},
+ {q:"The experimental C is below 1. Which terms explain this?",o:["K_ent and f L/d in the denominator of C","the density of water","the tank diameter","the siphon crest height only"],a:0,why:"C = 1/√(1 + K_ent + f L/d) < 1 whenever there are losses."},
+ {q:"What limits the crest height of a siphon for water at 20 °C?",o:["tank diameter","the pressure at the crest falling to the vapour pressure (≈ 10 m of water)","the tube colour","the outlet height only"],a:1,why:"p_crest = p_atm − ρ g z_c − ρ(v²/2)(…); when it reaches p_vap the flow cavitates and the siphon breaks."},
+ {q:"In the Venturi, the static pressure at the throat is lower than at the inlet because…",o:["of friction","the velocity is higher (Bernoulli trade-off)","the fluid is compressible","the throat is hotter"],a:1,why:"Continuity makes v larger at the throat, so p + ρv²/2 = constant gives a lower p."},
+ {q:"The measured Venturi C_d is 0.99. This means…",o:["the real flow is 99 % of the frictionless-Bernoulli prediction","the throat is 1 % smaller","the manometer is faulty","the flow is turbulent"],a:0,why:"C_d = Q_true / Q_ideal; the small deficit comes from losses."}
+]);
+window.__twin={simulate,velocity,geom,ventHeads,pdrain};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 Digital Twin · Pipe Friction, Minor Losses and Pump Systems · ENGR 233</title>
+<link rel="stylesheet" href="labtwin.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Lab 4 digital twin: pipe friction, fittings and pump systems</h1>
+  <p>Measure head loss against flow rate in smooth and rough pipes, build the Moody-chart picture from your own data, find loss coefficients K for fittings, then size a pump for a piping system. Manometer range and resolution are real constraints: choose the right one. <a id="booklink" href="#">Back to the Lab 4 page</a></p>
+</div>
+<nav class="tabs" id="nav">
+  <button data-p="fric">1. Pipe friction</button><button data-p="fit">2. Fittings (K)</button><button data-p="sys">3. Piping system and pump</button><button data-p="chk">4. Check yourself</button>
+</nav></header>
+<main>
+
+<section class="panel" id="fric">
+  <h2>Friction factor from pressure-drop measurements</h2>
+  <p class="lede">Test length L = 1.00 m between taps. Set the flow with the valve, choose a manometer that can show the pressure drop, then take a reading (flow by 20 s timed collection). The twin computes Re and Darcy f = 2 Δp D / (ρ L v²) for you.</p>
+  <div class="grid">
+    <div class="ctrls">
+      <div class="btns"><b>Pipe:</b> <select id="fpipe"><option value="s17">Smooth, D = 17.2 mm</option><option value="s10">Smooth, D = 10.0 mm</option><option value="r10">Roughened, D = 10.0 mm (ε unknown)</option></select></div>
+      <div id="fQ"></div>
+      <div class="btns"><b>Manometer:</b> <select id="fman"><option value="air">Air–water (inverted), vertical</option><option value="hg">Mercury–water U-tube</option><option value="inc">Inclined water tube (10°)</option></select></div>
+      <div class="btns"><button class="btn or" id="fread">Take reading</button><button class="btn alt" id="fclr">Clear</button><button class="btn alt" id="fcsv">Download CSV</button></div>
+      <div class="read" id="fout">Set the valve and take a reading.</div>
+    </div>
+    <div><canvas id="fplot"></canvas>
+      <div class="ctrls" style="margin-top:8px"><div id="fe"></div><div class="btns"><button class="btn alt" id="ffit">Fit ε/D to my turbulent data</button><button class="btn alt" id="freveal">Reveal true ε/D</button></div><div class="note" id="fnote"></div></div></div>
+  </div>
+  <div id="ftab"></div>
+</section>
+
+<section class="panel" id="fit">
+  <h2>Loss coefficients of fittings and valves</h2>
+  <p class="lede">Pick a fitting in the 17.2 mm line (expansion and contraction connect 10 mm and 17.2 mm pipe). Taps are 0.15 m either side. The twin corrects for pipe friction and, for area changes, the change in velocity head, then reports K = h<sub>loss</sub> / (v²/2g).</p>
+  <div class="grid">
+    <div class="ctrls">
+      <div class="btns"><b>Fitting:</b> <select id="kfit"></select></div>
+      <div class="btns" id="kopenwrap"><b>Opening:</b> <select id="kopen"><option value="1">fully open</option><option value="0.75">3/4 open</option><option value="0.5">1/2 open</option><option value="0.25">1/4 open</option></select></div>
+      <div id="kQ"></div>
+      <div class="btns"><button class="btn or" id="kread">Measure</button><button class="btn alt" id="kclr">Clear</button><button class="btn alt" id="kcsv">Download CSV</button><button class="btn alt" id="kreveal">Show typical K</button></div>
+      <div class="read" id="kout">Choose a fitting and a flow, then measure.</div>
+    </div>
+    <div><canvas id="kplot"></canvas></div>
+  </div>
+  <div id="ktab"></div>
+</section>
+
+<section class="panel" id="sys">
+  <h2>Piping system and pump</h2>
+  <p class="lede">Water is pumped from an open tank to a second open tank Δz higher through D = 17.2 mm smooth pipe with an entrance (K = 0.5), elbows, a gate valve, a globe valve and an exit (K = 1.0). Where do the system curve H<sub>sys</sub> = Δz + (fL/D + ΣK) v²/2g and the pump curve H<sub>pump</sub> = 14 − 4.9×10⁷ Q² (H in m, Q in m³/s) intersect?</p>
+  <div class="grid">
+    <div><canvas id="splot"></canvas></div>
+    <div class="ctrls">
+      <div id="sdz"></div><div id="sL"></div><div id="sel"></div>
+      <div class="btns"><b>Gate valve:</b> <select id="sgate"><option value="1">open</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select>
+      <b>Globe valve:</b> <select id="sglobe"><option value="1">open</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select></div>
+      <div class="read" id="sout"></div>
+      <div class="btns"><label>Your predicted flow (L/s) <input type="number" id="sans" step="0.01" style="width:90px"></label><button class="btn or" id="schk">Check</button></div><div class="fb" id="sfb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="chk"><h2>Check yourself</h2><div id="quiz"></div></section>
+</main>
+<footer>Illustrative twin. Pipe roughness, K values and the pump curve are typical numbers for teaching, not data for a specific rig.</footer>
+
+<script src="config.js"></script>
+<script src="labtwin.js"></script>
+<script>
+(function(){
+const $=LT.$, g=LT.g;
+LT.tabs($("#nav")); LT.bookLink("laboratory/lab-04-pipe-friction");
+const T=20, rho=LT.rhoW(T), mu=LT.muW(T), nu=mu/rho, rhoHg=13546, Lt=1.0;
+const PIPES={s17:{D:0.0172,eD:1.5e-6/0.0172,n:"smooth 17.2 mm"},s10:{D:0.010,eD:1.5e-6/0.010,n:"smooth 10 mm"},r10:{D:0.010,eD:0.15e-3/0.010,n:"roughened 10 mm"}};
+const area=D=>Math.PI*D*D/4;
+const Q2v=(Q,D)=>Q/area(D);            // Q m³/s
+
+/* ---- manometers ---- */
+function readMano(dp,type){
+  const lim=0.5; let dh,txt,vert;
+  if(type==="air"){dh=dp/(rho*g);}                    // vertical water column
+  else if(type==="hg"){dh=dp/((rhoHg-rho)*g);}
+  else {dh=dp/(rho*g)/Math.sin(10*Math.PI/180);}      // reading along the inclined tube
+  if(dh>lim) return {ok:false,msg:"Off scale: Δp = "+dp.toFixed(0)+" Pa needs "+(dh*1000).toFixed(0)+" mm on this manometer (limit 500 mm). Use a denser gauge liquid."};
+  const r=Math.max(0,LT.res(dh*1000+LT.noise(0.8)+LT.noise(0.012*dh*1000),1));   // fluctuation + resolution
+  const gl=type==="air"?rho:type==="hg"?(rhoHg-rho):rho, dpm=type==="inc"?gl*g*(r/1000)*Math.sin(10*Math.PI/180):gl*g*r/1000;
+  const small=r<20;
+  return {ok:true,reading:r,dpm,msg:(type==="inc"?"Reading along tube":"Δh")+" = "+r.toFixed(0)+" mm"+(small?"  (small reading: ±1 mm is a big fraction)":"")};
+}
+
+/* ---- FRICTION ---- */
+const fQ=LT.slider("fQ","Flow rate (bench valve)",-0.7,1.4,0.02,0.4,x=>Math.pow(10,x).toFixed(2)+" L/min",null);
+const ft=LT.Table($("#ftab"),[{h:"Pipe",f:v=>v},{h:"Q (L/min)",f:v=>v.toFixed(2)},{h:"v (m/s)",f:v=>v.toFixed(3)},{h:"Re",f:v=>v.toFixed(0)},{h:"Reading (mm)",f:v=>v},{h:"Δp (Pa)",f:v=>v.toFixed(1)},{h:"h<sub>L</sub> (m)",f:v=>v.toFixed(4)},{h:"f exp",f:v=>v.toFixed(4)}]);
+function frictionPoint(){
+  const key=$("#fpipe").value, P=PIPES[key], Qtrue=Math.pow(10,fQ.get())/60000;      // m³/s
+  const v=Q2v(Qtrue,P.D), Re=v*P.D/nu;
+  let f=LT.fDarcy(Re,P.eD); const sd=Re>2300&&Re<4000?0.07:Re<2300?0.01:0.012; f*=1+LT.noise(sd);
+  const dp=f*(Lt/P.D)*rho*v*v/2;
+  return {P,Qtrue,v,Re,f,dp,key};
+}
+$("#fread").onclick=()=>{
+  const s=frictionPoint(), man=$("#fman").value, m=readMano(s.dp,man);
+  if(!m.ok) return $("#fout").innerHTML="<b>"+m.msg+"</b>";
+  // timed collection (20 s): scale noise with volume
+  const tt=20+LT.noise(0.15), tRead=LT.res(20+LT.noise(0.1),0.1), V=LT.res(s.Qtrue*tt*1e3+LT.noise(0.01),0.01);   // litres, balance 10 g
+  const Qm=V/tRead*60/60;   // L/s
+  const Qmeas=V/tRead;      // L/s
+  const v=Qmeas/1000/area(s.P.D), Re=v*s.P.D/nu, dp=m.dpm, hL=dp/(rho*g), f=2*dp*s.P.D/(rho*Lt*v*v);
+  ft.add([s.P.n,Qmeas*60,v,Re,m.reading,dp,hL,f]); plotF();
+  $("#fout").innerHTML=m.msg+"\nCollected <b>"+V.toFixed(2)+" L</b> in <b>"+tRead.toFixed(1)+" s</b> → Q = "+(Qmeas*60).toFixed(2)+" L/min, v = "+v.toFixed(3)+" m/s\nΔp = "+dp.toFixed(1)+" Pa, h<sub>L</sub> = "+hL.toFixed(4)+" m\nRe = <b>"+Re.toFixed(0)+"</b>,  f<sub>exp</sub> = 2ΔpD/(ρLv²) = <b>"+f.toFixed(4)+"</b>"+(Re>2300&&Re<4000?"\nTransitional flow: readings fluctuate and f is unreliable here.":"");
+};
+const fe=LT.slider("fe","ε/D for the Colebrook curve",-6,-1.3,0.05,-4,x=>"ε/D = "+Math.pow(10,x).toExponential(1),()=>plotF());
+let eDfit=null;
+function plotF(){
+  const rows=ft.rows, res=[]; const ser=[];
+  const lam=[],bla=[],col=[],col2=[]; for(let x=2.5;x<=5;x+=0.05){const Re=Math.pow(10,x); if(Re<=2300) lam.push([Re,64/Re]); if(Re>=3000) bla.push([Re,LT.blasius(Re)]); if(Re>=3000) col.push([Re,LT.colebrook(Re,Math.pow(10,fe.get()))]);}
+  ser.push({kind:"line",pts:[[300,64/300],[2300,64/2300]],color:"#2f6db5",label:"64/Re (laminar)"},{kind:"dash",pts:bla,color:"#8a3fc4",label:"Blasius (smooth)"},{kind:"line",pts:col,color:"#E87722",label:"Colebrook"});
+  if(rows.length) ser.push({kind:"pts",pts:rows.map(r=>[r[3],r[7]]),color:"#003865",r:5,label:"your data"});
+  LT.plot($("#fplot"),{xlabel:"Reynolds number",ylabel:"Darcy friction factor f",xlog:true,ylog:true,xmin:300,xmax:1e5,ymin:0.005,ymax:0.3,series:ser,h:330,legendLeft:false});
+}
+$("#ffit").onclick=()=>{
+  const pts=ft.rows.filter(r=>r[3]>4500).map(r=>[r[3],r[7]]);
+  if(pts.length<2) return $("#fnote").textContent="Take at least 2 turbulent points (Re > 4500) first.";
+  let best=null; for(let x=-6;x<=-1.3;x+=0.02){const eD=Math.pow(10,x); const s=pts.reduce((a,p)=>a+Math.pow(Math.log(p[1])-Math.log(LT.colebrook(p[0],eD)),2),0); if(!best||s<best.s) best={s,x};}
+  fe.set(best.x); eDfit=Math.pow(10,best.x); plotF(); $("#fnote").innerHTML="Best-fit ε/D ≈ <b>"+eDfit.toExponential(1)+"</b>. For a rough pipe the points flatten at high Re (f stops falling): that plateau is the fully rough limit.";
+};
+$("#freveal").onclick=()=>{const P=PIPES[$("#fpipe").value];$("#fnote").innerHTML="True ε/D for the <b>"+P.n+"</b> pipe = <b>"+P.eD.toExponential(2)+"</b> (ε = "+(P.eD*P.D*1000).toFixed(4)+" mm)."+(eDfit?" Your fit: "+eDfit.toExponential(1)+".":"");};
+$("#fclr").onclick=()=>{ft.clear();plotF();$("#fnote").textContent="";};
+$("#fcsv").onclick=()=>ft.download("lab4-friction.csv");
+$("#fpipe").onchange=()=>{ $("#fnote").textContent=""; };
+plotF();
+
+/* ---- FITTINGS ---- */
+const D17=0.0172, D10=0.010;
+const Kopen={gate:{1:0.2,0.75:1.0,0.5:5.5,0.25:25},globe:{1:10,0.75:12,0.5:20,0.25:60}};
+const FIT={elbow:{n:"90° standard elbow",K:()=>0.9,D1:D17,D2:D17,typ:"0.9"},lr:{n:"90° long-radius bend",K:()=>0.4,D1:D17,D2:D17,typ:"0.3–0.4"},
+  exp:{n:"Sudden expansion 10→17.2 mm",K:()=>Math.pow(1-area(D10)/area(D17),2),D1:D10,D2:D17,typ:"(1 − A₁/A₂)² on v₁ = 0.44"},
+  con:{n:"Sudden contraction 17.2→10 mm",K:()=>0.5*Math.pow(1-area(D10)/area(D17),0.75),D1:D17,D2:D10,typ:"≈ 0.5(1 − A₂/A₁)^0.75 on v₂ = 0.37"},
+  gate:{n:"Gate valve",K:o=>Kopen.gate[o],D1:D17,D2:D17,typ:"0.2 open … 25 at 1/4 open"},globe:{n:"Globe valve",K:o=>Kopen.globe[o],D1:D17,D2:D17,typ:"10 open … 60 at 1/4 open"}};
+const ksel=$("#kfit"); Object.keys(FIT).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=FIT[k].n;ksel.appendChild(o);});
+const kQ=LT.slider("kQ","Flow rate",0.3,1.3,0.02,0.9,x=>Math.pow(10,x).toFixed(1)+" L/min",null);
+const kt=LT.Table($("#ktab"),[{h:"Fitting",f:v=>v},{h:"Opening",f:v=>v},{h:"Q (L/min)",f:v=>v.toFixed(2)},{h:"Reading (mm)",f:v=>v},{h:"Δp (Pa)",f:v=>v.toFixed(1)},{h:"v ref (m/s)",f:v=>v.toFixed(3)},{h:"K exp",f:v=>v.toFixed(3)}]);
+const showOpen=()=>{$("#kopenwrap").style.display=(ksel.value==="gate"||ksel.value==="globe")?"":"none";}; ksel.onchange=showOpen; showOpen();
+let showTyp=false;
+function fittingPoint(){
+  const key=ksel.value, F=FIT[key], o=$("#kopen").value, K=F.K(o), Q=Math.pow(10,kQ.get())/60000, v1=Q/area(F.D1), v2=Q/area(F.D2);
+  const Lseg=0.30, fr=(D,v)=>LT.fDarcy(v*D/nu,1e-4)*(Lseg/D)*rho*v*v/2;
+  const kv=key==="con"?v2:v1;
+  let dp=K*rho*kv*kv/2+rho*(v2*v2-v1*v1)/2+0.5*(fr(F.D1,v1)+fr(F.D2,v2));
+  dp*=1+LT.noise(0.02);
+  return {key,F,o,K,Q,v1,v2,kv,dp};
+}
+$("#kread").onclick=()=>{
+  const s=fittingPoint(), man=s.dp>0?(s.dp>2500?"hg":"air"):"air";
+  let dpa=Math.abs(s.dp), m=readMano(dpa,man); if(!m.ok){m=readMano(dpa,"hg");} if(!m.ok) return $("#kout").innerHTML="<b>"+m.msg+"</b>";
+  const dpm=(s.dp<0?-1:1)*m.dpm;
+  const frs=0.5*(LT.fDarcy(s.v1*s.F.D1/nu,1e-4)*(0.30/s.F.D1)*rho*s.v1*s.v1/2+LT.fDarcy(s.v2*s.F.D2/nu,1e-4)*(0.30/s.F.D2)*rho*s.v2*s.v2/2)*2/2;
+  const Kexp=(dpm-rho*(s.v2*s.v2-s.v1*s.v1)/2-0.5*(LT.fDarcy(s.v1*s.F.D1/nu,1e-4)*(0.30/s.F.D1)*rho*s.v1*s.v1/2+LT.fDarcy(s.v2*s.F.D2/nu,1e-4)*(0.30/s.F.D2)*rho*s.v2*s.v2/2))/(rho*s.kv*s.kv/2);
+  const open=(s.key==="gate"||s.key==="globe")?$("#kopen").selectedOptions[0].textContent:"–";
+  kt.add([s.F.n,open,s.Q*60000,m.reading,dpm,s.kv,Kexp]); plotK();
+  $("#kout").innerHTML=m.msg+"  (tapped "+(man==="hg"?"mercury–water":"air–water")+")\nΔp between taps = <b>"+dpm.toFixed(1)+" Pa</b>  (negative = pressure recovery)\nReference velocity v = "+s.kv.toFixed(3)+" m/s ("+(s.key==="con"?"downstream":"upstream")+")\nK = [Δp − ρ(v₂² − v₁²)/2 − friction] / (ρv²/2) = <b>"+Kexp.toFixed(3)+"</b>"+(showTyp?"\nTypical: "+s.F.typ+" (true here: "+s.K.toFixed(2)+")":"");
+};
+function plotK(){
+  const rows=kt.rows; if(!rows.length){LT.plot($("#kplot"),{xlabel:"Measurement #",ylabel:"K",series:[],h:260});return;}
+  const names=[...new Set(rows.map(r=>r[0]+" "+r[1]))];
+  LT.plot($("#kplot"),{xlabel:"Measurement number",ylabel:"K (experiment)",series:[{kind:"pts",pts:rows.map((r,i)=>[i+1,r[6]]),color:"#003865",r:5}],ymin:0,h:300});
+}
+$("#kclr").onclick=()=>{kt.clear();plotK();}; $("#kcsv").onclick=()=>kt.download("lab4-fittings.csv");
+$("#kreveal").onclick=()=>{showTyp=!showTyp;$("#kreveal").textContent=showTyp?"Hide typical K":"Show typical K";};
+plotK();
+
+/* ---- SYSTEM ---- */
+const sdz=LT.slider("sdz","Static lift Δz",0,6,0.1,2.5,v=>v.toFixed(1)+" m",()=>drawSys());
+const sL=LT.slider("sL","Pipe length L",5,40,1,18,v=>v+" m",()=>drawSys());
+const sel=LT.slider("sel","Number of 90° elbows",0,10,1,4,v=>String(v),()=>drawSys());
+["#sgate","#sglobe"].forEach(i=>$(i).onchange=drawSys);
+const Dsys=0.0172;
+function sysK(){return 0.5+1.0+sel.get()*0.9+Kopen.gate[$("#sgate").value]+Kopen.globe[$("#sglobe").value];}
+function Hsys(Q){const v=Q/area(Dsys), Re=Math.max(1,v*Dsys/nu), f=LT.fDarcy(Re,8.7e-5); return sdz.get()+(f*sL.get()/Dsys+sysK())*v*v/(2*g);}
+const Hpump=Q=>14-4.9e7*Q*Q;
+function solveQ(){let lo=1e-6,hi=1.5e-3; if(Hpump(lo)<Hsys(lo)) return null; for(let i=0;i<80;i++){const m=(lo+hi)/2; if(Hpump(m)>Hsys(m)) lo=m; else hi=m;} return (lo+hi)/2;}
+function drawSys(){
+  const pump=[],sys=[]; for(let q=0;q<=0.00075;q+=0.00001){pump.push([q*1000,Hpump(q)]);sys.push([q*1000,Hsys(q+1e-9)]);}
+  const Q=solveQ(), ser=[{kind:"line",pts:pump.filter(p=>p[1]>=0),color:"#003865",label:"pump curve"},{kind:"line",pts:sys,color:"#E87722",label:"system curve"}];
+  if(Q) ser.push({kind:"pts",pts:[[Q*1000,Hpump(Q)]],color:"#1f7a45",r:7,label:"operating point"});
+  LT.plot($("#splot"),{xlabel:"Flow rate Q (L/s)",ylabel:"Head (m)",series:ser,xmin:0,xmax:0.75,ymin:0,ymax:15,h:320,legendLeft:true});
+  if(!Q){$("#sout").innerHTML="<b>The pump cannot lift water this high</b> against this system: the curves do not intersect (pump shut-off head 14 m).";window.__sysQ=null;return;}
+  const v=Q/area(Dsys), Re=v*Dsys/nu, f=LT.fDarcy(Re,8.7e-5), hv=v*v/(2*g), L=sL.get();
+  const parts=[["Static lift",sdz.get()],["Pipe friction",f*L/Dsys*hv],["Entrance + exit",1.5*hv],["Elbows",sel.get()*0.9*hv],["Valves",(Kopen.gate[$("#sgate").value]+Kopen.globe[$("#sglobe").value])*hv]];
+  const tot=parts.reduce((a,p)=>a+p[1],0);
+  $("#sout").innerHTML="Operating point: Q = <b>"+(Q*1000).toFixed(3)+" L/s</b>, v = "+v.toFixed(2)+" m/s, Re = "+Re.toFixed(0)+", f = "+f.toFixed(4)+"\nPump head = <b>"+tot.toFixed(2)+" m</b>\n"+parts.map(p=>p[0].padEnd(16)+p[1].toFixed(2)+" m  ("+(p[1]/tot*100).toFixed(0)+" %)").join("\n");
+  window.__sysQ=Q;
+}
+$("#schk").onclick=()=>{const Q=solveQ(); if(!Q) return; const a=+$("#sans").value/1000, ok=Math.abs(a-Q)/Q<0.08; $("#sfb").className="fb "+(ok?"ok":"bad"); $("#sfb").textContent=ok?"Within 8 %: the twin gives "+(Q*1000).toFixed(3)+" L/s.":"The twin finds "+(Q*1000).toFixed(3)+" L/s. Iterate: guess Q → v → Re → f → system head, then intersect with the pump curve.";};
+window.addEventListener("lt-tab",()=>{plotF();plotK();drawSys();}); drawSys();
+
+LT.quiz($("#quiz"),[
+ {q:"In the laminar regime the Darcy friction factor is…",o:["64/Re","0.316 Re^−0.25","independent of Re","only dependent on ε/D"],a:0,why:"Hagen–Poiseuille gives f = 64/Re for laminar pipe flow."},
+ {q:"At very high Re in a rough pipe, f becomes…",o:["a function of Re only","constant, set by ε/D (fully rough)","zero","equal to 64/Re"],a:1,why:"The viscous sublayer is thinner than the roughness; f depends only on ε/D."},
+ {q:"You read Δh = 8 mm on a water manometer. What should you do?",o:["accept it","use an inclined manometer to improve resolution","use a lighter flow","ignore the fluctuation"],a:1,why:"A ±1 mm error on 8 mm is 12 %. Tilting spreads the reading, or use a differential pressure transducer."},
+ {q:"For a sudden expansion the static pressure…",o:["always drops","can rise even though energy is lost (K > 0)","is unchanged","drops by exactly K ρv²/2"],a:1,why:"Slower flow recovers pressure ρ(v₁² − v₂²)/2, which can exceed the loss K ρv₁²/2."},
+ {q:"Closing a globe valve partly (more K) will move the operating point to…",o:["higher flow, lower head","lower flow, higher head","the same point","the origin"],a:1,why:"A steeper system curve crosses the falling pump curve at lower Q and higher head."},
+ {q:"The ratio of the loss in 4 elbows (K = 0.9 each) to the velocity head is…",o:["0.9","3.6","1.0","0.2"],a:1,why:"Losses add: ΣK = 4 × 0.9 = 3.6 velocity heads."}
+]);
+window.__twin={frictionPoint,readMano,fittingPoint,solveQ,Hsys,Hpump,sysK,PIPES};
+})();
+</script>
+</body>
+</html>

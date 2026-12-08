@@ -14,6 +14,14 @@ The ENGR 233 laboratory has **five structured experiments**. Each lab has a manu
 | **4** | [Pressure Drop in Pipes and Minor Losses](lab-04-pipe-friction.md)<br><small>Measure pressure drop at different flow rates, calculate Re and experimental friction factors; determine minor-loss coefficients</small> | Piping system / minor-loss exercise | [Manual](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-04-manual.pdf) · [Workbook](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-04-workbook.pdf) · [Excel](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-04-data-template.xlsx) |
 | **5** | [Impact of a Jet and Fluid Forces](lab-05-impact-of-jet.md)<br><small>Measure the force of an impinging jet on different targets and compare with momentum-balance predictions</small> | Momentum demonstrations | [Manual](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-05-manual.pdf) · [Workbook](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-05-workbook.pdf) · [Excel](https://raw.githubusercontent.com/judebebo32/Fluid-Mechanics-Spring-2027/main/.gitbook/assets/lab-05-data-template.xlsx) |
 
+## 🧪 Digital twins
+
+Practise each experiment in your browser before the lab: predict, measure with realistic noise, fit and check your result.
+
+{% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/labtwins.html" %}
+Open the lab digital twins
+{% endembed %}
+
 ## How each lab works
 
 | Step | What to do |
