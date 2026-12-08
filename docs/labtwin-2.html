@@ -37,7 +37,7 @@
   <h2>Drain through an outlet tube or a siphon</h2>
   <p class="lede">Choose a configuration and start the run. The level passes each 25 mm mark and the stopwatch time is recorded (±0.25 s). Do several configurations; the plot of √(h + z<sub>e</sub>) against t should be a straight line whose slope gives C.</p>
   <div class="grid">
-    <div><canvas id="dcv"></canvas></div>
+    <div><div class="btns"><button class="btn alt" id="v3t">Switch to 2D view</button></div><div id="v3box"></div><canvas id="dcv" style="display:none"></canvas></div>
     <div class="ctrls">
       <div class="btns"><b>Mode:</b> <div id="dmode"></div></div>
       <div class="btns"><b>Tube d:</b> <div id="dd"></div></div>
@@ -150,7 +150,14 @@ function cfgNow(){return {mode:dmode.get(),d:+dd.get()/1000,L:sL.get(),zc:sZc.ge
 function label(c){return c.mode==="tube"?"Tube d="+(c.d*1000)+" mm, L="+c.L.toFixed(2)+" m":"Siphon d="+(c.d*1000)+" mm, z_c="+c.zc.toFixed(2)+", z_e="+c.ze.toFixed(2);}
 const instant=new URLSearchParams(location.search).has("instant");
 let anim=null;
+
+let V3=null,v3on=true;const v3box=$("#v3box"),v3lab=document.createElement("div");v3lab.className="note";v3box.after(v3lab);
+function init3(){if(V3||!window.LT3)return;try{V3=LT3.tank(v3box);}catch(e){v3on=false;}}
+function show3(){const on=v3on&&V3;$("#dcv").style.display=on?"none":"";v3box.style.display=on?"":"none";v3lab.style.display=on?"":"none";$("#v3t").textContent=v3on?"Switch to 2D view":"Switch to 3D view";}
+$("#v3t").onclick=()=>{v3on=!v3on;if(v3on)init3();show3();window.dispatchEvent(new Event("lt-tab"));};
+window.addEventListener("lt3-ready",()=>{init3();show3();});window.addEventListener("lt-tab",()=>{if(V3)V3.S.resize();});init3();show3();
 function drawTank(sim,cfg,tsim){
+  if(v3on&&V3){const h3=sim?levelAt(sim,tsim):0.40;V3.update(h3,cfg);v3lab.textContent="h = "+(h3*1000).toFixed(0)+" mm"+(sim?"   t = "+tsim.toFixed(0)+" s":"");return;}
   const {c,W,H}=LT.fit($("#dcv"),0.8); c.clearRect(0,0,W,H);
   const h=sim?levelAt(sim,tsim):0.40, sc=(H-80)/0.6, x0=W*0.18, tw=W*0.22, yb=H-40;
   c.fillStyle="#8fc4ea"; c.fillRect(x0,yb-h*sc,tw,h*sc); c.strokeStyle="#3d4753"; c.lineWidth=3; c.beginPath(); c.moveTo(x0,yb-0.6*sc); c.lineTo(x0,yb); c.lineTo(x0+tw,yb); c.lineTo(x0+tw,yb-0.6*sc); c.stroke();
@@ -252,5 +259,8 @@ LT.quiz($("#quiz"),[
 window.__twin={simulate,velocity,geom,ventHeads,pdrain};
 })();
 </script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="labtwin3d.js"></script>
 </body>
 </html>

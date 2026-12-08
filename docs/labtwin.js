@@ -127,7 +127,7 @@
     return t;
   }
   LT.plot = function (cv, o) {
-    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 600, H = o.h || Math.round(W * 0.62);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth || 600, H = o.h || Math.round(W * 0.62);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
     const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
     const L = 58, R = 14, T = 14, B = 44, pw = W - L - R, ph = H - T - B;
@@ -194,7 +194,7 @@
 
   /* canvas fit helper for animated canvases */
   LT.fit = function (cv, hRatio) {
-    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 600, H = Math.round(W * hRatio);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth || 600, H = Math.round(W * hRatio);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
     const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { c, W, H };

@@ -33,7 +33,7 @@
   <p class="lede">Set the valve, wait for steady flow, and classify the dye filament: straight thread (laminar), wavering with bursts of mixing (transitional), or rapidly dispersed (turbulent). Then collect water for 10 s to find Q and Re. The <b>inlet condition</b> matters: a calm inlet delays transition, a disturbed one brings it forward.</p>
   <div class="grid">
     <div>
-      <canvas id="rcv"></canvas>
+      <div class="btns"><button class="btn alt" id="v3t">Switch to 2D view</button></div><div id="v3box"></div><canvas id="rcv" style="display:none"></canvas>
       <div class="note">Bulk flow is left to right. The valve and dye needle are at the inlet (left). Pipe length is not to scale.</div>
     </div>
     <div class="ctrls">
@@ -99,7 +99,7 @@ function physStep(dt){
   // spawn puffs in the transitional range
   if(s.g>0&&s.g<1&&rng.u()<dt*(0.8+5*s.g)) puffs.push({x:0.02,l:0.10+0.12*s.g});
   puffs.forEach(p=>p.x+=Un*0.95*dt); puffs=puffs.filter(p=>p.x<1.2);
-  for(let i=0;i<4;i++) P.push({x:0,r:(rng.u()-0.5)*0.05});
+  for(let i=0;i<3;i++) P.push({x:0,r:(rng.u()-0.5)*0.05});
   const inT=(x)=>s.g>=0.999?x>0.12:puffs.some(p=>Math.abs(x-p.x)<p.l/2)||(s.g>0&&s.g<1&&x>0.9&&rng.u()<0.0);
   for(const q of P){
     const t=inT(q.x), ar=Math.abs(q.r);
@@ -110,10 +110,12 @@ function physStep(dt){
     q.r=Math.max(-0.98,Math.min(0.98,q.r));
   }
   P=P.filter(q=>q.x<1);
-  if(P.length>5000) P=P.slice(P.length-5000);
+  if(P.length>2200) P=P.slice(P.length-2200);
 }
+let _sz=null;function sizeOnce(){const W=cv.clientWidth||600;if(!_sz||_sz.W!==W){_sz=LT.fit(cv,0.30);}return _sz;}
 function render(){
-  const f=LT.fit(cv,0.30); const c=f.c; Wc=f.W; Hc=f.H; c.clearRect(0,0,Wc,Hc);
+  if(v3on&&V3){const s0=state();V3.update(P);v3lab.textContent="Re = "+s0.Re.toFixed(0)+"   (Q = "+s0.Q.toFixed(1)+" mL/s, "+s0.T+" °C)";return;}
+  const f=sizeOnce(); const c=f.c; Wc=f.W; Hc=f.H; c.clearRect(0,0,Wc,Hc);
   const px0=40,px1=Wc-14,py=Hc/2,R=Hc*0.32;
   // pipe
   c.fillStyle="#e4f1fb"; c.fillRect(px0,py-R,px1-px0,2*R);
@@ -123,14 +125,20 @@ function render(){
   c.strokeStyle="#c0392b"; c.lineWidth=2; c.beginPath(); c.moveTo(0,py); c.lineTo(px0+4,py); c.stroke();
   // dye
   c.fillStyle="rgba(200,30,40,0.38)";
-  for(const q of P){c.beginPath();c.arc(px0+q.x*(px1-px0),py+q.r*R,1.8,0,6.283);c.fill();}
+  c.beginPath();for(const q of P){const X=px0+q.x*(px1-px0),Y=py+q.r*R;c.moveTo(X+1.8,Y);c.arc(X,Y,1.8,0,6.283);}c.fill();
   const s=state();
   c.fillStyle="#1b2430"; c.font="13px system-ui"; c.textAlign="left"; c.fillText("Re = "+s.Re.toFixed(0)+"   (Q = "+s.Q.toFixed(1)+" mL/s, "+s.T+" °C)",px0,16);
 }
+
+let V3=null,v3on=true;const v3box=$("#v3box"),v3lab=document.createElement("div");v3lab.className="note";v3box.after(v3lab);
+function init3(){if(V3||!window.LT3)return;try{V3=LT3.pipe(v3box);}catch(e){v3on=false;}}
+function show3(){const on=v3on&&V3;$("#rcv").style.display=on?"none":"";v3box.style.display=on?"":"none";v3lab.style.display=on?"":"none";$("#v3t").textContent=v3on?"Switch to 2D view":"Switch to 3D view";}
+$("#v3t").onclick=()=>{v3on=!v3on;if(v3on)init3();show3();window.dispatchEvent(new Event("lt-tab"));};
+window.addEventListener("lt3-ready",()=>{init3();show3();});window.addEventListener("lt-tab",()=>{if(V3)V3.S.resize();});init3();show3();
 let running=true;
 function loop(now){
   const dt=Math.min(0.05,(now-last)/1000); last=now;
-  physStep(dt); render(); if(running) requestAnimationFrame(loop);
+  if(!document.hidden&&(cv.offsetParent!==null||v3box.offsetParent!==null)){physStep(dt); render();} if(running) requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 function warm(n){for(let i=0;i<n;i++) physStep(1/60);}
@@ -190,5 +198,8 @@ LT.quiz($("#quiz"),[
 window.__twin={ReOf,gam,cls,physStep,reset(){P=[];puffs=[];},spread(xmin){let s=0,n=0;P.forEach(q=>{if(q.x>(xmin||0.7)){s+=Math.abs(q.r);n++;}});return n?s/n:0;},setQ(q){sQ.set(q);P=[];puffs=[];},setT(t){sT.set(t);},setMode(m){smode.set(m);P=[];puffs=[];},state,stop(){running=false;},count(){return P.length;}};
 })();
 </script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="labtwin3d.js"></script>
 </body>
 </html>

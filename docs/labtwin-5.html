@@ -32,7 +32,7 @@
   <div class="grid">
     <div class="ctrls">
       <div id="etgt"></div><div id="eQ"></div><div id="em"></div>
-      <canvas id="rig"></canvas>
+      <div class="btns"><button class="btn alt" id="v3t">Switch to 2D view</button></div><div id="v3box"></div><canvas id="rig" style="display:none"></canvas>
       <div class="btns"><button class="btn or" id="erec">Record balanced point</button><button class="btn alt" id="eclr">Clear</button><button class="btn alt" id="ecsv">Download CSV</button></div>
       <div class="read" id="eout">Set the flow, add weights until balanced, then record.</div>
     </div>
@@ -86,8 +86,16 @@ const etgt=LT.seg($("#etgt"),tgtOpts,"flat",()=>draw());
 const eQ=LT.slider("eQ","Flow valve",0.12,0.5,0.01,0.3,v=>v.toFixed(2)+" L/s (true, hidden from the bench)",()=>draw());
 const em=LT.slider("em","Weights on pan",0,500,5,0,v=>v+" g",()=>draw());
 const et=LT.Table($("#etab"),[{h:"Deflector",f:v=>v},{h:"Q (L/s)",f:v=>v.toFixed(3)},{h:"ṁ (kg/s)",f:v=>v.toFixed(4)},{h:"v₁ (m/s)",f:v=>v.toFixed(3)},{h:"Mass (g)",f:v=>v},{h:"F (N)",f:v=>v.toFixed(3)},{h:"ṁv₁ (N)",f:v=>v.toFixed(3)}]);
+
+let V3=null,v3on=true;const v3box=$("#v3box"),v3lab=document.createElement("div");v3lab.className="note";v3box.after(v3lab);
+function init3(){if(V3||!window.LT3)return;try{V3=LT3.jet(v3box);}catch(e){v3on=false;}}
+function show3(){const on=v3on&&V3;$("#rig").style.display=on?"none":"";v3box.style.display=on?"":"none";v3lab.style.display=on?"":"none";$("#v3t").textContent=v3on?"Switch to 2D view":"Switch to 3D view";}
+$("#v3t").onclick=()=>{v3on=!v3on;if(v3on)init3();show3();window.dispatchEvent(new Event("lt-tab"));};
+window.addEventListener("lt3-ready",()=>{init3();show3();});window.addEventListener("lt-tab",()=>{if(V3)V3.S.resize();});init3();show3();
 function draw(){
-  const {c,W,H}=LT.fit($("#rig"),0.55),k=etgt.get(),Q=eQ.get()/1000,F=Fth(Q,k,TG[k].eta),imb=F-em.get()/1000*g;
+  const k=etgt.get(),Q=eQ.get()/1000,F=Fth(Q,k,TG[k].eta),imb=F-em.get()/1000*g;
+  if(v3on&&V3){V3.update(Q,k,imb);v3lab.textContent=Math.abs(imb)<0.03?"balanced":(imb>0?"jet force too big: add weight":"too much weight");window.__imb=imb;return;}
+  const {c,W,H}=LT.fit($("#rig"),0.55);
   c.clearRect(0,0,W,H);c.fillStyle="#555";c.font="12px sans-serif";
   const cx=W*0.3,base=H-20;c.fillStyle="#9ab";c.fillRect(cx-14,base-20,28,20);
   const jh=Math.min(90,40+Q*1e3*100);c.fillStyle="rgba(60,140,220,.7)";c.fillRect(cx-3,base-20-jh,6,jh);
@@ -145,5 +153,7 @@ LT.quiz($("#quiz"),[
 window.__twin={jet,Fth,TG};
 })();
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="labtwin3d.js"></script>
 </body>
 </html>
