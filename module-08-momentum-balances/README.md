@@ -53,7 +53,7 @@ Homework 8: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-08-solutions-handwritten.pdf" %}
-🔒 Homework 8 solution key (handwritten style, same password)
+🔒 Homework 8 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

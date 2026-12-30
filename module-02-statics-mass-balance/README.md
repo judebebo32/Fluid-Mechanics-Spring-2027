@@ -67,7 +67,7 @@ Homework 2: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-02-solutions-handwritten.pdf" %}
-🔒 Homework 2 solution key (handwritten style, same password)
+🔒 Homework 2 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

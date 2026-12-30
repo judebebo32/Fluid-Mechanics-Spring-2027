@@ -54,7 +54,7 @@ Homework 4: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-04-solutions-handwritten.pdf" %}
-🔒 Homework 4 solution key (handwritten style, same password)
+🔒 Homework 4 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

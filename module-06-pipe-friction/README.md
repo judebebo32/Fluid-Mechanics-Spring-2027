@@ -54,7 +54,7 @@ Homework 6: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-06-solutions-handwritten.pdf" %}
-🔒 Homework 6 solution key (handwritten style, same password)
+🔒 Homework 6 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

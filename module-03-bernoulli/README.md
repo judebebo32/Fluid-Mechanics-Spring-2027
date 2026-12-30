@@ -63,7 +63,7 @@ Homework 3: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-03-solutions-handwritten.pdf" %}
-🔒 Homework 3 solution key (handwritten style, same password)
+🔒 Homework 3 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

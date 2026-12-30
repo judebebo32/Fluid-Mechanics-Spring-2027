@@ -57,7 +57,7 @@ Homework 7: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-07-solutions-handwritten.pdf" %}
-🔒 Homework 7 solution key (handwritten style, same password)
+🔒 Homework 7 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

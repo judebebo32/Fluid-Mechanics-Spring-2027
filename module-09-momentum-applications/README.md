@@ -46,7 +46,7 @@ Homework 9: problems
 {% endfile %}
 
 {% file src="../.gitbook/assets/homework-09-solutions-handwritten.pdf" %}
-🔒 Homework 9 solution key (handwritten style, same password)
+🔒 Homework 9 solution key (handwritten style, separate password)
 {% endfile %}
 
 ## 🎮 Interactive practice

@@ -6,7 +6,7 @@ One problem set per module, each designed to take **1 to 2 hours**. The problems
 
 1. Attempt every problem yourself, showing units, assumptions and reasoning.
 2. After the due date your instructor releases the password for that week's key.
-3. Open the key in any PDF reader. It comes in two styles with the **same password**: a typeset version and a handwritten-style version.
+3. Open the key in any PDF reader. It comes in two styles, a typeset version and a handwritten-style version, each with its **own password**.
 4. Compare your method, not only your final numbers.
 
 | Week | Module | Problems | Solution key | Solution key |
