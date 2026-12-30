@@ -62,6 +62,22 @@ See how viscosity really behaves: push a plate across water, glycerin, ketchup, 
 Open the Viscosity Explorer
 {% endembed %}
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: density, specific gravity, viscosity, bulk modulus, surface tension. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-01-problems.pdf" %}
+Homework 1: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-01-solutions.pdf" %}
+🔒 Homework 1 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-01-solutions-handwritten.pdf" %}
+🔒 Homework 1 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

@@ -37,4 +37,5 @@
 ## Resources
 
 * [Formula Sheet](resources/formula-sheet.md)
+* [Weekly Homework](resources/homework.md)
 * [Solutions (password-protected)](resources/solutions.md)

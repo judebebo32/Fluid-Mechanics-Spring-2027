@@ -50,6 +50,22 @@ Student workbook — Bernoulli's Equation
 - Water drains from an open tank through an orifice 5 m below the surface. Ideal exit speed? (9.9 m/s)
 - Why is the input power to a 75 % efficient pump larger than ρgQh_p?
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: Bernoulli, siphons, pump head and power, tank drainage. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-03-problems.pdf" %}
+Homework 3: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-03-solutions.pdf" %}
+🔒 Homework 3 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-03-solutions-handwritten.pdf" %}
+🔒 Homework 3 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

@@ -41,6 +41,22 @@ Student workbook — Bernoulli Applications
 - A Pitot tube gives a point velocity; Venturi and orifice meters give the total flow rate.
 - Static pressure can rise through an expansion even though mechanical energy is lost.
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: Pitot tube, Venturi, orifice, sudden expansion. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-04-problems.pdf" %}
+Homework 4: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-04-solutions.pdf" %}
+🔒 Homework 4 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-04-solutions-handwritten.pdf" %}
+🔒 Homework 4 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

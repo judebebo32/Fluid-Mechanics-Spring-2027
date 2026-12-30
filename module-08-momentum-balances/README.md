@@ -40,6 +40,22 @@ Student workbook — Momentum Balances
 - A bend at constant speed still needs a force — momentum is a vector.
 - Solve for the wall force on the fluid first, then reverse its sign.
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: control volumes, nozzle, elbow, jet on a plate. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-08-problems.pdf" %}
+Homework 8: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-08-solutions.pdf" %}
+🔒 Homework 8 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-08-solutions-handwritten.pdf" %}
+🔒 Homework 8 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

@@ -41,6 +41,22 @@ Student workbook — Pipe Friction
 - Laminar pressure loss is linear in Q; turbulent loss scales roughly with Q².
 - In a short system, fitting losses can exceed straight-pipe friction.
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: Darcy-Weisbach, Colebrook, iteration, parallel pipes. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-06-problems.pdf" %}
+Homework 6: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-06-solutions.pdf" %}
+🔒 Homework 6 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-06-solutions-handwritten.pdf" %}
+🔒 Homework 6 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

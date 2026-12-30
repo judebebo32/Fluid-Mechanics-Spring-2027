@@ -54,6 +54,22 @@ Student workbook — Fluid Statics
 - 20 gal/min of water leaves through a 3-in pipe. What is the velocity? (≈ 0.27 m/s)
 - A mercury manometer between two water taps at the same height shows 0.18 m. What is Δp? (≈ 22.2 kPa)
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: hydrostatics, manometers, atmosphere, mass balances. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-02-problems.pdf" %}
+Homework 2: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-02-solutions.pdf" %}
+🔒 Homework 2 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-02-solutions-handwritten.pdf" %}
+🔒 Homework 2 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.

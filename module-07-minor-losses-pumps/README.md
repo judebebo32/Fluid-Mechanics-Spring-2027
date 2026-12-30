@@ -44,6 +44,22 @@ Student workbook — Minor Losses and Pumps
 - With K_exit = 1 at a free surface, do not also add an outlet velocity head.
 - Closing a valve steepens the system curve: flow drops, pump head rises.
 
+## Weekly homework
+
+A problem set of about 1 to 2 hours, built on real-life situations: minor losses, pump head and power, operating point, NPSH, hydraulic diameter. Show units and reasoning, and attempt every problem before looking at the key.
+
+{% file src="../.gitbook/assets/homework-07-problems.pdf" %}
+Homework 7: problems
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-07-solutions.pdf" %}
+🔒 Homework 7 solution key (typeset, password-protected). The instructor releases the password after the due date.
+{% endfile %}
+
+{% file src="../.gitbook/assets/homework-07-solutions-handwritten.pdf" %}
+🔒 Homework 7 solution key (handwritten style, same password)
+{% endfile %}
+
 ## 🎮 Interactive practice
 
 Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
