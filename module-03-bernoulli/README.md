@@ -26,6 +26,10 @@ Lecture slides — Bernoulli's Equation
 Student workbook — Bernoulli's Equation
 {% endfile %}
 
+{% file src="../.gitbook/assets/module-03-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
+{% endfile %}
+
 ## Key equations
 
 - Continuity (incompressible): V₁A₁ = V₂A₂
@@ -48,7 +52,7 @@ Student workbook — Bernoulli's Equation
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=3" %}
 Open the Module 3 practice page

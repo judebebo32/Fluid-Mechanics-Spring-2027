@@ -37,6 +37,10 @@ Lab manual: Pressure Drop in Pipes and Minor Losses
 Lab workbook: pre-lab, data record, analysis, piping-system exercise
 {% endfile %}
 
+{% file src="../.gitbook/assets/lab-04-solutions.pdf" %}
+🔒 Password-protected solutions (lab workbook). Your instructor releases the password at the end of the week. Attempt the lab workbook first.
+{% endfile %}
+
 {% file src="../.gitbook/assets/lab-04-data-template.xlsx" %}
 Excel template: friction factor vs Re (log–log) and fittings K
 {% endfile %}

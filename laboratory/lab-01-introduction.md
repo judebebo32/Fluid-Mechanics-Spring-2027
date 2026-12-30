@@ -10,7 +10,7 @@
 
 1. Follow a fluids-lab procedure safely and record raw data properly.
 2. Measure density and specific gravity three ways (hydrometer, pycnometer, graduated cylinder) and compare them.
-3. Assess viscosity qualitatively and with a viscometer; tell Newtonian from non-Newtonian behaviour.
+3. Assess viscosity qualitatively and with a viscometer; tell Newtonian from non-Newtonian behavior.
 4. Build an Excel sheet with formulas, fit a line, estimate uncertainty and make a report-quality plot.
 5. Read manometers and relate pressure to depth (statics demonstration).
 
@@ -41,6 +41,10 @@ Lab manual: Fluid Properties
 
 {% file src="../.gitbook/assets/lab-01-workbook.pdf" %}
 Lab workbook: pre-lab, data record, Excel analysis, statics demonstration
+{% endfile %}
+
+{% file src="../.gitbook/assets/lab-01-solutions.pdf" %}
+🔒 Password-protected solutions (lab workbook). Your instructor releases the password at the end of the week. Attempt the lab workbook first.
 {% endfile %}
 
 {% file src="../.gitbook/assets/lab-01-data-template.xlsx" %}
@@ -83,7 +87,7 @@ Fluid statics demonstration: hydrostatic pressure
 {% endembed %}
 
 {% embed url="https://www.youtube.com/watch?v=b6ivZEke67w" %}
-Hydrostatic force on a submerged plane and centre of pressure
+Hydrostatic force on a submerged plane and center of pressure
 {% endembed %}
 
 

@@ -30,6 +30,10 @@ Lecture slides 2b — Mass Balance
 Student workbook — Fluid Statics
 {% endfile %}
 
+{% file src="../.gitbook/assets/module-02-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
+{% endfile %}
+
 ## Key equations
 
 - Hydrostatics: dp/dz = −ρg ;  incompressible: p = p₀ + ρgh
@@ -52,7 +56,7 @@ Student workbook — Fluid Statics
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=2" %}
 Open the Module 2 practice page

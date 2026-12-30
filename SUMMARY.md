@@ -37,3 +37,4 @@
 ## Resources
 
 * [Formula Sheet](resources/formula-sheet.md)
+* [Solutions (password-protected)](resources/solutions.md)

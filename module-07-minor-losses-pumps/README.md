@@ -25,6 +25,10 @@ Lecture slides — Piping Systems, Minor Losses and Pumps
 Student workbook — Minor Losses and Pumps
 {% endfile %}
 
+{% file src="../.gitbook/assets/module-07-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
+{% endfile %}
+
 ## Key equations
 
 - Minor loss: h_m = K V_ref²/(2g)
@@ -42,7 +46,7 @@ Student workbook — Minor Losses and Pumps
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=7" %}
 Open the Module 7 practice page

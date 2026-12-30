@@ -1,6 +1,6 @@
 # Lab 3: Flow Regimes and Reynolds Number
 
-> **Experiment:** Visualise laminar, transitional and turbulent flow with dye; measure flow rate and calculate Reynolds number.
+> **Experiment:** Visualize laminar, transitional and turbulent flow with dye; measure flow rate and calculate Reynolds number.
 >
 > **Demonstration:** **Reynolds flow demonstration**: Osborne Reynolds apparatus with dye injection, identifying regimes by eye and by Re
 >
@@ -35,6 +35,10 @@ Lab manual: Flow Regimes and Reynolds Number (includes data sheets)
 
 {% file src="../.gitbook/assets/lab-03-workbook.pdf" %}
 Lab workbook: pre-lab, data record, analysis, link to pipe flow
+{% endfile %}
+
+{% file src="../.gitbook/assets/lab-03-solutions.pdf" %}
+🔒 Password-protected solutions (lab workbook). Your instructor releases the password at the end of the week. Attempt the lab workbook first.
 {% endfile %}
 
 {% file src="../.gitbook/assets/lab-03-data-template.xlsx" %}

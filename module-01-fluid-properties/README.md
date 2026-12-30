@@ -11,9 +11,9 @@
 By the end of this module you should be able to:
 
 1. Explain what makes a material a fluid and distinguish fluids from solids.
-2. Differentiate liquids and gases using molecular behaviour.
+2. Differentiate liquids and gases using molecular behavior.
 3. Define and calculate density, specific volume, specific weight and specific gravity.
-4. Explain viscosity and distinguish Newtonian from non-Newtonian behaviour.
+4. Explain viscosity and distinguish Newtonian from non-Newtonian behavior.
 5. Select the fluid properties that matter for a given engineering problem.
 
 ## Course materials
@@ -24,6 +24,10 @@ Lecture slides — Properties of Fluids
 
 {% file src="../.gitbook/assets/module-01-workbook.pdf" %}
 Student workbook — Module 1
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-01-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
 {% endfile %}
 
 ## Key equations
@@ -42,7 +46,7 @@ Student workbook — Module 1
 - A fluid deforms continuously under any shear stress, however small; a solid reaches a new equilibrium shape.
 - 'Heavy' (density) and 'thick' (viscosity) are different properties — oil can be lighter than water yet more viscous.
 - Liquid viscosity falls with temperature; gas viscosity rises. Always report viscosity with its temperature.
-- Cavitation starts when local absolute pressure drops to the vapour pressure.
+- Cavitation starts when local absolute pressure drops to the vapor pressure.
 
 ## Quick self-check
 
@@ -60,7 +64,7 @@ Open the Viscosity Explorer
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=1" %}
 Open the Module 1 practice page

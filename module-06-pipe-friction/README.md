@@ -20,7 +20,11 @@ Lecture slides — Pipe Friction and Pressure Drop
 {% endfile %}
 
 {% file src="../.gitbook/assets/module-06-workbook.pdf" %}
-Student worksheet — Pipe Friction
+Student workbook — Pipe Friction
+{% endfile %}
+
+{% file src="../.gitbook/assets/module-06-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
 {% endfile %}
 
 ## Key equations
@@ -39,7 +43,7 @@ Student worksheet — Pipe Friction
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=6" %}
 Open the Module 6 practice page

@@ -41,8 +41,12 @@ Demonstration manual: Bernoulli Equation and Flow Measurement (Venturi apparatus
 Lab workbook: pre-lab, data record, Bernoulli demonstration, analysis
 {% endfile %}
 
+{% file src="../.gitbook/assets/lab-02-solutions.pdf" %}
+🔒 Password-protected solutions (lab workbook). Your instructor releases the password at the end of the week. Attempt the lab workbook first.
+{% endfile %}
+
 {% file src="../.gitbook/assets/lab-02-data-template.xlsx" %}
-Excel template: level–time data, linearised fit, model curves
+Excel template: level–time data, linearized fit, model curves
 {% endfile %}
 
 

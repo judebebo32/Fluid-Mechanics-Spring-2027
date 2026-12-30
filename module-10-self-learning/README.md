@@ -12,11 +12,11 @@
 2. Use the Buckingham π method (method of repeating variables) to find the dimensionless groups for a problem.
 3. Interpret Re, Fr, We, Ma, Eu and the friction factor as ratios of forces or effects.
 4. Use similitude to scale results from a model to a full-size prototype.
-5. Describe, qualitatively, when compressibility and non-Newtonian behaviour change the methods used in Modules 3–9.
+5. Describe, qualitatively, when compressibility and non-Newtonian behavior change the methods used in Modules 3–9.
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=10" %}
 Open the Module 10 practice page

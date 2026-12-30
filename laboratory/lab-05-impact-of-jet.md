@@ -36,6 +36,10 @@ Lab manual: Impact of a Jet and Fluid Forces
 Lab workbook: pre-lab, data record, analysis, momentum demonstrations
 {% endfile %}
 
+{% file src="../.gitbook/assets/lab-05-solutions.pdf" %}
+🔒 Password-protected solutions (lab workbook). Your instructor releases the password at the end of the week. Attempt the lab workbook first.
+{% endfile %}
+
 {% file src="../.gitbook/assets/lab-05-data-template.xlsx" %}
 Excel template: jet force vs momentum flux, slopes and efficiency
 {% endfile %}

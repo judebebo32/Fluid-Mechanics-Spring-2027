@@ -24,6 +24,10 @@ Lecture slides — Bernoulli Applications
 Student workbook — Bernoulli Applications
 {% endfile %}
 
+{% file src="../.gitbook/assets/module-04-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
+{% endfile %}
+
 ## Key equations
 
 - Venturi/orifice (ideal): Q_th = A₂ √[2Δp / (ρ(1 − β⁴))],  β = d/D
@@ -39,7 +43,7 @@ Student workbook — Bernoulli Applications
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=4" %}
 Open the Module 4 practice page

@@ -11,7 +11,7 @@ By the end of this module you should be able to:
 1. Size supports for jet impact on plates and anchor loads at elbows.
 2. Estimate rocket and jet thrust including the exit-pressure term.
 3. Combine momentum, continuity and energy balances for a sudden expansion.
-4. Analyse eductors and mixing junctions with an axial momentum balance.
+4. Analyze eductors and mixing junctions with an axial momentum balance.
 
 ## Course materials
 
@@ -19,7 +19,7 @@ By the end of this module you should be able to:
 Lecture slides — Applications of Momentum Balances
 {% endfile %}
 
-*No student workbook is issued for this module — see "Practice" below.*
+*No student workbook is issued for this module — see "How to work through this module" below.*
 
 ## Key equations
 
@@ -35,7 +35,7 @@ Lecture slides — Applications of Momentum Balances
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=9" %}
 Open the Module 9 practice page

@@ -23,6 +23,10 @@ Lecture slides — Momentum Balances
 Student workbook — Momentum Balances
 {% endfile %}
 
+{% file src="../.gitbook/assets/module-08-solutions.pdf" %}
+🔒 Password-protected solutions (workbook). Your instructor releases the password at the end of the week. Attempt the workbook first.
+{% endfile %}
+
 ## Key equations
 
 - Steady flow: ΣF = Σ_out β ṁ V − Σ_in β ṁ V   (vector; write one equation per direction)
@@ -38,7 +42,7 @@ Student workbook — Momentum Balances
 
 ## 🎮 Interactive practice
 
-Test yourself on every learning outcome with randomised, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
+Test yourself on every learning outcome with randomized, auto-checked exercises (simulators, sorting and ordering challenges, and numerical problems with worked solutions). Press **🎲 New version** for fresh numbers.
 
 {% embed url="https://judebebo32.github.io/Fluid-Mechanics-Spring-2027/module.html?m=8" %}
 Open the Module 8 practice page

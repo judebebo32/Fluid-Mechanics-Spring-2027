@@ -20,26 +20,26 @@ These syllabus topics are **not covered in the lecture slides or workbooks**. Yo
 
 **What you should be able to do**
 
-- Build a clean calculation sheet: labelled inputs, units in their own column, named cells, absolute vs relative references (`$A$1` vs `A1`).
-- Plot data as an XY scatter chart, with labelled axes and units. Do not use a "line" chart for engineering data.
+- Build a clean calculation sheet: labeled inputs, units in their own column, named cells, absolute vs relative references (`$A$1` vs `A1`).
+- Plot data as an XY scatter chart, with labeled axes and units. Do not use a "line" chart for engineering data.
 - Fit a trendline, or use `LINEST`, to get a correlation and its R².
 - Use **Goal Seek** or **Solver** to solve an implicit equation. You will need this for the Colebrook equation in Module 6 and for pump operating points in Module 7.
 
 **Resources**
 
-- [EngineerExcel: free Excel course for engineers](https://engineerexcel.com/excel-free-training/). A free course by a practising P.E., built around engineering examples.
+- [EngineerExcel: free Excel course for engineers](https://engineerexcel.com/excel-free-training/). A free course by a practicing P.E., built around engineering examples.
 - [freeCodeCamp: free Excel courses and tutorials](https://www.freecodecamp.org/news/excel-classes-online-free-excel-training-courses). Includes a full 3-hour video course for complete beginners.
 - [Microsoft Excel video training](https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb). The official short videos on formulas, charts and Goal Seek.
 
 **Practice problems**
 
 1. The viscosity of water is 1.307, 1.002, 0.653, 0.467 and 0.355 mPa·s at 10, 20, 40, 60 and 80 °C. Fit the Andrade form ln μ = A + B/T, with T in kelvin. Use it to estimate μ at 50 °C.
-2. Use Goal Seek to find the friction factor from the Colebrook equation for Re = 79,400 and ε/D = 0.0005. Compare your answer with the Module 5 example.
+2. Use Goal Seek to find the friction factor from the Colebrook equation for Re = 79,400 and ε/D = 0.0005. Compare your answer with the Moody chart.
 
 <details><summary>Answers</summary>
 
 1. A ≈ −6.33 and B ≈ 1860 K, so μ(50 °C) ≈ 0.56 mPa·s. The tabulated value is 0.547 mPa·s.
-2. Set up a cell for f, a cell for the residual of the Colebrook equation, then Goal Seek the residual to 0 by changing f. Check that your Darcy/Fanning convention matches the [Course Conventions](../course-information/conventions.md).
+2. Set up a cell for f, a cell for the residual of the Colebrook equation, then Goal Seek the residual to 0 by changing f. You should find f_D ≈ 0.0210. Check that your Darcy/Fanning convention matches the [Course Conventions](../course-information/conventions.md).
 
 </details>
 
@@ -91,7 +91,7 @@ These syllabus topics are **not covered in the lecture slides or workbooks**. Yo
 **What you should be able to do**
 
 - Apply Bernoulli along a siphon to find the exit velocity and the pressure at the crest.
-- Find the maximum crest height before the pressure falls to the vapour pressure, at which point cavitation breaks the siphon.
+- Find the maximum crest height before the pressure falls to the vapor pressure, at which point cavitation breaks the siphon.
 - Combine Torricelli (quasi-steady Bernoulli) with an unsteady mass balance to find draining time.
 
 **Key equations**
@@ -106,7 +106,7 @@ These syllabus topics are **not covered in the lecture slides or workbooks**. Yo
 
 - [Purdue (Wassgren): siphon over a hill without cavitation, worked example (PDF)](https://engineering.purdue.edu/~wassgren/teaching/ME30800/Examples/bernoulli_02.pdf). The textbook siphon-cavitation analysis, done step by step.
 - [University of Washington (Finlayson): tank drainage problem](https://faculty.washington.edu/finlayso/ebook/fluid/tank/tank.htm). Solves draining with combined mechanical-energy and mass balances, following Bird et al.
-- [University at Buffalo CE 427: mathematical modelling of tank draining (PDF)](https://wwwcourses.sens.buffalo.edu/ce427/Fall05Tank%20Draining.pdf). A lab handout that builds three draining models of increasing complexity.
+- [University at Buffalo CE 427: mathematical modeling of tank draining (PDF)](https://wwwcourses.sens.buffalo.edu/ce427/Fall05Tank%20Draining.pdf). A lab handout that builds three draining models of increasing complexity.
 - [LibreTexts: The Siphon](https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I%3A_Classical_Mechanics/52%3A_Fluid_Dynamics/52.05%3A_The_Siphon). A short conceptual Bernoulli treatment.
 
 **Practice problems**
@@ -130,7 +130,7 @@ These syllabus topics are **not covered in the lecture slides or workbooks**. Yo
 **What you should be able to do**
 
 - Set up a momentum balance on a thin cylindrical shell (thickness Δr, length L) in steady laminar pipe flow, let Δr → 0, and get the shear-stress profile.
-- Substitute Newton's law of viscosity, apply the boundary conditions (no slip at the wall, finite velocity at the centreline), and get the parabolic velocity profile.
+- Substitute Newton's law of viscosity, apply the boundary conditions (no slip at the wall, finite velocity at the centerline), and get the parabolic velocity profile.
 - Integrate to get the Hagen–Poiseuille equation, and from it the laminar friction factor.
 - Explain the entrance region, and estimate the entrance length.
 
@@ -171,7 +171,7 @@ These syllabus topics are **not covered in the lecture slides or workbooks**. Yo
 
 - Compute the hydraulic diameter of a noncircular duct, and use it in Re, ε/D and the friction-loss equation.
 - Know the limits of the hydraulic diameter. It works well for turbulent flow and for shapes that are not too elongated, but it is poor for laminar flow.
-- Explain the trade-off behind economic pipe size: a bigger pipe costs more to buy and install but costs less to pump through. The optimum diameter minimises the total annual cost.
+- Explain the trade-off behind economic pipe size: a bigger pipe costs more to buy and install but costs less to pump through. The optimum diameter minimizes the total annual cost.
 - Use typical velocity guidelines and an optimum-diameter correlation for quick estimates.
 
 **Key equations**
